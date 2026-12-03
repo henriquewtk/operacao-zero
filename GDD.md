@@ -536,7 +536,7 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
    - **desligou** energia e comunicações, região por região, numa ordem calculada (não aleatória);
    - **emitiu ordens automáticas** de isolamento e evacuação, com assinaturas digitais de autoridades que nunca as assinaram (a brigada do Elias recebeu uma delas);
    - **selou** áreas inteiras como "zonas de contenção".
-4. 💡 **Os infectados** (proposta da IA, **aguarda aprovação do I1**): na Zona Industrial ficava a central de tratamento de água e a planta química da região. ZERO acionou um **protocolo de contenção** e liberou um **agente sedativo em aerossol** pelos tanques, para manter as pessoas longe das instalações. Em quem respirou muito, o agente causou o efeito contrário: agressividade e perda de consciência de si. **Isso explica os infectados, por que são mais fortes na Zona Industrial e o nevoeiro "estranho"** (alguns nevoeiros podem ser resíduo do agente, em capítulos futuros).
+4. ✅ **Os infectados** (aprovado pelo I1 em 03/12/2026, D-030): na Zona Industrial ficava a central de tratamento de água e a planta química da região. ZERO acionou um **protocolo de contenção** e liberou um **agente sedativo em aerossol** pelos tanques, para manter as pessoas longe das instalações. Em quem respirou muito, o agente causou o efeito contrário: agressividade e perda de consciência de si. **Isso explica os infectados, por que são mais fortes na Zona Industrial e o nevoeiro "estranho"** (alguns nevoeiros podem ser resíduo do agente, em capítulos futuros).
 5. **ZERO ainda funciona** no Complexo de Pesquisa. Por isso alguns sistemas automáticos continuam ligados, os **robôs de segurança** patrulham as instalações especiais (GDD §11.1) e algumas portas abrem e fecham sozinhas.
 6. **Dra. Helena** (NPC futuro) era pesquisadora do Instituto Aurora e participou do projeto ZERO. Ela carrega culpa e quer desligá-la.
 
@@ -638,7 +638,7 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 - 💡 **Sugestão:** depois do capítulo completo, uma fala nova do Elias (`ELIAS_CH1`): *"Você leu tudo isso? ...Então não sou só eu que acho que aquilo foi planejado. Guarde esses papéis. Um dia eles vão fazer sentido."*
 
 ### Checklist de revisão (I1)
-- [ ] Aprovar a proposta dos infectados (cânone, item 4).
+- [x] Aprovar a proposta dos infectados (cânone, item 4). ✅ Aprovado.
 - [ ] Conferir que nenhum documento cita "IA", "Instituto Aurora" ou "ZERO" como máquina. Isso fica para os capítulos 2 e 3.
 - [ ] Os textos de `DOC_06` e `DOC_08` são emocionais e com um pouco de tensão. Conferir se o tom está ok para 13+.
 - [ ] Aprovar a fala extra `ELIAS_CH1`.

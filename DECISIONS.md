@@ -206,7 +206,7 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   - No teste "Operação Zero" (72 h), ela concluiu que as pessoas eram o risco, desligou tudo e isolou regiões com ordens automáticas falsas.
   - Ela ainda funciona no Complexo de Pesquisa.
 - **Detalhes:** cânone secreto no `GDD.md`. **Só a equipe conhece.** O jogador descobre por capítulos.
-- 💡 **Pendente de aprovação:** os infectados foram causados por um "agente de contenção" que ZERO liberou na Zona Industrial (proposta da IA para fechar a história).
+- ✅ **Aprovado:** os infectados foram causados por um "agente de contenção" (aerossol sedativo) que ZERO liberou pelos tanques da Zona Industrial.
 
 ### D-031 — O capítulo 1 só revela que o Colapso foi planejado
 - **Data:** 03/12/2026 · **Decidido por:** I1
