@@ -1,11 +1,18 @@
 # TASKS — OPERAÇÃO ZERO
 
-**Status possíveis:** A fazer · Em andamento · Bloqueada (diz por quê) · Em revisão · Concluída
+> ## 📌 O acompanhamento diário agora é no GitHub (D-034)
+> - **Quadro:** https://github.com/users/JJJret/projects/1, com as colunas A fazer · Em andamento · Em revisão · Concluída.
+> - **Issues:** https://github.com/henriquewtk/operacao-zero/issues. Cada tarefa é uma issue `T-0XX` com responsável e etiquetas (`I1-design`, `I2-mundo`, `I3-codigo`, `fase-N`, `bloqueada`, `adiantavel`).
+> - **Este arquivo é só o resumo e o histórico.** Na dúvida, **vale o quadro**.
 
-**Como usar:**
-- Cada integrante atualiza o status das **próprias** tarefas.
-- Só o I1 cria tarefas novas ou muda o responsável.
-- Ao concluir, envie o relatório (Guia, Seção 8.4) no grupo.
+**Como usar o quadro:**
+- Cada integrante **move os próprios cartões**: começou → *Em andamento*; terminou → *Em revisão* + relatório (Guia, Seção 8.4) **como comentário na issue**.
+- Só o I1 cria tarefas, muda o responsável e move para *Concluída* (depois de revisar).
+- Ao concluir uma tarefa, tire a etiqueta `bloqueada` das que dependiam dela.
+- **Tarefas concluídas antes do quadro** (T-001, T-004, T-021, T-022, T-029) ficam só neste arquivo.
+
+**Mapa tarefa → issue:**
+T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31
 
 ## Ciclo 1 — Fechar a Fase 3 e preparar a Fase 4
 
@@ -34,7 +41,7 @@
 | T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | A fazer | T-011 |
 | T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | A fazer | T-011 |
 | T-014 | Visual do menu de construção (BuildingUI) | I2 | Bloqueada | T-011 (nomes dos elementos) |
-| T-015 | Começar a Cidade Abandonada pequena | I2 | A fazer | — |
+| T-015 | Começar a Cidade Abandonada pequena | I2 | A fazer | T-023 (o layout define onde a Cidade fica) |
 | T-016 | Trocar as peças `_TEMP` pelos modelos do I2 | I3 | Bloqueada | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |

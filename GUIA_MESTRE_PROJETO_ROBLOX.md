@@ -847,7 +847,7 @@ O GDD tem 7 fases. O roadmap abaixo usa as **10 etapas pedidas** e mostra a corr
 
 ```mermaid
 flowchart LR
-    A[I1 cria a tarefa<br/>no TASKS.md] --> B[Integrante pega a tarefa<br/>e marca 'Em andamento']
+    A[I1 cria a issue T-0XX<br/>e põe no quadro] --> B[Integrante move o cartão<br/>para 'Em andamento']
     B --> C[Trabalha só na sua área,<br/>com a sua IA]
     C --> D{Mexe em área<br/>de outro?}
     D -- sim --> E[Avisa no grupo<br/>e espera o OK]
@@ -876,7 +876,7 @@ flowchart LR
 
 ### 8.4 Modelo de relatório de tarefa
 
-Copie este modelo, preencha e envie em `#relatorios`. **Cole também na conversa da sua IA** quando receber o relatório de outro integrante, para ela saber o que mudou.
+Copie este modelo, preencha e **poste como comentário na issue da tarefa** (D-034). Depois mova o cartão para "Em revisão" no [quadro](https://github.com/users/JJJret/projects/1) e avise em `#relatorios`. **Cole também na conversa da sua IA** quando receber o relatório de outro integrante, para ela saber o que mudou.
 
 ```markdown
 ## Relatório de Tarefa
@@ -939,7 +939,7 @@ Toda decisão que muda o jogo ou a arquitetura vai para o `DECISIONS.md`, neste 
 | `GUIA_MESTRE_PROJETO_ROBLOX.md` | Contexto, papéis, regras e protocolo (este arquivo) | I1 | Quando mudar papel, regra ou estado de uma fase |
 | `GDD.md` | Design do jogo: o GDD v1.0 + specs detalhadas por fase | I1 | Antes de cada fase começar |
 | `ARCHITECTURE.md` | Serviços, APIs, Remotes, contrato de tags, formato do save | I3 | Sempre que um contrato mudar |
-| `TASKS.md` | Tarefas: ID, responsável, status, ciclo | I1 (cada um atualiza o status das suas) | Diariamente ou por ciclo |
+| `TASKS.md` | Resumo e histórico das tarefas. **O dia a dia é no quadro do GitHub** (issues + https://github.com/users/JJJret/projects/1, D-034). | I1 | A cada ciclo |
 | `DECISIONS.md` | Decisões numeradas (D-001…) | I1 | A cada decisão |
 | `CHANGELOG.md` | O que entrou em cada versão salva do place | Quem entregou | A cada entrega aprovada |
 

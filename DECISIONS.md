@@ -225,6 +225,17 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Decisão:** o "item épico raro" do Brutamontes é o **Pé de cabra**: melhor arma da v1 (dano 24) e, no futuro, ferramenta para abrir portas trancadas no Complexo de Pesquisa.
 - **Motivo:** item raro com utilidade real (GDD §10.1).
 
+### D-034 — Tarefas acompanhadas em issues + quadro do GitHub
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - Cada tarefa é uma issue no repositório `henriquewtk/operacao-zero`, com responsável e etiquetas por integrante e fase.
+  - O andamento fica no quadro https://github.com/users/JJJret/projects/1 (A fazer, Em andamento, Em revisão, Concluída).
+  - O `TASKS.md` vira resumo e histórico.
+- **Consequências:**
+  - O relatório de tarefa (Guia, 8.4) é postado como comentário na issue.
+  - Só o I1 move para Concluída.
+  - As IAs podem ler as issues com o GitHub CLI.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
