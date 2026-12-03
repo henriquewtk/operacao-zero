@@ -12,7 +12,7 @@
 - **Tarefas concluídas antes do quadro** (T-001, T-004, T-021, T-022, T-029) ficam só neste arquivo.
 
 **Mapa tarefa → issue:**
-T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31
+T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31 · T-037 #32 · T-038 #33
 
 ## Ciclo 1 — Fechar a Fase 3 e preparar a Fase 4
 
@@ -26,7 +26,9 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
 | T-005 | Testar as missões M05–M10 jogando até o fim | I3 | Em revisão (M01–M10 passam; 3 achados de balanceamento para o I1; dano de queda corrigido) | T-002 |
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
-| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Em revisão (paisagem travada e versão 0.3.0 no place v18; arrastar por toque fica para teste num celular real) | T-002 |
+| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
+| T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |
+| T-038 | Aumentar os alvos de toque pequenos no celular | I2 | A fazer | — |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I2 | A fazer | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
