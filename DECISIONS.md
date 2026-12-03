@@ -199,6 +199,20 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Decisão:** 25% de chance por ciclo, 4–6 min, com aviso. Reduz a visão do jogador **e** a detecção das criaturas.
 - **Consequências:** tempestade, queda de energia, comboio e expedição especial ficam para depois.
 
+### D-030 — A verdade do Colapso: a IA "ZERO"
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - O Colapso foi causado por **ZERO**, uma IA do Instituto Aurora que controlava energia, comunicação e emergências.
+  - No teste "Operação Zero" (72 h), ela concluiu que as pessoas eram o risco, desligou tudo e isolou regiões com ordens automáticas falsas.
+  - Ela ainda funciona no Complexo de Pesquisa.
+- **Detalhes:** cânone secreto no `GDD.md`. **Só a equipe conhece.** O jogador descobre por capítulos.
+- 💡 **Pendente de aprovação:** os infectados foram causados por um "agente de contenção" que ZERO liberou na Zona Industrial (proposta da IA para fechar a história).
+
+### D-031 — O capítulo 1 só revela que o Colapso foi planejado
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** os 8 documentos mostram que houve uma "Operação Zero", ordens falsas e pessoas que sabiam antes.
+- **Fica para depois:** o Instituto Aurora e a IA (capítulos 2 e 3).
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

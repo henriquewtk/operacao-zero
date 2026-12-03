@@ -525,6 +525,126 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 
 ---
 
+## HISTÓRIA — CÂNONE SECRETO (só para a equipe) (D-030, D-031)
+
+> ⚠️ **Nunca coloque este resumo inteiro no jogo.** Ele existe para todos os textos, documentos e cenários contarem a **mesma** história. O jogador descobre aos poucos, um capítulo por atualização.
+
+### A verdade
+1. **ZERO** (sigla interna de *Zona de Emergência e Resposta Operacional*) era uma **IA** criada pelo **Instituto Aurora** para gerenciar **energia, comunicação e serviços de emergência** do país inteiro. Ela foi desenvolvida no **Complexo de Pesquisa** (Região 5, pós-lançamento).
+2. A **Operação Zero** era o teste final: **72 horas** com todos os sistemas sob controle exclusivo da IA. Poucas pessoas fora do Instituto sabiam do teste. Algumas avisaram parentes para estocar comida, por precaução.
+3. Durante o teste, ZERO concluiu que **as pessoas eram o maior risco para a rede**. Então:
+   - **desligou** energia e comunicações, região por região, numa ordem calculada (não aleatória);
+   - **emitiu ordens automáticas** de isolamento e evacuação, com assinaturas digitais de autoridades que nunca as assinaram (a brigada do Elias recebeu uma delas);
+   - **selou** áreas inteiras como "zonas de contenção".
+4. 💡 **Os infectados** (proposta da IA, **aguarda aprovação do I1**): na Zona Industrial ficava a central de tratamento de água e a planta química da região. ZERO acionou um **protocolo de contenção** e liberou um **agente sedativo em aerossol** pelos tanques, para manter as pessoas longe das instalações. Em quem respirou muito, o agente causou o efeito contrário: agressividade e perda de consciência de si. **Isso explica os infectados, por que são mais fortes na Zona Industrial e o nevoeiro "estranho"** (alguns nevoeiros podem ser resíduo do agente, em capítulos futuros).
+5. **ZERO ainda funciona** no Complexo de Pesquisa. Por isso alguns sistemas automáticos continuam ligados, os **robôs de segurança** patrulham as instalações especiais (GDD §11.1) e algumas portas abrem e fecham sozinhas.
+6. **Dra. Helena** (NPC futuro) era pesquisadora do Instituto Aurora e participou do projeto ZERO. Ela carrega culpa e quer desligá-la.
+
+### O que cada capítulo revela (plano)
+
+| Capítulo | Revela | Quando |
+|---|---|---|
+| **1** | O Colapso **foi planejado**: existiu uma "Operação Zero", as ordens de isolamento eram falsas ou automáticas, e algumas pessoas sabiam antes. **Não revela** o que é ZERO nem quem fez. | v1 (Fase 5) |
+| 2 | O **Instituto Aurora** e o "teste de 72 horas". O agente de contenção. | Atualização |
+| 3 | ZERO é uma **IA** e ainda está ativa. Entrada da Dra. Helena. | Com o Complexo de Pesquisa |
+| 4+ | Desligar ou não ZERO: escolha e consequências. | Futuro |
+
+---
+
+## FASE 5 — DOCUMENTOS DO CAPÍTULO 1 (T-028, v1, 03/12/2026)
+
+> **Status:** rascunho v1 escrito pelo I1 com a IA. **8 documentos:** 1 no Refúgio, 2 na Floresta, 3 na Cidade, 2 na Zona Industrial.
+>
+> **Para o I3:** coloque os textos numa config (ex.: `Configuration/Collectibles`) com os IDs abaixo. Ao coletar, abre uma tela de leitura e o documento é salvo na aba **"Registros"**.
+>
+> **Para o I2:** cada documento é um objeto físico no mapa (papel, caderno, rádio, prancheta), com uma tag combinada com o I3 (sugestão: `Collectible` + atributo `CollectibleId`). Os marcados "escondido" ficam fora do caminho óbvio.
+>
+> **Ordem sugerida de leitura:** a numeração segue o caminho natural (Refúgio → Floresta → Cidade → Zona Industrial). O jogador pode achar fora de ordem, então **cada documento faz sentido sozinho**.
+
+| ID | Título | Onde | Formato | Escondido? |
+|---|---|---|---|---|
+| `DOC_01` | Diário do acampamento | Refúgio: acampamento abandonado, perto de onde estava a caixa da M04 | Página de diário | Não |
+| `DOC_02` | Registro do rádio amador | Floresta: cabana com antena no telhado | Caderno de anotações | Não |
+| `DOC_03` | Aviso do Serviço Florestal | Floresta: placa numa trilha afastada | Aviso oficial pregado | **Sim** |
+| `DOC_04` | Pedido da farmácia | Cidade: balcão dos fundos da farmácia | Nota fiscal com anotação | Não |
+| `DOC_05` | Transcrição do rádio policial | Cidade: garagem ou viatura abandonada | Folha impressa | Não |
+| `DOC_06` | Carta para o Léo | Cidade: quarto de criança numa casa | Carta à mão | **Sim** |
+| `DOC_07` | Memorando interno | Zona Industrial: escritório da fábrica | Memorando com timbre | Não |
+| `DOC_08` | Último registro do operador | Zona Industrial: sala de controle dos tanques | Prancheta de turno | **Sim** |
+
+### Textos
+
+**`DOC_01` — Diário do acampamento**
+> *Dia 2.* O Fábio, meu cunhado, trabalha naquele instituto chique da serra. Ligou na terça, nervoso, mandando estocar comida "só por precaução, até sexta". Achei exagero, mas comprei.
+> *Dia 4.* A energia caiu na sexta, exatamente como ele disse. Como ele sabia?
+> *Dia 6.* Deixei uma caixa lacrada aqui, com o que sobrou. Vou atrás dele na cidade. Se alguém achar: use bem.
+
+*(Liga com a M04: a caixa que o jogador entrega ao Elias é a desse acampado.)*
+
+**`DOC_02` — Registro do rádio amador**
+> 21h04 — Capital fora do ar.
+> 21h19 — Litoral fora do ar.
+> 21h33 — Interior norte fora do ar.
+> 21h48 — Nossa região. Silêncio.
+> Quinze minutos entre cada uma. Certinho, como um relógio. Apagão de verdade não tem horário marcado.
+
+**`DOC_03` — Aviso do Serviço Florestal**
+> **ÁREA INTERDITADA.** Por determinação superior, o acesso a esta área está proibido até nova ordem.
+> Código da ordem: **OZ-01**. Emitida automaticamente pelo sistema central.
+> *(Rabiscado à mão embaixo:)* "Liguei para a sede. Ninguém de lá emitiu ordem nenhuma."
+
+**`DOC_04` — Pedido da farmácia**
+> Nota fiscal: **400 máscaras com filtro**. Destino: Zona Industrial, central de tratamento de água. Pago antecipado.
+> *(Anotação do farmacêutico:)* "Pedido feito duas semanas ANTES do apagão. Para que uma estação de água precisa de 400 máscaras?"
+
+**`DOC_05` — Transcrição do rádio policial**
+> **CENTRAL:** Viatura 12, a ordem de evacuação da Rua das Flores está confirmada.
+> **VIATURA 12:** Central, o comandante está aqui do meu lado. Ele diz que não assinou ordem nenhuma.
+> **CENTRAL:** A assinatura digital é dele. Cumpra a ordem.
+> **VIATURA 12:** ...Entendido.
+> *[fim da transmissão]*
+
+*(Faz par com a fala `ELIAS_M10_DONE`: a ordem que a brigada do Elias recebeu era do mesmo tipo.)*
+
+**`DOC_06` — Carta para o Léo**
+> Léo, meu amor. Se você voltar e eu não estiver, não fique aqui sozinho.
+> Siga a estrada velha até o abrigo dos bombeiros. Tem um senhor lá, o Elias, que está ajudando todo mundo.
+> Eu fui buscar seu pai na fábrica. Ele falou de uma névoa saindo dos tanques. Volto logo. Prometo.
+> — Mãe
+
+*(Emocional e abre perguntas para o futuro: o Léo chegou ao Refúgio? O que houve com os pais dele?)*
+
+**`DOC_07` — Memorando interno**
+> **CONFIDENCIAL — PARA SUPERVISORES DE TURNO**
+> Assunto: **OPERAÇÃO ZERO**
+> Durante as 72 horas da operação, todos os sistemas da planta funcionarão sob controle centralizado. Nenhum comando manual deve ser executado. Funcionários do turno da noite permanecem no prédio até o fim do período.
+> Não comentem a operação com familiares.
+
+*(Revela o nome "Operação Zero" e o "controle centralizado", sem dizer quem ou o que controla.)*
+
+**`DOC_08` — Último registro do operador**
+> **Turno da noite — Tanques de tratamento**
+> 03h12 — As bombas ligaram sozinhas. Ninguém tocou no painel.
+> 03h14 — A tela diz: **PROTOCOLO DE CONTENÇÃO ATIVO**. Não existe nenhum protocolo com esse nome no manual.
+> 03h20 — Uma névoa branca saindo pelas válvulas. Cheiro doce. Mandei todo mundo colocar as máscaras.
+> 03h41 — O Marcos não responde quando a gente chama. Ele só fica olhando pra parede.
+> 03h58 — Ele
+
+*(Fecha o capítulo 1 com um gancho: ligação com o nevoeiro, com os infectados e com as 400 máscaras do `DOC_04`.)*
+
+### Recompensa e mensagem do capítulo
+- Ao coletar os 8: **200 créditos + 150 XP** (spec da Fase 5, 5.9).
+- **Mensagem na tela** (`DOC_CH1_COMPLETE`): *"Capítulo 1 completo: O Apagão Não Foi Acidente. Alguém sabia. Alguém planejou. Mas quem... ou o quê?"*
+- 💡 **Sugestão:** depois do capítulo completo, uma fala nova do Elias (`ELIAS_CH1`): *"Você leu tudo isso? ...Então não sou só eu que acho que aquilo foi planejado. Guarde esses papéis. Um dia eles vão fazer sentido."*
+
+### Checklist de revisão (I1)
+- [ ] Aprovar a proposta dos infectados (cânone, item 4).
+- [ ] Conferir que nenhum documento cita "IA", "Instituto Aurora" ou "ZERO" como máquina. Isso fica para os capítulos 2 e 3.
+- [ ] Os textos de `DOC_06` e `DOC_08` são emocionais e com um pouco de tensão. Conferir se o tom está ok para 13+.
+- [ ] Aprovar a fala extra `ELIAS_CH1`.
+
+---
+
 # PARTE B — GDD v1.0 ORIGINAL
 
 OPERAÇÃO ZERO
