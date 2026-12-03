@@ -390,6 +390,141 @@ Os outros eventos do GDD (tempestade, queda de energia, comboio, expedição esp
 
 ---
 
+## FASE 5 — TEXTOS DOS NPCs E DA INTRODUÇÃO (T-027, v1, 03/12/2026)
+
+> **Status:** rascunho v1 escrito pelo I1 com a IA. Os textos podem ser ajustados no playtest.
+
+**Regras de estilo:**
+- **Tom:** sério, com toques de humor.
+- **Tamanho:** 1 a 2 frases por tela e no máximo 3 telas por conversa.
+- **Tratamento:** sempre "você".
+
+**Para o I3:**
+- Cada fala tem um **ID**. Coloque os textos numa config de diálogos (ex.: `Configuration/Dialogues`) usando esses IDs, para o I1 editar sem mexer em código e para a tradução futura (D-016).
+- `|` separa as telas de uma mesma fala.
+- `{nome}` é o nome de exibição do jogador e `{x}` é um valor variável.
+
+### Personagens
+
+| NPC | Quem é | Como fala |
+|---|---|---|
+| **Elias** | Uns 60 anos, ex-bombeiro. Tirou dezenas de pessoas da cidade no começo do Colapso e montou o Refúgio. Paciente e protetor. **Sabe mais do que conta** sobre o que aconteceu. | Calmo, frases curtas, metáforas de bombeiro ("fogo", "turno", "brigada"). Chama o jogador de "garoto" ou "garota" só quando se emociona; no resto, pelo nome. |
+| **Marta** | Ex-dona de um mercadinho de bairro. Prática, adora uma barganha, carinhosa do jeito dela. Anota tudo num caderninho. | Rápida, esperta, provoca com bom humor. Fala de preço como quem fala do tempo. |
+| **Raul** | Uns 20 e poucos anos, explorador. Faz mapas à mão, é otimista e exagera nas próprias aventuras. | Empolgado, usa exclamações, conta vantagem e depois admite a verdade. |
+
+---
+
+### Introdução (só no primeiro acesso, com botão "Pular" sempre visível)
+
+| ID | Tela | Texto |
+|---|---|---|
+| `INTRO_01` | Logo | **OPERAÇÃO ZERO** |
+| `INTRO_02` | Texto sobre fundo escuro | Primeiro caiu a energia. Depois os telefones. Em uma semana, as cidades estavam vazias. |
+| `INTRO_03` | Texto | Ninguém explicou o que aconteceu. Chamaram de **O Colapso**, e cada um seguiu como pôde. |
+| `INTRO_04` | Texto | Você não lembra como chegou aqui. Só lembra de andar... até não aguentar mais. |
+| `INTRO_05` | O personagem acorda no abrigo. Elias está ao lado. | **Elias:** Ei, calma. Você está segura aqui... ou seguro. Desculpa, faz tempo que não converso com gente nova. \| Eu sou o Elias. Te achei perto da estrada ontem à noite, sem forças. |
+| `INTRO_06` | Elias entrega a mochila | **Elias:** Tome, é pouca coisa: água, comida e um curativo. \| Aqui ninguém sobrevive sozinho, {nome}. Mas todo mundo começa aprendendo a cuidar de si. |
+| `INTRO_07` | Transição para a M01 | **Elias:** Primeira lição: água antes de tudo. Vem comigo. |
+
+> A fala `INTRO_05` brinca com o fato de o Elias não saber o gênero do jogador. **Alternativa neutra**, se o I1 preferir: "Ei, calma. Você está a salvo aqui."
+
+---
+
+### Elias: missões M01–M11
+
+Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conclusão** (ao terminar, antes da recompensa automática).
+
+| ID | Missão | Texto |
+|---|---|---|
+| `ELIAS_M01_OFFER` | M01 Água limpa | Tem uma bomba d'água logo ali. Encha sua garrafa e beba. \| Sem comida, você aguenta dias. Sem água, não chega ao fim de semana. |
+| `ELIAS_M01_DONE` | | Melhor, não é? Fique de olho na sede, ela chega quieta. |
+| `ELIAS_M02_OFFER` | M02 Algo para comer | As casas da estrada já foram reviradas, mas sempre sobra alguma coisa. \| Procure nos armários e nas mesas. E coma, você está com uma cara péssima. |
+| `ELIAS_M02_DONE` | | Encontrou? Ótimo. Guarde o que sobrar: a mochila é sua despensa agora. |
+| `ELIAS_M03_OFFER` | M03 Mãos à obra | Madeira e sucata são o tijolo e o cimento do mundo novo. \| Corte uma árvore, desmonte aquela sucata e faça tábuas na bancada do abrigo. |
+| `ELIAS_M03_DONE` | | Boas tábuas. Meu velho capitão diria que você tem mão firme. |
+| `ELIAS_M04_OFFER` | M04 Primeira expedição | Tem um acampamento abandonado a oeste. Deixaram uma caixa lacrada lá. \| Traga ela para mim. E volte antes de escurecer, se puder. |
+| `ELIAS_M04_DONE` | | Você voltou. Isso é o mais importante numa expedição: voltar. \| Vamos ver o que tem nessa caixa... suprimentos. Alguém se preparou bem. Pena que não voltou. |
+| `ELIAS_M05_OFFER` | M05 Preparação | Lá fora, ferramenta boa é a diferença entre um dia de trabalho e uma semana. \| Quebre uma rocha, faça uma machadinha e arrume essa mochila. Bombeiro bagunçado não acha a mangueira na hora do fogo. |
+| `ELIAS_M05_DONE` | | Agora sim, parece alguém preparado. \| Ah, o Raul andou perguntando de você. Ele tem trabalho para quem não tem medo de andar. |
+| `ELIAS_M06_OFFER` | M06 Pedra sobre pedra | Para quebrar pedra direito, você precisa de uma picareta. Para a picareta, de corda. Para a corda, de tecido. \| Tudo neste mundo é uma corrente. Comece pelo primeiro elo. |
+| `ELIAS_M06_DONE` | | Picareta na mão. Agora nenhuma pedra fica no seu caminho. |
+| `ELIAS_M07_OFFER` | M07 Primeiros socorros | Todo mundo se machuca. Quem sobrevive é quem sabe fazer um curativo. \| Junte tecido e faça alguns. Deixe sempre um na barra rápida. |
+| `ELIAS_M07_DONE` | | Muito bem. Agora você pode fazer kits médicos também, mas não gaste à toa. |
+| `ELIAS_M08_OFFER` | M08 Água fervida | A bomba nem sempre vai estar perto. A água do lago dá para beber... depois de ferver. \| Encha uma garrafa no lago e leve à fogueira. Nunca beba direto, confie em mim. |
+| `ELIAS_M08_DONE` | | Água limpa de onde ninguém esperava. É assim que se vive aqui. |
+| `ELIAS_M09_OFFER` | M09 Sucateiro | Metal é ouro hoje em dia. Com chapas, dá para fazer telhado, ferramenta, quase tudo. \| Desmonte mais sucata e faça algumas chapas na bancada. |
+| `ELIAS_M09_DONE` | | A Marta paga bem por chapas, se um dia você precisar de créditos. Mas pechinche: ela gosta. |
+| `ELIAS_M10_OFFER` | M10 Luz na escuridão | As noites aqui são longas, e lá fora tem coisa que prefere o escuro. \| Revire o Refúgio atrás de material e faça algumas tochas. |
+| `ELIAS_M10_DONE` | | Fogo na mão. Passei a vida apagando incêndios... e agora ensino a acender. \| Quando eu ainda era bombeiro, recebemos uma ordem estranha na última noite: isolar a Zona Industrial. Nunca disseram por quê. |
+| `ELIAS_M11_OFFER` | M11 Meu canto | Você já se vira bem. Está na hora de ter um lugar seu. \| Faça uma bandeira de base, escolha um canto e levante umas paredes. Um baú também, para guardar o que é seu. |
+| `ELIAS_M11_DONE` | | Bem-vindo ao seu primeiro lar no fim do mundo. \| Daqui pra frente, o caminho é seu. Mas a porta do abrigo está sempre aberta. |
+
+> **Gancho da história:** a fala `ELIAS_M10_DONE` é a primeira pista do Colapso. Ela conversa com os documentos do capítulo 1 (T-028) e com a Zona Industrial.
+
+### Elias: falas gerais
+
+| ID | Quando | Texto |
+|---|---|---|
+| `ELIAS_TALK_ACTIVE` | Conversar durante uma missão em andamento | Lembre-se: {objetivo atual}. Não tenha pressa, mas não pare. |
+| `ELIAS_TALK_IDLE_1` | Depois da M11, sem missão nova | A Marta tem o que você precisa, e o Raul tem trabalho. Eu fico aqui, de olho no Refúgio. |
+| `ELIAS_TALK_IDLE_2` | Variação | Saia de dia, volte antes da noite. Regra de bombeiro: ninguém fica para trás. |
+| `ELIAS_TALK_IDLE_3` | Variação, só depois da M10 | Às vezes eu penso naquela ordem de isolar a Zona Industrial... Se achar alguma coisa por lá, me conte. |
+| `ELIAS_NIGHT` | Conversar à noite | Noite feia. Se for sair, leve uma tocha e não se afaste da estrada. |
+| `ELIAS_LOW_HEALTH` | Conversar com vida abaixo de 30% | Você está em péssimo estado. Faça um curativo antes de qualquer coisa, isso é uma ordem. |
+
+---
+
+### Marta: loja
+
+| ID | Quando | Texto |
+|---|---|---|
+| `MARTA_FIRST` | Primeira conversa | Cara nova! Eu sou a Marta. Antes de tudo isso, eu tinha o melhor mercadinho do bairro. \| Ainda tenho, na verdade. Só mudou o endereço... e a clientela. |
+| `MARTA_GREET_1` | Conversas seguintes | Chegou quem eu queria ver. O que vai ser hoje? |
+| `MARTA_GREET_2` | Variação | Olha só quem apareceu! Comprando ou vendendo? |
+| `MARTA_GREET_3` | Variação | Preço justo, sem choro. Bom, quase sem choro. |
+| `MARTA_BUY_OK` | Comprou algo | Ótima escolha. Já anotei no caderninho. |
+| `MARTA_SELL_OK` | Vendeu algo | Negócio fechado! Não conte para ninguém quanto eu paguei, hein. |
+| `MARTA_NO_CREDITS` | Créditos insuficientes | Ih, faltaram {x} créditos. Fiado eu não faço, nem no fim do mundo. |
+| `MARTA_BAG_FULL` | Mochila cheia | Sua mochila não cabe nem um alfinete. Libere espaço primeiro. |
+| `MARTA_SELL_LIMIT` | Atingiu o limite diário de venda | Meu cofre de hoje fechou, querido. Volte amanhã que eu compro mais. |
+| `MARTA_BACKPACK` | Comprou a Mochila reforçada | Costurei essa com as próprias mãos. Seis bolsos a mais e muito mais estilo! |
+| `MARTA_BACKPACK_OWNED` | Já tem a Mochila reforçada | Você já tem a minha melhor mochila. Melhor que essa, só se eu fizer outra... e eu não vou. |
+| `MARTA_NIGHT` | Conversar à noite | Loja aberta 24 horas. Não tenho mais nada pra fazer mesmo. |
+| `MARTA_BYE` | Fechar a loja | Volte sempre! E traga coisa boa. |
+
+> `MARTA_SELL_LIMIT` usa "querido". **Alternativa neutra:** "Meu cofre de hoje fechou. Volte amanhã que eu compro mais."
+
+---
+
+### Raul: contratos
+
+| ID | Quando | Texto |
+|---|---|---|
+| `RAUL_LOCKED` | Conversar antes da M05 | Opa! Sou o Raul, explorador. Quando o Elias disser que é hora, me procure. Tenho trabalho dos bons. |
+| `RAUL_FIRST` | Primeira conversa depois da M05 | Finalmente! O Elias falou bem de você. \| Eu mapeio o que tem lá fora e preciso de gente para os serviços. Paga bem e quase nunca é perigoso. Quase. |
+| `RAUL_GREET_1` | Conversas seguintes | E aí, pronto para mais uma? Olha o que eu tenho hoje. |
+| `RAUL_GREET_2` | Variação | Sabia que uma vez eu enfrentei cinco lobos sozinho? Tá, eram dois. E eu corri. Mas corri bem! |
+| `RAUL_GREET_3` | Variação | Cada contrato é um pedaço do mapa que a gente conhece melhor. |
+| `RAUL_ACCEPT` | Aceitou um contrato | Fechado! Marquei no seu mapa. Volte em segurança, combinado? |
+| `RAUL_DONE` | Entregou um contrato | Isso aí! Mais um ponto no meu mapa, graças a você. Aqui está o seu pagamento. |
+| `RAUL_ABANDON` | Desistiu de um contrato | Sem problema, acontece. Escolha outro quando quiser. |
+| `RAUL_BUSY` | Já tem um contrato ativo | Calma, um de cada vez! Termine aquele primeiro. |
+| `RAUL_EMPTY` | Usou todos os contratos do período | Por hoje é só. Volte em {x} que eu tenho serviço novo. |
+| `RAUL_NIGHT` | Conversar à noite | Explorar de noite? Eu já fiz isso. Uma vez. Não recomendo. |
+| `RAUL_FOREST` | Contrato na Floresta | Floresta tranquila, só cuidado com os lobos. Eles andam em dupla. |
+| `RAUL_CITY` | Contrato na Cidade | A cidade é ótima de dia. De noite, os infectados tomam conta. Vá cedo. |
+| `RAUL_INDUSTRIAL` | Contrato na Zona Industrial | Zona Industrial... Tem um grandão lá que eu chamo de "Geladeira". Se ouvir passos pesados, corra. |
+
+---
+
+### Checklist de revisão (I1)
+- [ ] Ler todas as falas em voz alta e cortar o que estiver longo.
+- [ ] Escolher entre as versões com gênero e as neutras (`INTRO_05`, `MARTA_SELL_LIMIT`).
+- [ ] Conferir que nenhuma fala revela demais sobre o Colapso (só pistas).
+- [ ] Depois do Bloco 5B, testar no celular se cabe na caixa de diálogo.
+
+---
+
 # PARTE B — GDD v1.0 ORIGINAL
 
 OPERAÇÃO ZERO

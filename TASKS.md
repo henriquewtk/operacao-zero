@@ -47,7 +47,7 @@
 | T-024 | Aprovar o layout das regiões | I1 | Bloqueada | T-023 |
 | T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I2 | Bloqueada | T-024 |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I2 | A fazer (adiantável) | — |
-| T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | A fazer (adiantável) | — |
+| T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Em revisão (rascunho v1 no `GDD.md`; falta o checklist de revisão do I1) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 | I1 | A fazer (adiantável) | — |
 | T-029 | Itens novos (Couro, Carne crua, Carne assada, Mochila reforçada) + tabelas de loot novas + modelos de contrato do Raul | I1 | A fazer (adiantável) | — |
 | T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Bloqueada | T-017 |
