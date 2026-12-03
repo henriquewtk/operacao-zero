@@ -1,0 +1,8 @@
+﻿# Arquivos do sistema e temporários
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+~$*
+# Configurações locais do Claude Code (não compartilhar)
+.claude/settings.local.json
