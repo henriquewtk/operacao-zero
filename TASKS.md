@@ -1,4 +1,4 @@
-﻿# TASKS — OPERAÇÃO ZERO
+# TASKS — OPERAÇÃO ZERO
 
 **Status possíveis:** A fazer · Em andamento · Bloqueada (diz por quê) · Em revisão · Concluída
 
