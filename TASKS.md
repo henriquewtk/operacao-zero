@@ -49,7 +49,7 @@
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I2 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Em revisão (rascunho v1 no `GDD.md`; falta o checklist de revisão do I1) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Em revisão (rascunho v1 no `GDD.md`; infectados aprovados; falta o restante do checklist) | — |
-| T-029 | Itens novos (Couro, Carne crua, Carne assada, Mochila reforçada) + tabelas de loot novas + modelos de contrato do Raul | I1 | A fazer (adiantável) | — |
+| T-029 | Itens novos (Bandeira, Couro, Carnes, Pé de cabra) + tabelas de loot novas + modelos de contrato do Raul | I1 | Concluída (`GDD.md`, D-032 e D-033; valores para ajustar no playtest) | — |
 | T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Bloqueada | T-017 |
 | T-031 | Playtest e aprovação do Bloco 5A | I1 | Bloqueada | T-030 |
 | T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |

@@ -229,6 +229,7 @@ Todas as regiões são **acessíveis a pé desde o início**. O perigo e as reco
 | Machadinha | 12 | 0,9 s | 6 |
 | Picareta | 14 | 1,1 s | 6 |
 | Lança | 20 | 1,0 s | 8 |
+| Pé de cabra (Épico, só do Brutamontes) | 24 | 1,0 s | 7 |
 
 - **Vida do jogador:** 100. A **barra de vida própria** entra no HUD junto com o combate (D-014). A regeneração continua igual: natural acima de 50% de fome e sede, mais curativos e remédios.
 - **Animações** de ataque e reação: simples. O I2 cria e o I3 integra.
@@ -253,11 +254,11 @@ Todas as regiões são **acessíveis a pé desde o início**. O perigo e as reco
 | Detecção | 40 studs (50 à noite) | 30 de dia / 45 à noite | 35 |
 | Desiste | 70 studs de distância ou 15 s sem ver o jogador | 60 studs ou 12 s | 50 studs ou 10 s |
 | Comportamento especial | **Foge com menos de 20% de vida** | Lento e insistente | Golpe forte e lento, telegrafado |
-| Recompensa | 1–2 **Couro** 📘 + 1 **Carne crua** 📘 | Tabela "Infected": tecido, sucata, enlatado, curativo, bateria rara | Tabela "Brute": peças eletrônicas, bateria, chapa de metal, item épico raro |
+| Recompensa | 1–2 **Couro** 📘 + 1 **Carne crua** 📘 | Tabela "Infected": tecido, sucata, enlatado, curativo, bateria rara | Tabela "Brute": peças eletrônicas, bateria, chapa de metal, **Pé de cabra** (Épico, raro) |
 | Renascimento | 3 min | 2 min | 10 min |
 | XP por abate | 10 | 12 | 60 |
 
-**Itens novos** (o I1 completa em `ItemDefinitions`):
+**Itens novos** (definidos na seção "Itens, loot e contratos", T-029):
 - **Couro** (material, usado em mochila e roupas no futuro, vende para a Marta);
 - **Carne crua** (comer cru dá −8 de vida, como a água suja);
 - **Carne assada**: receita nova na **fogueira**, 1 Carne crua, 8 s. Recupera bem a fome.
@@ -289,7 +290,7 @@ Todos ficam no **Refúgio**. Interação com prompt "Conversar" (tecla **E**), q
 
 **Marta, a comerciante: loja (D-026)**
 - Janela de loja com duas abas: **Comprar** e **Vender**. O servidor valida saldo, quantidade e posse (GDD §13.2).
-- **Preços fixos** em `ShopConfig`. Ela compra por ~¼ do preço de venda.
+- **Preços fixos.** O que a Marta **vende** fica em `ShopConfig`. O que ela **paga** é sempre o campo `Value` do item em `ItemDefinitions/Items` (fonte única, D-032), cerca de ¼ do preço de venda.
 - **Limite de venda:** **300 créditos por dia** por jogador (reinicia às 00:00 UTC). Evita farm e inflação.
 
 | Marta **vende** | Preço | | Marta **compra** | Paga |
@@ -297,13 +298,13 @@ Todos ficam no **Refúgio**. Interação com prompt "Conversar" (tecla **E**), q
 | Garrafa d'água | 15 | | Madeira | 1 |
 | Feijão enlatado | 20 | | Pedra | 1 |
 | Curativo | 25 | | Sucata | 2 |
-| Analgésico | 40 | | Tecido | 3 |
+| Analgésico | 40 | | Tecido | 2 |
 | Tocha | 30 | | Tábua | 3 |
-| Corda | 20 | | Corda | 5 |
+| Corda | 20 | | Corda | 4 |
 | Fita adesiva | 25 | | Couro 📘 | 6 |
-| Machadinha | 80 | | Chapa de metal | 10 |
-| Picareta | 100 | | Peças eletrônicas | 12 |
-| **Mochila reforçada** 📘 (+6 slots, permanente, 1 por jogador) | 500 | | Bateria | 15 |
+| Machadinha | 80 | | Chapa de metal | 8 |
+| Picareta | 100 | | Peças eletrônicas | 8 |
+| **Mochila reforçada** (melhoria permanente, +6 slots, 1 por jogador; não é item, D-032) | 500 | | Bateria | 7 |
 
 **Para onde vão os créditos:** loja, melhoria da base (nível 2 = 150) e, no futuro, veículos e serviços.
 
@@ -522,6 +523,212 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 - [ ] Escolher entre as versões com gênero e as neutras (`INTRO_05`, `MARTA_SELL_LIMIT`).
 - [ ] Conferir que nenhuma fala revela demais sobre o Colapso (só pistas).
 - [ ] Depois do Bloco 5B, testar no celular se cabe na caixa de diálogo.
+
+---
+
+## FASE 4 e 5 — ITENS, LOOT E CONTRATOS (T-029, v1, 03/12/2026) (D-032, D-033)
+
+> **Para o I3:** os blocos abaixo já estão no **formato real** de `ItemDefinitions/Items` e `Configuration/LootConfig` (conferidos no place em 03/12/2026). É só copiar para dentro das tabelas existentes. **Os IDs não podem mudar depois de lançados** (ficam gravados nos dados).
+> **Ícones:** todos são emojis até o Unicode 12 (o Roblox não desenha os mais novos).
+
+### Itens novos
+
+```lua
+-- Adicionar em Items.List (ReplicatedStorage/ItemDefinitions/Items)
+
+-- FASE 4 — CONSTRUÇÃO
+BaseFlag = {
+	Name = "Bandeira de base", Icon = "🚩", Category = "Special", MaxStack = 1, Weight = 2, Value = 0, Rarity = "Uncommon",
+	Description = "Finque num lugar livre para criar o seu lote. Só uma por sobrevivente.",
+},
+
+-- FASE 5 — LOBO E FOGUEIRA
+Leather = {
+	Name = "Couro", Icon = "🟤", Category = "Material", MaxStack = 20, Weight = 0.3, Value = 6, Rarity = "Uncommon",
+	Description = "Couro de lobo. Resistente; a Marta paga bem.",
+},
+RawMeat = {
+	Name = "Carne crua", Icon = "🥩", Category = "Food", MaxStack = 5, Weight = 0.4, Value = 3, Rarity = "Common",
+	Description = "Mata um pouco a fome, mas crua faz mal. Asse na fogueira.",
+	Use = { Hunger = 10, Health = -8 },
+},
+CookedMeat = {
+	Name = "Carne assada", Icon = "🍖", Category = "Food", MaxStack = 5, Weight = 0.3, Value = 10, Rarity = "Common",
+	Description = "Assada na fogueira. A refeição mais farta do Refúgio.",
+	Use = { Hunger = 45 },
+},
+
+-- FASE 5 — RECOMPENSA RARA DO BRUTAMONTES (D-033)
+Crowbar = {
+	Name = "Pé de cabra", Icon = "🔧", Category = "Equipment", MaxStack = 1, Weight = 2.2, Value = 60, Rarity = "Epic",
+	Description = "Pesado e confiável. A melhor arma do Refúgio... e dizem que abre portas trancadas.",
+},
+```
+
+| Item | Para que serve | Como se consegue |
+|---|---|---|
+| Bandeira de base | Cria o lote (Fase 4) | Receita: Bancada · 4 Tábua + 2 Tecido + 1 Corda · 5 s |
+| Couro | Vender para a Marta; no futuro, mochilas e roupas | Lobo (1–2 por abate) |
+| Carne crua | Comida de emergência (faz mal) | Lobo (1 por abate) |
+| Carne assada | A melhor comida (fome +45) | Receita: Fogueira · 1 Carne crua · 8 s |
+| Pé de cabra | **Melhor arma da v1** (tabela abaixo). No futuro, **abre portas trancadas** no Complexo de Pesquisa (utilidade real, GDD §10.1). | Raro no Brutamontes |
+
+**Pé de cabra na tabela de combate** (soma à spec da Fase 5, 5.3): dano **24** · recarga **1,0 s** · alcance **7**.
+
+**Mochila reforçada (D-032): não é item.** É uma **melhoria permanente** comprada na Marta (500 créditos, 1 por jogador). Aumenta a mochila de 24 para **30 slots** e a barra rápida continua com 6. Por não ser item, não pode ser perdida, largada, vendida nem trocada. O I3 decide como guardar no perfil (ex.: campo `BackpackLevel`).
+
+### Tabelas de loot novas
+
+```lua
+-- Adicionar em LootConfig.Tables (ReplicatedStorage/Configuration/LootConfig)
+
+-- FLORESTA (perigo 1)
+Cabin = {
+	Name = "Cabana", Rolls = { 1, 3 }, Respawn = 900,
+	Entries = {
+		{ Id = "Cloth", Weight = 5, Max = 3 },
+		{ Id = "Rope", Weight = 3 },
+		{ Id = "CannedBeans", Weight = 3 },
+		{ Id = "WildBerries", Weight = 3, Min = 2, Max = 4 },
+		{ Id = "EmptyBottle", Weight = 3 },
+		{ Id = "Bandage", Weight = 2 },
+		{ Id = "Torch", Weight = 2 },
+		{ Id = "Battery", Weight = 1 },
+	},
+},
+
+-- CIDADE (perigo 2)
+Supermarket = {
+	Name = "Prateleira", Rolls = { 2, 3 }, Respawn = 600,
+	Entries = {
+		{ Id = "CannedBeans", Weight = 6, Max = 2 },
+		{ Id = "CerealBar", Weight = 6, Max = 3 },
+		{ Id = "SodaCan", Weight = 5, Max = 2 },
+		{ Id = "WaterBottle", Weight = 4 },
+		{ Id = "EmptyBottle", Weight = 2 },
+		{ Id = "Battery", Weight = 2, Max = 2 },
+		{ Id = "DuctTape", Weight = 1 },
+	},
+},
+Pharmacy = {
+	Name = "Balcão da farmácia", Rolls = { 1, 3 }, Respawn = 900,
+	Entries = {
+		{ Id = "Bandage", Weight = 6, Max = 3 },
+		{ Id = "Painkillers", Weight = 5, Max = 2 },
+		{ Id = "MedKit", Weight = 2 },
+		{ Id = "Cloth", Weight = 3, Max = 2 },
+		{ Id = "WaterBottle", Weight = 2 },
+	},
+},
+Garage = {
+	Name = "Bancada da garagem", Rolls = { 1, 3 }, Respawn = 600,
+	Entries = {
+		{ Id = "Scrap", Weight = 6, Max = 4 },
+		{ Id = "DuctTape", Weight = 4 },
+		{ Id = "Rope", Weight = 3 },
+		{ Id = "Battery", Weight = 3, Max = 2 },
+		{ Id = "ElectronicParts", Weight = 2 },
+		{ Id = "MetalSheet", Weight = 1 },
+	},
+},
+
+-- ZONA INDUSTRIAL (perigo 3)
+Workshop = {
+	Name = "Oficina", Rolls = { 2, 3 }, Respawn = 900,
+	Entries = {
+		{ Id = "Scrap", Weight = 6, Max = 5 },
+		{ Id = "MetalSheet", Weight = 4, Max = 2 },
+		{ Id = "DuctTape", Weight = 4, Max = 2 },
+		{ Id = "ElectronicParts", Weight = 4, Max = 2 },
+		{ Id = "Rope", Weight = 2 },
+		{ Id = "Hatchet", Weight = 1 },
+		{ Id = "Pickaxe", Weight = 1 },
+	},
+},
+Warehouse = {
+	Name = "Armazém", Rolls = { 2, 4 }, Respawn = 1200,
+	Entries = {
+		{ Id = "MetalSheet", Weight = 5, Max = 3 },
+		{ Id = "ElectronicParts", Weight = 5, Max = 3 },
+		{ Id = "Battery", Weight = 4, Max = 3 },
+		{ Id = "Scrap", Weight = 4, Max = 4 },
+		{ Id = "CannedBeans", Weight = 2 },
+		{ Id = "MedKit", Weight = 1 },
+	},
+},
+
+-- RECOMPENSA DE CRIATURAS (sorteadas no abate; Respawn não se aplica)
+Infected = {
+	Name = "Infectado", Rolls = { 1, 2 }, Respawn = 0,
+	Entries = {
+		{ Id = "Cloth", Weight = 5, Max = 2 },
+		{ Id = "Scrap", Weight = 4, Max = 2 },
+		{ Id = "EmptyBottle", Weight = 2 },
+		{ Id = "CannedBeans", Weight = 2 },
+		{ Id = "Bandage", Weight = 2 },
+		{ Id = "Battery", Weight = 1 },
+	},
+},
+Brute = {
+	Name = "Brutamontes", Rolls = { 3, 4 }, Respawn = 0,
+	Entries = {
+		{ Id = "ElectronicParts", Weight = 5, Max = 3 },
+		{ Id = "Battery", Weight = 4, Max = 3 },
+		{ Id = "MetalSheet", Weight = 4, Max = 2 },
+		{ Id = "MedKit", Weight = 2 },
+		{ Id = "Crowbar", Weight = 3 },  -- Epic: chance final ≈ 3 × 0,1 (RarityWeight)
+	},
+},
+```
+
+- **Lobo:** recompensa **fixa**, sem tabela: 1–2 Couro + 1 Carne crua.
+- **Tabelas de criatura:** o `LootService:Roll(nome)` já sorteia qualquer tabela pelo nome. O EnemyService pode chamar `Roll("Infected")` e `Roll("Brute")` no abate e soltar os itens no chão com `SpawnWorldItem`.
+- **Raridade:** a chance final de cada entrada é `Weight × RarityWeight` da raridade do item (regra atual). Por isso o Pé de cabra (Épico) fica raro mesmo com peso 3: em média, cerca de 1 a cada 6 ou 7 Brutamontes. **Ajustar no playtest.**
+
+### Contratos do Raul
+
+**Regras de sorteio:**
+- O quadro mostra **3 contratos: 1 da Floresta, 1 da Cidade e 1 da Zona Industrial**, sorteados entre os modelos de cada região. Isso mostra a progressão: o jogador vê que existe recompensa maior mais longe.
+- Ao concluir, o próximo período (2 h) sorteia de novo.
+
+**Tipos de objetivo** (o I3 confirma a implementação):
+- **Investigar:** `Reach` (um POI) + `Search` (N buscas **dentro da região**). O `Search` atual conta qualquer busca, então o I3 precisa de um filtro por região ou por tabela.
+- **Entrega:** `Collect` (N itens) + `Deliver` (entregar ao Raul, consome os itens).
+- **Limpeza:** tipo **novo `Kill`** (N criaturas de um tipo), que precisa do evento `EnemyKilled` no `ServerEvents`.
+
+| ID | Região | Tipo | Título | Objetivo | Créditos | XP |
+|---|---|---|---|---|---|---|
+| `C_F1` | Floresta | Investigar | A cabana do rio | Ir até a cabana do rio e revistar 2 locais na Floresta | 45 | 30 |
+| `C_F2` | Floresta | Entrega | Lenha para o Refúgio | Trazer 20 Madeira | 40 | 30 |
+| `C_F3` | Floresta | Entrega | Couro para a Marta | Trazer 3 Couro | 55 | 30 |
+| `C_F4` | Floresta | Limpeza | Dupla na trilha | Abater 2 lobos | 60 | 30 |
+| `C_C1` | Cidade | Investigar | Estoque da farmácia | Ir até a farmácia e revistar 3 locais na Cidade | 90 | 60 |
+| `C_C2` | Cidade | Entrega | Mantimentos | Trazer 4 Latas de feijão | 85 | 60 |
+| `C_C3` | Cidade | Entrega | Peças para o rádio | Trazer 3 Componentes eletrônicos | 100 | 60 |
+| `C_C4` | Cidade | Limpeza | Rua principal | Abater 5 infectados na Cidade | 110 | 60 |
+| `C_I1` | Zona Industrial | Investigar | Reconhecimento da fábrica | Ir até a fábrica e revistar 3 locais na Zona Industrial | 160 | 100 |
+| `C_I2` | Zona Industrial | Entrega | Chapas para o Refúgio | Trazer 5 Chapas de metal | 170 | 100 |
+| `C_I3` | Zona Industrial | Entrega | Pilhas do armazém | Trazer 6 Pilhas | 150 | 100 |
+| `C_I4` | Zona Industrial | Limpeza | A "Geladeira" | Abater 1 Brutamontes | 200 | 100 |
+
+**Texto no quadro** (padrão para todos, com ID `CONTRACT_<ID>`): título + objetivo + recompensa. Exemplo: *"Dupla na trilha — Abater 2 lobos — 60 créditos, 30 XP"*. As falas de região do Raul (`RAUL_FOREST`, `RAUL_CITY`, `RAUL_INDUSTRIAL`) aparecem ao aceitar.
+
+### Checagem de economia (para o playtest)
+
+| Fonte de créditos | Quanto, aproximadamente |
+|---|---|
+| Missões M01–M11 (uma vez) | ~645 no total |
+| Capítulo 1 completo (uma vez) | 200 |
+| Contratos (repetível) | 40–200 cada; 3 a cada 2 h ≈ até 400 por período |
+| Venda para a Marta | até 300 por dia (limite) |
+
+| Gasto | Créditos |
+|---|---|
+| Mochila reforçada | 500 |
+| Melhoria da base para o nível 2 | 150 |
+| Ferramentas e consumíveis da Marta | 15–100 cada |
+
+**Leitura:** um jogador que termina o tutorial (~645 créditos) consegue a mochila reforçada **ou** a base nível 2 + ferramentas, mas não tudo. Os contratos viram a renda contínua. Parece equilibrado para começar. Se os créditos sobrarem rápido demais no playtest, **reduza as recompensas dos contratos primeiro**.
 
 ---
 

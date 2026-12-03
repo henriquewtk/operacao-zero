@@ -213,6 +213,18 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Decisão:** os 8 documentos mostram que houve uma "Operação Zero", ordens falsas e pessoas que sabiam antes.
 - **Fica para depois:** o Instituto Aurora e a IA (capítulos 2 e 3).
 
+### D-032 — A Marta paga o `Value` do item; a Mochila reforçada é melhoria, não item
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - O preço que a Marta **paga** é o campo `Value` de cada item em `ItemDefinitions/Items` (fonte única, sem duplicar números). O que ela **vende** fica em `ShopConfig`.
+  - A **Mochila reforçada** é uma melhoria permanente do perfil (+6 slots, de 24 para 30), não um item: não pode ser perdida, largada, vendida nem trocada.
+- **Consequência:** a tabela de compra da Marta na spec da Fase 5 foi ajustada para os valores atuais de `Value`.
+
+### D-033 — Pé de cabra: item épico do Brutamontes
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** o "item épico raro" do Brutamontes é o **Pé de cabra**: melhor arma da v1 (dano 24) e, no futuro, ferramenta para abrir portas trancadas no Complexo de Pesquisa.
+- **Motivo:** item raro com utilidade real (GDD §10.1).
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
