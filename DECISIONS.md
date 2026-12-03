@@ -236,6 +236,18 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   - Só o I1 move para Concluída.
   - As IAs podem ler as issues com o GitHub CLI.
 
+### D-035 — Jogo travado na horizontal (paisagem) no celular
+- **Data:** 03/12/2026 · **Decidido por:** I1, a partir do teste T-007 do I3
+- **Contexto:** com o celular em pé (retrato), os elementos da tela se sobrepõem. Deitado está ok.
+- **Decisão:** travar a orientação em paisagem (`StarterGui.ScreenOrientation`, modo paisagem). Telas novas só precisam funcionar deitadas.
+- **Responsável:** I3 aplica a configuração.
+
+### D-036 — Bases salvas numa store separada
+- **Data:** 03/12/2026 · **Decidido por:** I1, aprovando a proposta do I3 (ARCHITECTURE.md, seção 7)
+- **Decisão:** as estruturas e os baús das bases ficam em `OperacaoZero_Bases`, chave `Base_<UserId>`, fora do perfil do jogador.
+- **Requisito:** a mesma proteção do perfil: `UpdateAsync`, trava de sessão, autosave, salvar ao sair e no `BindToClose`.
+- **Consequência:** o campo `Base` do perfil guarda só o resumo (ex.: se tem base e o nível). Vale para a T-013.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

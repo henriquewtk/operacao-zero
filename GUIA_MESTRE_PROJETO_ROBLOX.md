@@ -167,7 +167,7 @@ Depois da v1, o jogo pode ganhar novas cidades, complexos subterrâneos, o Compl
 
 **Conteúdo implementado:**
 
-- **~27 itens.** Comida e água: Feijão enlatado, Barra de cereal, Frutas silvestres, Garrafa d'água, Água suja, Garrafa vazia, Refrigerante. Médicos: Curativo, Analgésico, Kit médico. Materiais: Madeira, Pedra, Sucata, Tecido, Corda, Peças eletrônicas, Tábua, Chapa de metal, Fita adesiva, Bateria. Ferramentas: Machadinha, Picareta, Tocha, Lança. Missão: Caixa de suprimentos.
+- **25 itens** (contados no place pelo I3). Comida e água: Feijão enlatado, Barra de cereal, Frutas silvestres, Garrafa d'água, Água suja, Garrafa vazia, Refrigerante. Médicos: Curativo, Analgésico, Kit médico. Materiais: Madeira, Pedra, Sucata, Tecido, Corda, Peças eletrônicas, Tábua, Chapa de metal, Fita adesiva, Bateria. Ferramentas: Machadinha, Picareta, Tocha, Lança. Missão: Caixa de suprimentos.
 - **10 receitas:** Curativo, Corda, Tábua, Machadinha, Picareta, Tocha, Chapa de metal, Lança, Kit médico, Água fervida.
 - **10 missões:**
 
@@ -207,7 +207,7 @@ Depois da v1, o jogo pode ganhar novas cidades, complexos subterrâneos, o Compl
 |---|---|---|
 | A Missão 3 era "fabricar bancada e construir estrutura". | M03 virou "cortar, desmontar, fabricar tábuas", porque a construção é da Fase 4. A bancada já vem colocada no abrigo. | Revisar a M03 quando a Fase 4 existir. Decisão do coordenador. |
 | Introdução com logo, Elias e mochila (§3.1). | Não existe. O jogador já nasce no abrigo com o kit inicial. | Fase 5 (NPCs) ou 7 (UI). |
-| Barra de saúde própria (§5.5). | O HUD mostra fome, sede e energia. A vida usa a barra padrão do Roblox. | Decidido (D-014): barra própria no HUD. |
+| Barra de saúde própria (§5.5). | O HUD **já tem** uma barra de saúde própria (`HUD/Survival/Health`), mas a barra padrão do Roblox continua aparecendo junto. | D-014: esconder a barra padrão. É 1 linha no cliente, prevista na T-030. |
 | Item de "Água fervida" separado. | A receita de ferver resulta em Garrafa d'água. | Tudo bem, só registrar. |
 | Mapa, missões e menus "Habilidades/Grupo/Configurações" (§19.3). | Não existem. | Fases 5–7. |
 
@@ -493,23 +493,29 @@ Workspace/
 
 ```lua
 -- ServerScriptService/Server/Services/ExemploService (ModuleScript)
+-- Cada serviço faz require direto dos módulos de que precisa (padrão real do place,
+-- conferido no ARCHITECTURE.md). O Init NÃO recebe uma tabela de serviços.
+local Services = script.Parent
+local PlayerDataService = require(Services.PlayerDataService)
+
 local ExemploService = {}
 
 -- Init: só preparar (pegar referências, criar estruturas). Não usar outros serviços aqui.
-function ExemploService:Init(services)
-    self.Services = services   -- tabela com os outros serviços, já carregados
+function ExemploService:Init()
 end
 
 -- Start: ligar eventos, loops e prompts. Aqui já pode usar outros serviços.
 function ExemploService:Start()
     -- exemplo: reagir quando os dados do jogador carregarem
-    self.Services.PlayerDataService:OnDataLoaded(function(player, data)
+    PlayerDataService:OnDataLoaded(function(player, data)
         -- ...
     end)
 end
 
 return ExemploService
 ```
+
+> O `ServerBootstrap` roda cada `require`, `Init` e `Start` em `pcall`: um serviço com erro não derruba os outros. Detalhes no `ARCHITECTURE.md`.
 
 > Antes de copiar este padrão, **confira no `ServerBootstrap` real** como os serviços são passados. Este bloco só ilustra o formato.
 

@@ -140,7 +140,7 @@ A M11 começa depois da M10, como as outras. A M03 continua como está.
 
 Decisão técnica do I3. Requisitos do design:
 - Salvar: bandeira (posição e rotação no mundo), nível da base, cada peça (ID, posição e rotação **relativas à bandeira**, hora da colocação para a regra dos 60 s), conteúdo dos baús e lista de permissões (vazia).
-- **Recomendação:** guardar as bases fora do perfil do jogador (store ou chave separada), para não estourar o limite por chave. Registrar em `DECISIONS.md` quando decidido.
+- ✅ **Decidido (D-036):** as bases ficam na store separada `OperacaoZero_Bases`, chave `Base_<UserId>`, com a mesma proteção do perfil.
 - Nenhuma perda de base em queda de servidor: salvar a base no autosave e ao sair, com a mesma proteção do `PlayerDataService`.
 
 ### 4.9 Divisão do trabalho
