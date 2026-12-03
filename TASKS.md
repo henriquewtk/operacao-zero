@@ -17,9 +17,9 @@
 | T-020 | Perguntar a disponibilidade (horas/semana) de cada integrante e montar o cronograma | I1 | A fazer | — |
 | T-021 | Decidir as pendências restantes (retenção, monetização, vida, places, público) | I1 | Concluída (D-013 a D-021) | — |
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
-| T-005 | Testar as missões M05–M10 jogando até o fim | I3 | A fazer | T-002 |
-| T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | A fazer | T-002 |
-| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | A fazer | T-002 |
+| T-005 | Testar as missões M05–M10 jogando até o fim | I3 | Em revisão (M01–M10 passam; 3 achados de balanceamento para o I1; dano de queda corrigido) | T-002 |
+| T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | A fazer (o I3 precisa iniciar o teste de 2 jogadores à mão no Studio) | T-002 |
+| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Em revisão (deitado: ok; em pé: sobreposições; arrastar por toque não dá para simular) | T-002 |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I2 | A fazer | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Em revisão | T-002 |
 

@@ -239,10 +239,18 @@ Workspace/
 
 | # | Guia Mestre diz | Place tem | Ação |
 |---|---|---|---|
-| 1 | "A vida usa a barra padrão do Roblox" (2.3) | O HUD **tem** uma barra própria de Saúde (`HUD/Survival/Health`, atualizada pelo `SurvivalController`), e nenhum script desliga a barra padrão (`SetCoreGuiEnabled`). Pode haver **duas** barras de vida na tela. | Conferir no Play. Ligado à decisão pendente nº 8 (I1). |
+| 1 | "A vida usa a barra padrão do Roblox" (2.3) | O HUD **tem** uma barra própria de Saúde (`HUD/Survival/Health`, atualizada pelo `SurvivalController`), e nenhum script desliga a barra padrão (`CoreGuiType.Health` continua ligado no Play). | **D-014** decidiu esconder a barra padrão. Falta 1 linha no cliente (`SetCoreGuiEnabled(Health, false)`), prevista na T-030. |
 | 2 | "~27 itens" (2.2) | **25** itens (a própria lista do guia soma 25). | Corrigir o guia (I1). |
-| 3 | 4 pilhas de sucata | 4 modelos `PilhaDeSucata`, mas **5** nós com `NodeType = Scrap`. | Conferir de onde vem o 5º nó. |
+| 3 | 4 pilhas de sucata | 4 modelos `PilhaDeSucata`, mas **5** nós com `NodeType = Scrap`. | Conferido: o 5º nó é o `CarroAbandonado`, que dá sucata (tecla E) e loot (tecla F, `PromptKey`). Está certo. |
 | 4 | Fases 1–3 concluídas | `GameConfig.Version = "0.1.0 (Fase 1 - Fundação)"` | Atualizar a versão (campo de config, I1). |
 | 5 | Exemplo de serviço com `Init(services)` (4.3) | Os serviços não recebem `services`; usam `require` direto. | Corrigir o exemplo do guia. |
 | 6 | Place "Local de NINEFILIX: 12032026_1" | O Studio mostra o place como "teste" (placeId `134578800128293`). | Confirmar que é o mesmo place. |
 | 7 | Pastas de `ServerStorage` e `Workspace` marcadas como 📘 futuras | As pastas **já existem**, vazias. | Nenhuma: só registro. |
+
+---
+
+## 11. Notas técnicas para quem programa
+
+- **Dano de queda (corrigido em 03/12/2026, T-005):** no servidor, a parada de uma queda chega espalhada em vários quadros por causa da interpolação da rede (ex.: `-123, -91, -42, -2`). O código antigo comparava só dois quadros seguidos e **nunca** aplicava dano. Agora o `SurvivalService` guarda o pico da queda (`state.FallPeak`) e aplica o dano quando a velocidade cai abaixo de 30% do pico. Medido: 8 studs = 0, 15 studs ≈ 4, 40 studs ≈ 64 de dano. Regra geral: **não confie em mudanças de 1 quadro na física de um personagem vista pelo servidor.**
+- **Testes automatizados pela IA:** teleportar o personagem e logo em seguida mandar um Remote pode chegar ao servidor antes da nova posição. Espere ~1 s depois do teleporte.
+- **Prompts com a mesma tecla:** só o mais próximo aparece, e `InputHoldBegin` em um prompt escondido não faz nada.
