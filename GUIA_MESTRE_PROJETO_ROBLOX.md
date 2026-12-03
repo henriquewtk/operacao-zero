@@ -56,7 +56,7 @@ O jogo quer oferecer **sensação constante de evolução** sem ser linear. O GD
 
 ### 1.3 Público-alvo 📘
 
-Jogadores que gostam de **progressão, exploração, desafios e jogar com amigos**. Faixa etária e região não foram definidas ❓. O GDD exige que tudo funcione em **PC e celular**.
+Jogadores que gostam de **progressão, exploração, desafios e jogar com amigos**. **13+**, lançamento em **PT-BR** e inglês depois (D-016). O GDD exige que tudo funcione em **PC e celular**.
 
 ### 1.4 Experiência desejada 📘
 
@@ -98,7 +98,7 @@ O jogador deve sentir que:
 
 ### 1.7 Monetização 📘 (detalhes na Seção 6)
 
-A monetização é **cosmética e de conveniência moderada**. O GDD proíbe mecânicas abusivas e exige que a sobrevivência seja possível sem gastar Robux. **Nenhum preço foi definido até agora.**
+A monetização é de **cosméticos + VIP** (D-017), sem venda de créditos ou recursos e sem itens aleatórios pagos (D-018, D-019). O GDD proíbe mecânicas abusivas e exige que a sobrevivência seja possível sem gastar Robux. **Os preços serão definidos na Etapa 7.**
 
 ### 1.8 Retenção e progressão
 
@@ -110,7 +110,7 @@ A monetização é **cosmética e de conveniência moderada**. O GDD proíbe mec
 | Habilidades em 5 categorias. | 📘 (o campo existe no save, sem lógica) |
 | Evolução da base (níveis 1–4). | 📘 |
 | Capítulos da história, novas regiões e eventos. | 📘 |
-| Missões diárias e semanais, rankings, colecionáveis, conquistas. | ❓ **Não constam no GDD e não foram discutidos.** Ver Seção 10. |
+| Badges/conquistas e colecionáveis da história. | ✅ aprovados (D-013), ainda não implementados. Diárias e rankings ficam fora, por enquanto. |
 
 ### 1.9 Visão de longo prazo 📘 (GDD §28)
 
@@ -207,7 +207,7 @@ Depois da v1, o jogo pode ganhar novas cidades, complexos subterrâneos, o Compl
 |---|---|---|
 | A Missão 3 era "fabricar bancada e construir estrutura". | M03 virou "cortar, desmontar, fabricar tábuas", porque a construção é da Fase 4. A bancada já vem colocada no abrigo. | Revisar a M03 quando a Fase 4 existir. Decisão do coordenador. |
 | Introdução com logo, Elias e mochila (§3.1). | Não existe. O jogador já nasce no abrigo com o kit inicial. | Fase 5 (NPCs) ou 7 (UI). |
-| Barra de saúde própria (§5.5). | O HUD mostra fome, sede e energia. A vida usa a barra padrão do Roblox. | Decidir na etapa de UI. |
+| Barra de saúde própria (§5.5). | O HUD mostra fome, sede e energia. A vida usa a barra padrão do Roblox. | Decidido (D-014): barra própria no HUD. |
 | Item de "Água fervida" separado. | A receita de ferver resulta em Garrafa d'água. | Tudo bem, só registrar. |
 | Mapa, missões e menus "Habilidades/Grupo/Configurações" (§19.3). | Não existem. | Fases 5–7. |
 
@@ -751,14 +751,18 @@ O GDD tem 7 fases. O roadmap abaixo usa as **10 etapas pedidas** e mostra a corr
 - **Proibido:** mecânicas abusivas e tornar a sobrevivência impossível para quem não paga.
 - **Nenhum preço foi definido.** Todos os valores abaixo são **hipóteses** para o coordenador avaliar.
 
-### 6.2 Propostas por tipo 💡 (precisam de aprovação)
+### 6.2 Catálogo aprovado ✅ (D-017 a D-021)
 
-| Tipo | Exemplos | Por que é justo | Preço (hipótese) |
+| Tipo | Exemplos | Status | Preço |
 |---|---|---|---|
-| **Cosméticos (Developer Product ou Game Pass)** | Skins de mochila, roupas, cores de veículo, decoração de base, emotes | Não mudam o equilíbrio do jogo | ❓ a definir |
-| **Game Pass de conveniência** | +4 slots de mochila, teletransporte para a própria base 1×/10 min, 2º lote de base | Encurtam tempo, mas tudo é alcançável jogando (o GDD já prevê mochilas maiores desbloqueáveis) | ❓ |
-| **VIP** | Etiqueta no chat, cosmético exclusivo mensal, +10% XP | Bônus pequeno de XP. **Nunca** créditos ou itens raros diretos | ❓ |
-| **Passe de temporada (sazonal)** | Trilha cosmética com faixa gratuita e faixa paga | Tem faixa gratuita; a paga é só cosmética | ❓ |
+| **Cosméticos** (Developer Product ou Game Pass) | Skins de mochila, roupas, cores de veículo, decoração de base, emotes, efeitos | ✅ Aprovado (D-017) | ❓ Etapa 7 |
+| **VIP** (Game Pass) | Etiqueta no chat, cosmético exclusivo, +10% XP (proposta) | ✅ Aprovado (D-017). Nunca dá créditos, itens, recursos ou acesso a conteúdo. | ❓ Etapa 7 |
+| Game Pass de conveniência | Slots extras, teleporte para a base | ❌ Fora (D-017) | — |
+| Passe de temporada | Trilha cosmética sazonal | ❌ Fora, por enquanto (D-017) | — |
+| Créditos ou recursos por Robux | — | ❌ Nunca (D-018) | — |
+| Itens aleatórios pagos | — | ❌ Nunca (D-019) | — |
+
+**Na v1:** 2 ou 3 cosméticos + o VIP (D-020). Toda compra é processada no servidor e registrada (D-021).
 | **Developer Products consumíveis** | — | 💡 **Evitar** vender créditos ou recursos: o GDD exige economia sem inflação e eles virariam pay-to-win | — |
 
 ### 6.3 O que NÃO fazer (regras do Roblox e do GDD)
@@ -778,10 +782,10 @@ O GDD tem 7 fases. O roadmap abaixo usa as **10 etapas pedidas** e mostra a corr
 | Evolução da base | 📘 | Fase 4 |
 | Eventos dinâmicos e sazonais | 📘 | Fase 5 |
 | Expedições cooperativas | 📘 | Fase 6 |
-| **Missões diárias e semanais** | 💡 | Não estão no GDD. Encaixam bem no `MissionService` (precisa de "missões repetíveis com reset por data"). |
-| **Rankings** | 💡 | Não estão no GDD. Opções: "maior base", "mais expedições". Cuidado para não incentivar farm abusivo. |
-| **Conquistas / Badges** | 💡 | Não estão no GDD. As Badges do Roblox são simples de integrar. |
-| **Colecionáveis** | 💡 | Não estão no GDD. Os documentos e gravações da história (§2.2) podem virar uma coleção natural. |
+| **Conquistas / Badges** | ✅ aprovado (D-013) | Badges do Roblox por marcos. Depois das fases principais. |
+| **Colecionáveis da história** | ✅ aprovado (D-013) | Documentos e gravações do Colapso por capítulo, com recompensa. Podem nascer na Fase 5. |
+| Missões diárias e semanais | ❌ fora por enquanto (D-013) | — |
+| Rankings | ❌ fora por enquanto (D-013) | — |
 | Comércio entre jogadores | 📘 | Fase 6, com dupla confirmação e validação no servidor |
 
 ---
@@ -964,12 +968,12 @@ Toda decisão que muda o jogo ou a arquitetura vai para o `DECISIONS.md`, neste 
 | 3 | ~~Controle de versão~~ | ✅ **Decidido (D-002):** só Team Create. Reavaliar na Fase 5. |
 | 4 | ~~Onde ficam os documentos~~ | ✅ **Decidido (D-003):** repositório GitHub. |
 | 5 | ~~M03 depois da Fase 4~~ | ✅ **Decidido (D-012):** a M03 fica como está e entra uma nova M11 "Meu canto". A spec da Fase 4 está pronta no `GDD.md` (D-005 a D-012). |
-| 6 | **Retenção extra** | Incluir ou não missões diárias e semanais, rankings, badges e colecionáveis (não estão no GDD). |
-| 7 | **Monetização** | Aprovar o catálogo 6.2 e definir preços. Confirmar que não haverá itens aleatórios pagos. |
-| 8 | **Barra de vida no HUD** | Criar barra própria (GDD §5.5) ou manter a padrão do Roblox. |
-| 9 | **Mundo em 1 place ou vários** | Afeta o I2 (tamanho do mapa) e o I3 (teleporte e dados). |
-| 10 | **Disponibilidade da equipe** | Horas por semana de cada um, para montar o cronograma. |
-| 11 | **Público-alvo detalhado** | Faixa etária e idioma (só PT-BR, ou PT + EN no futuro?). |
+| 6 | ~~Retenção extra~~ | ✅ **Decidido (D-013):** badges e colecionáveis da história. Sem diárias e sem rankings, por enquanto. |
+| 7 | ~~Monetização~~ | ✅ **Decidido (D-017 a D-021):** cosméticos + VIP, sem moeda paga, sem itens aleatórios, poucos produtos na v1. **Preços:** Etapa 7. |
+| 8 | ~~Barra de vida no HUD~~ | ✅ **Decidido (D-014):** barra própria no HUD. |
+| 9 | ~~Mundo em 1 place ou vários~~ | ✅ **Decidido (D-015):** um place na v1. |
+| 10 | **Disponibilidade da equipe** | ⏳ Perguntar a cada um quantas horas por semana tem, para montar o cronograma. |
+| 11 | ~~Público-alvo detalhado~~ | ✅ **Decidido (D-016):** 13+, lançamento em PT-BR, inglês depois. |
 
 ---
 

@@ -13,7 +13,9 @@
 |----|--------|-------|--------|------------|
 | T-001 | Decidir as pendências urgentes (divisão de papéis, versão, documentos, NPCs) | I1 | Concluída (D-001 a D-004) | — |
 | T-002 | Adicionar I2 e I3 como colaboradores no Team Create do place | I1 | A fazer | — |
-| T-003 | Criar o repositório GitHub dos documentos e convidar I2 e I3 | I1 | A fazer | — |
+| T-003 | Repositório GitHub dos documentos (henriquewtk/operacao-zero) e convite para I2 e I3 | I1 | Em andamento (repositório criado e documentos enviados; falta confirmar os convites) | — |
+| T-020 | Perguntar a disponibilidade (horas/semana) de cada integrante e montar o cronograma | I1 | A fazer | — |
+| T-021 | Decidir as pendências restantes (retenção, monetização, vida, places, público) | I1 | Concluída (D-013 a D-021) | — |
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
 | T-005 | Testar as missões M05–M10 jogando até o fim | I3 | A fazer | T-002 |
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | A fazer | T-002 |

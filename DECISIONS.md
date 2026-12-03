@@ -89,3 +89,63 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 ### D-012 — Nova missão M11 "Meu canto"; a M03 não muda
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** a construção é ensinada numa M11 nova, depois da M10. A M03 continua como está, para não afetar perfis existentes.
+
+---
+
+## Produto, público e monetização
+
+### D-013 — Retenção extra: badges e colecionáveis da história
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** entram no planejamento:
+  - **Badges/conquistas** do Roblox por marcos (primeira base, 10 missões, primeira expedição etc.);
+  - **colecionáveis da história**: documentos e gravações do Colapso (GDD §2.2), organizados por capítulo, com recompensa ao completar cada um.
+- **Fora, por enquanto:** missões diárias e semanais, e rankings.
+- **Quando:** depois das fases principais. Os colecionáveis podem nascer junto com a narrativa, na Fase 5.
+
+### D-014 — Barra de vida própria no HUD
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** a vida aparece junto com fome, sede e energia, no mesmo estilo (GDD §5.5). A barra padrão do Roblox é escondida.
+- **Responsáveis:** I2 (visual) e I3 (lógica). Entra na etapa de UI ou junto da Fase 5 (combate).
+
+### D-015 — Mundo em um único place na v1
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** Refúgio, Floresta, Cidade pequena e Zona Industrial no mesmo mapa, com StreamingEnabled.
+- **Consequências:**
+  - O I2 constrói tudo no mesmo place, pensando em desempenho (detalhe proporcional à distância).
+  - Reavaliar com a chegada do Complexo de Pesquisa (pós-lançamento).
+
+### D-016 — Público-alvo: 13+, lançamento em PT-BR, inglês depois
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** classificação pensada para **13+** no questionário de maturidade do Roblox. Lançamento em **português (BR)**; inglês numa atualização.
+- **Consequências:**
+  - O I3 deve manter os textos do jogador em locais fáceis de traduzir: tabelas de config ou, no futuro, o sistema de Localization do Roblox.
+  - Evitar textos escritos direto no meio do código.
+
+### D-017 — O que pode ser vendido: cosméticos e VIP
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - **Cosméticos:** skins de mochila, roupas, cores de veículo, decoração de base, emotes, efeitos.
+  - **VIP (Game Pass):** etiqueta no chat, cosmético exclusivo e bônus **pequeno** de XP (proposta: +10%).
+- **Fora:** passes de conveniência (slots extras, teleporte) e passe de temporada.
+- **Limite do VIP:** nunca dá créditos, itens, recursos ou acesso exclusivo a áreas e conteúdo de jogo.
+
+### D-018 — Não vender créditos nem recursos
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** créditos, materiais, comida, água e remédios **nunca** são vendidos por Robux.
+- **Motivo:** economia sem inflação (GDD §13) e sem pay-to-win.
+
+### D-019 — Nunca vender itens aleatórios
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** nada de caixas surpresa ou qualquer recompensa aleatória comprada com Robux. Itens aleatórios só existem de graça, no loot do mundo.
+
+### D-020 — Monetização na v1 com poucos produtos
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** no lançamento entram **2 ou 3 cosméticos + o VIP**, para medir o interesse. O resto vem em atualizações.
+- **Pendente:** escolher os produtos e os preços em Robux na Etapa 7 (I1).
+
+### D-021 — Toda compra processada no servidor e registrada
+- **Data:** 03/12/2026 · **Decidido por:** I1 (regra técnica do GDD §21.3)
+- **Decisão:**
+  - Compras via `MarketplaceService`, com `ProcessReceipt` no servidor.
+  - Cada compra fica registrada no DataStore para não ser entregue duas vezes.
+  - Game Passes verificados com `UserOwnsGamePassAsync`.
