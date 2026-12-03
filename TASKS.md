@@ -26,7 +26,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
 | T-005 | Testar as missões M05–M10 jogando até o fim | I3 | Em revisão (M01–M10 passam; 3 achados de balanceamento para o I1; dano de queda corrigido) | T-002 |
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
-| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Em andamento (teste ok; D-035: travar em paisagem + atualizar GameConfig.Version; arrastar por toque fica para teste num celular real) | T-002 |
+| T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Em revisão (paisagem travada e versão 0.3.0 no place v18; arrastar por toque fica para teste num celular real) | T-002 |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I2 | A fazer | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
