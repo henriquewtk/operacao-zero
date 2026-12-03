@@ -19,7 +19,7 @@
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | A fazer | T-002 |
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | A fazer | T-002 |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I2 | A fazer | T-002 |
-| T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | A fazer | T-002 |
+| T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Em revisão | T-002 |
 
 ## Ciclo 2 — Fase 4 (Construção)
 
