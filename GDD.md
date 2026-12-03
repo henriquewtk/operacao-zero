@@ -168,6 +168,228 @@ Decisão técnica do I3. Requisitos do design:
 
 ---
 
+## FASE 5 — MUNDO (spec v1, 03/12/2026)
+
+> **Status:** aprovada pelo I1. **Decisões:** D-022 a D-029 no `DECISIONS.md`.
+> **Os números (vida, dano, preços, tempos) são valores iniciais** para o playtest. O I3 os coloca em arquivos de configuração (`EnemyConfig`, `CombatConfig`, `ShopConfig`, `WorldConfig`), para o I1 ajustar sem mexer no código.
+> **Começa depois que a Fase 4 for aprovada (T-017).** O I2 pode adiantar mapas e modelos antes disso.
+
+### 5.0 Ordem de entrega: 3 blocos
+
+Cada bloco é testado e aprovado antes do próximo (GDD §26).
+
+| Bloco | Conteúdo | Resultado jogável |
+|---|---|---|
+| **5A — Perigo** | Dia e noite, barra de vida (D-014), combate corpo a corpo, **Lobo**, morte com sacola, zona segura do Refúgio | Sair do Refúgio à noite é arriscado. Dá para lutar, morrer e recuperar a mochila. |
+| **5B — Pessoas** | NPCs Elias, Marta e Raul; diálogo; introdução pulável; loja da Marta; Elias entregando as missões M01–M11 | O jogo tem rosto: um tutorial com personagem e uma economia de créditos. |
+| **5C — Mundo aberto** | Floresta, Cidade pequena e Zona Industrial completas; **Infectado** e **Brutamontes**; contratos do Raul; mapa com descoberta; **Nevoeiro**; colecionáveis (capítulo 1) | O mapa da v1 está completo, com motivo para explorar cada região. |
+
+---
+
+### 5.1 Regiões e progressão do mapa (D-029, D-015)
+
+Todas as regiões são **acessíveis a pé desde o início**. O perigo e as recompensas crescem com a distância do Refúgio. Tudo fica num único place.
+
+| Região | Nível de perigo | Ameaças | Destaques | Tabelas de loot |
+|---|---|---|---|---|
+| **Refúgio Inicial** | 0, zona segura | Nenhuma (nada nasce nem entra) | Abrigo, NPCs, bancada, bomba d'água | House, Car, Shelter, Campsite (já existem) |
+| **Floresta** | 1 | Lobos | Muita madeira e pedra, rio, cabanas, acampamentos | Cabin 📘, Campsite |
+| **Cidade Abandonada (pequena)** | 2 | Infectados (mais à noite) | Casas, supermercado, farmácia, posto de combustível, garagem | House, Supermarket 📘, Pharmacy 📘, Garage 📘 |
+| **Zona Industrial** | 3 | Infectados + Brutamontes | Fábrica, armazém, oficina, máquinas | Workshop 📘, Warehouse 📘 |
+
+- **Layout:** o I2 propõe um esboço (vista de cima, com as distâncias) e o I1 aprova antes de construir. Sugestão: Refúgio no centro, Floresta ao redor, Cidade de um lado e Zona Industrial do lado oposto e mais longe.
+- **Coordenadas:** cada região nova entra em `Configuration/Regions` (centro e tamanho).
+- **Tabelas novas** (📘): o I1 escreve os itens e as chances em `LootConfig` (tarefa própria). Tema de cada uma:
+  - Supermarket: comida e bebida;
+  - Pharmacy: curativo, analgésico, kit médico raro;
+  - Garage e Workshop: sucata, fita, ferramentas;
+  - Warehouse: chapas, peças eletrônicas, baterias;
+  - Cabin: tecido, corda, comida.
+
+### 5.2 Dia e noite (D-025)
+
+| Regra | Valor |
+|---|---|
+| Ciclo completo | **23 min**: 15 min de dia + 8 min de noite, com transições de ~1 min (amanhecer e anoitecer) |
+| Sincronia | Igual para todos no servidor. O relógio do HUD (já existe) mostra a hora do jogo. |
+| Noite: visual | Escura, mas **nunca preta**. O jogador sempre enxerga o chão perto dele. A tocha (já existe) emite luz com raio de ~20 studs. |
+| Noite: perigo | Infectados: **+50%** de quantidade e **+50%** de distância de detecção, e ficam mais rápidos. Lobos: +25% de detecção. |
+| Noite: o que NÃO muda | Coleta, loot e crafting funcionam normalmente. **Dormir não pula a noite** (é multiplayer). A cama só recupera energia. |
+
+### 5.3 Combate corpo a corpo (D-023)
+
+- Ataque com o **item da mão** (barra rápida) ou soco. Botão: **clique esquerdo** no PC, **botão "Atacar"** no celular, **ButtonR2** no gamepad.
+- **O servidor valida:** recarga, alcance, se o alvo está à frente e se ele existe. **O cliente nunca informa dano.**
+- **Cada golpe gasta 4 de energia.** Sem energia, os golpes ficam mais lentos (recarga ×1,5).
+- **Sem armas de fogo e sem arco na v1.**
+
+| Arma | Dano | Recarga | Alcance |
+|---|---|---|---|
+| Soco | 5 | 0,8 s | 5 studs |
+| Machadinha | 12 | 0,9 s | 6 |
+| Picareta | 14 | 1,1 s | 6 |
+| Lança | 20 | 1,0 s | 8 |
+
+- **Vida do jogador:** 100. A **barra de vida própria** entra no HUD junto com o combate (D-014). A regeneração continua igual: natural acima de 50% de fome e sede, mais curativos e remédios.
+- **Animações** de ataque e reação: simples. O I2 cria e o I3 integra.
+
+### 5.4 Ameaças (D-022)
+
+**Regras gerais de IA** (GDD §11.2): patrulhar → detectar → perseguir → atacar → perder o interesse → voltar ao ponto de origem.
+
+**Desempenho:**
+- Uma criatura só "pensa" quando há um jogador a até **150 studs**. Fora disso, fica parada ou some.
+- Máximo de **40 criaturas ativas** por servidor.
+- Atualização da IA a cada **0,2–0,5 s**, não a cada frame. Cálculo de caminho só durante a perseguição.
+- **Nenhuma criatura nasce, entra ou persegue dentro do Refúgio.** Ao chegar na borda, ela desiste.
+
+| | **Lobo** | **Infectado** | **Brutamontes** (infectado grande) |
+|---|---|---|---|
+| Onde | Floresta | Cidade, Zona Industrial. À noite, também na borda da Floresta. | Só na Zona Industrial (1 ou 2 no mapa) |
+| Grupo | Dupla | 1 a 3 (mais à noite) | Sozinho |
+| Vida | 60 | 80 | 400 |
+| Dano | 8 por mordida (a cada 1,2 s) | 10 (a cada 1,5 s) | **25**, com **1 s de preparação visível** (dá para desviar) |
+| Velocidade | 20 (rápido; correndo, 22, o jogador escapa por pouco) | 12 de dia / 15 à noite | 10 |
+| Detecção | 40 studs (50 à noite) | 30 de dia / 45 à noite | 35 |
+| Desiste | 70 studs de distância ou 15 s sem ver o jogador | 60 studs ou 12 s | 50 studs ou 10 s |
+| Comportamento especial | **Foge com menos de 20% de vida** | Lento e insistente | Golpe forte e lento, telegrafado |
+| Recompensa | 1–2 **Couro** 📘 + 1 **Carne crua** 📘 | Tabela "Infected": tecido, sucata, enlatado, curativo, bateria rara | Tabela "Brute": peças eletrônicas, bateria, chapa de metal, item épico raro |
+| Renascimento | 3 min | 2 min | 10 min |
+| XP por abate | 10 | 12 | 60 |
+
+**Itens novos** (o I1 completa em `ItemDefinitions`):
+- **Couro** (material, usado em mochila e roupas no futuro, vende para a Marta);
+- **Carne crua** (comer cru dá −8 de vida, como a água suja);
+- **Carne assada**: receita nova na **fogueira**, 1 Carne crua, 8 s. Recupera bem a fome.
+
+### 5.5 Morte (D-024)
+
+1. Ao morrer, **tudo da mochila** (slots 7–24) vai para uma **sacola** no local da morte. A **barra rápida (slots 1–6) fica com o jogador**. **Itens de missão nunca caem.**
+2. **Só o dono** pega a sacola, que dura **10 min** (na Fase 6, membros do grupo também poderão pegar). Um marcador e o mapa mostram onde ela está.
+3. Morrer de novo antes de recuperar cria uma sacola nova. A antiga continua até expirar.
+4. O jogador renasce na **cama** da base (Fase 4) ou, sem cama, no **abrigo do Refúgio**. Volta com **50%** de fome, sede e energia, pelo menos (regra que já existe).
+5. **Nada é destruído.** Base, créditos, XP e missões ficam intactos.
+
+### 5.6 NPCs (D-004, D-027)
+
+Todos ficam no **Refúgio**. Interação com prompt "Conversar" (tecla **E**), que abre uma **caixa de diálogo** com o texto e de 1 a 3 botões de resposta. **Nenhum botão sem ação** (GDD §26.15).
+
+**Elias, o sobrevivente veterano: tutorial e história principal**
+- **Introdução** (GDD §3.1), só no primeiro acesso, com botão **"Pular"** sempre visível:
+  1. logo OPERAÇÃO ZERO;
+  2. 3 telas curtas de texto sobre o Colapso;
+  3. o personagem acorda no abrigo;
+  4. Elias se apresenta e entrega a mochila (o kit inicial atual);
+  5. a M01 começa.
+- Passa a **entregar as missões M01–M11**:
+  - Concluir uma missão dá a recompensa automaticamente, como hoje.
+  - A **próxima** missão aparece como "Fale com Elias" (marcador nele) e começa ao conversar, com uma fala curta explicando o objetivo.
+- **Perfis antigos:** quem já tem uma missão ativa continua nela. A regra nova vale da próxima em diante.
+- **Falas:** o I1 escreve as falas de introdução, início e fim de cada missão.
+
+**Marta, a comerciante: loja (D-026)**
+- Janela de loja com duas abas: **Comprar** e **Vender**. O servidor valida saldo, quantidade e posse (GDD §13.2).
+- **Preços fixos** em `ShopConfig`. Ela compra por ~¼ do preço de venda.
+- **Limite de venda:** **300 créditos por dia** por jogador (reinicia às 00:00 UTC). Evita farm e inflação.
+
+| Marta **vende** | Preço | | Marta **compra** | Paga |
+|---|---|---|---|---|
+| Garrafa d'água | 15 | | Madeira | 1 |
+| Feijão enlatado | 20 | | Pedra | 1 |
+| Curativo | 25 | | Sucata | 2 |
+| Analgésico | 40 | | Tecido | 3 |
+| Tocha | 30 | | Tábua | 3 |
+| Corda | 20 | | Corda | 5 |
+| Fita adesiva | 25 | | Couro 📘 | 6 |
+| Machadinha | 80 | | Chapa de metal | 10 |
+| Picareta | 100 | | Peças eletrônicas | 12 |
+| **Mochila reforçada** 📘 (+6 slots, permanente, 1 por jogador) | 500 | | Bateria | 15 |
+
+**Para onde vão os créditos:** loja, melhoria da base (nível 2 = 150) e, no futuro, veículos e serviços.
+
+**Raul, o explorador: contratos repetíveis (D-027)**
+- Um **quadro de contratos** com **3 opções** por jogador, renovadas a cada **2 horas reais**. O jogador aceita **1 por vez** e pode desistir sem penalidade.
+- **Tipos** (usam objetivos que o `MissionService` já conhece):
+  - **Investigar:** ir até um ponto e revistar X locais na região.
+  - **Coletar e entregar:** trazer N itens ao Raul.
+  - **Limpeza:** abater N criaturas de um tipo.
+- **Recompensa por nível de perigo:**
+
+| Região | Créditos | XP |
+|---|---|---|
+| Floresta | 40–60 | 30 |
+| Cidade | 80–120 | 60 |
+| Zona Industrial | 150–200 | 100 |
+
+- O primeiro contrato do Raul é liberado **depois da M05**, para não atrapalhar o tutorial.
+- **Para o I3:** precisa de "missões repetíveis, geradas a partir de modelos". Decisão técnica dele: pode ser no `MissionService` ou num `ContractService` separado. O I1 escreve a lista de modelos de contrato em config.
+
+### 5.7 Evento dinâmico: Nevoeiro (D-028)
+
+| Regra | Valor |
+|---|---|
+| Chance | **25% por ciclo** de dia e noite, em hora aleatória |
+| Duração | 4–6 min |
+| Aviso | Mensagem no HUD 30 s antes: *"Um nevoeiro denso se aproxima..."*, e a névoa cresce aos poucos |
+| Efeito visual | Visibilidade de ~60 studs (Atmosphere e Lighting) |
+| Efeito no jogo | **A detecção das criaturas também cai 30%**: o nevoeiro é perigoso, mas permite passar escondido |
+| Desempenho | Só iluminação e atmosfera. Nenhuma partícula pesada (celular). |
+
+Os outros eventos do GDD (tempestade, queda de energia, comboio, expedição especial) ficam para depois.
+
+### 5.8 Mapa e descoberta (GDD §4.3)
+
+- **Janela de mapa:** tecla **M** e botão no HUD, integrada ao WindowManager.
+- **Mostra:**
+  - as regiões já **descobertas** (as outras ficam encobertas);
+  - posição e direção do jogador;
+  - marcador da missão ou contrato;
+  - a bandeira da base;
+  - a sacola de morte;
+  - os POIs descobertos.
+- **Descoberta:** uma região é revelada ao entrar nela. Um POI, ao chegar a até 40 studs dele. Fica salvo no perfil.
+- **Locais secretos** não aparecem até serem descobertos (GDD §4.3).
+
+### 5.9 Colecionáveis da história: capítulo 1 (D-013)
+
+- **8 documentos** do Colapso espalhados pelas regiões: 1 no Refúgio, 2 na Floresta, 3 na Cidade e 2 na Zona Industrial. Locais fixos, alguns escondidos.
+- Coletar abre a leitura (texto curto, estilo diário, relatório ou bilhete). Fica salvo numa aba **"Registros"** na janela de missões.
+- **Completar o capítulo:** 200 créditos + 150 XP (e badge no futuro).
+- **Textos:** o I1 escreve os 8. Devem dar pistas sobre o Colapso **sem revelar tudo** (GDD §2.2).
+
+### 5.10 Divisão do trabalho
+
+| Quem | O quê |
+|---|---|
+| **I1** | Falas do Elias (intro + missões), Marta e Raul; 8 documentos; modelos de contratos do Raul; tabelas de loot novas (5.1 e 5.4); itens novos (Couro, Carne crua, Carne assada, Mochila reforçada); aprovar o layout das regiões; playtests de cada bloco. |
+| **I2** | Floresta, Cidade pequena e Zona Industrial, com tags do contrato (loot, recursos, estações); modelos de Elias, Marta, Raul, Lobo, Infectado e Brutamontes; animações de ataque e reação; visual da noite e do nevoeiro; visual da caixa de diálogo, da loja, do mapa e da barra de vida (D-001); props dos 8 documentos. |
+| **I3** | DayNight, Combat, Enemy (IA leve), Death (sacola), Npc + diálogo, Shop, Contratos, WorldEvent (nevoeiro), Discovery + MapController, Collectibles, introdução, barra de vida (lógica), configs com os números desta spec, novos campos no save (com migração de `SchemaVersion`). |
+
+### 5.11 Critérios de conclusão da Fase 5
+
+**Bloco 5A**
+- [ ] O ciclo de 23 min roda igual para todos. A noite é escura mas jogável, e a tocha ilumina.
+- [ ] A barra de vida própria aparece no HUD (PC e celular).
+- [ ] Os 4 tipos de ataque causam o dano certo. O servidor rejeita golpes fora de alcance ou antes da recarga.
+- [ ] O lobo patrulha, detecta, persegue, ataca, foge com pouca vida, desiste e volta. Nunca entra no Refúgio.
+- [ ] Morrer cria a sacola (a barra rápida fica com o jogador). Só o dono pega. Ela some em 10 min. O renascimento é na cama ou no abrigo.
+
+**Bloco 5B**
+- [ ] Introdução completa e pulável, só no primeiro acesso.
+- [ ] Elias entrega M01–M11. Os perfis antigos continuam funcionando.
+- [ ] A loja da Marta compra e vende com validação, respeitando o limite diário. A Mochila reforçada dá +6 slots permanentes.
+- [ ] O Raul oferece 3 contratos, renova a cada 2 h, só 1 ativo, e dá as recompensas certas.
+
+**Bloco 5C**
+- [ ] As 3 regiões novas existem com loot e recursos funcionando e desempenho ok no celular.
+- [ ] Infectados ficam mais fortes e numerosos à noite. O Brutamontes telegrafa o golpe.
+- [ ] O mapa revela regiões e POIs aos poucos e mostra os marcadores.
+- [ ] O nevoeiro aparece com aviso, reduz a visão e a detecção, e termina.
+- [ ] Os 8 documentos são coletáveis e salvos. Completar o capítulo dá a recompensa.
+- [ ] Teste com 3 jogadores sem erros no console.
+
+---
+
 # PARTE B — GDD v1.0 ORIGINAL
 
 OPERAÇÃO ZERO

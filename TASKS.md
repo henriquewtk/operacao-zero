@@ -37,3 +37,23 @@
 | T-015 | Começar a Cidade Abandonada pequena | I2 | A fazer | — |
 | T-016 | Trocar as peças `_TEMP` pelos modelos do I2 | I3 | Bloqueada | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
+| T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
+
+## Ciclo 3 — Fase 5 (Mundo), começa depois da T-017. Itens marcados "adiantável" podem começar antes.
+
+| ID | Tarefa | Resp. | Status | Depende de |
+|----|--------|-------|--------|------------|
+| T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I2 | A fazer (adiantável) | — |
+| T-024 | Aprovar o layout das regiões | I1 | Bloqueada | T-023 |
+| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I2 | Bloqueada | T-024 |
+| T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I2 | A fazer (adiantável) | — |
+| T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | A fazer (adiantável) | — |
+| T-028 | Escrever os 8 documentos do capítulo 1 | I1 | A fazer (adiantável) | — |
+| T-029 | Itens novos (Couro, Carne crua, Carne assada, Mochila reforçada) + tabelas de loot novas + modelos de contrato do Raul | I1 | A fazer (adiantável) | — |
+| T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Bloqueada | T-017 |
+| T-031 | Playtest e aprovação do Bloco 5A | I1 | Bloqueada | T-030 |
+| T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |
+| T-033 | Playtest e aprovação do Bloco 5B | I1 | Bloqueada | T-032 |
+| T-034 | **Bloco 5C:** Infectado, Brutamontes, mapa e descoberta, nevoeiro, colecionáveis, integração das regiões | I3 | Bloqueada | T-033, T-025, T-028 |
+| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I2 | A fazer (adiantável) | — |
+| T-036 | Playtest final da Fase 5 com 3 jogadores e aprovação | I1 | Bloqueada | T-034 |

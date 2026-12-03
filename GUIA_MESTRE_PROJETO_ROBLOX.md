@@ -235,7 +235,7 @@ Depois da v1, o jogo pode ganhar novas cidades, complexos subterrâneos, o Compl
 1. **Coordenador:** decidir os itens da Seção 10 e adicionar os 2 integrantes ao Team Create.
 2. **Integrante 3:** testar M05–M10, o layout no celular e o multiplayer com 2 jogadores, depois começar a **Fase 4 (Construção)**.
 3. **Integrante 2:** refazer visualmente o **Refúgio Inicial** respeitando o contrato de tags (4.6) e começar o bloco da **Cidade Abandonada pequena**.
-4. **Coordenador:** escrever o `GDD.md` detalhado da Fase 4 (lista de peças, custos, níveis de base) antes do Integrante 3 programá-la.
+4. ~~**Coordenador:** escrever o `GDD.md` detalhado da Fase 4~~ ✅ Feito (D-005 a D-012). A spec da **Fase 5** também está pronta (D-022 a D-029), dividida nos blocos 5A, 5B e 5C.
 
 ---
 

@@ -149,3 +149,56 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   - Compras via `MarketplaceService`, com `ProcessReceipt` no servidor.
   - Cada compra fica registrada no DataStore para não ser entregue duas vezes.
   - Game Passes verificados com `UserOwnsGamePassAsync`.
+
+---
+
+## Fase 5 — Mundo (detalhes em `GDD.md`, Parte A, Fase 5)
+
+### D-022 — Ameaças da v1: Lobo, Infectado e Brutamontes
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - **Lobo:** Floresta, em dupla, foge com pouca vida.
+  - **Infectado:** Cidade e Zona Industrial, mais forte à noite.
+  - **Brutamontes:** raro, na Zona Industrial, com golpe telegrafado.
+- **Consequências:** robôs de segurança ficam para o Complexo de Pesquisa. Perigos ambientais ficam para depois.
+
+### D-023 — Combate só corpo a corpo na v1
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** ataque com o item da mão (lança, machadinha, picareta) ou soco. Recarga e alcance validados no servidor.
+- **Fora da v1:** armas de fogo e arco.
+- **Motivo:** público 13+ e foco em sobrevivência (GDD §11).
+
+### D-024 — Morte: mochila numa sacola, sem perda
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - A mochila (slots 7–24) vai para uma sacola no local por 10 min, e só o dono pega.
+  - A barra rápida e os itens de missão ficam com o jogador.
+  - Renasce na cama ou no abrigo. Nada é destruído.
+
+### D-025 — Noite mais escura e mais perigosa
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** ciclo de 15 min de dia + 8 min de noite. À noite a visibilidade é baixa e os infectados ficam mais numerosos e atentos. Coleta e loot normais.
+- **Dormir não pula a noite** (multiplayer).
+
+### D-026 — Loja da Marta com preços fixos e limite diário de venda
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - Marta vende itens úteis e compra recursos por ~¼ do preço.
+  - Limite de venda de 300 créditos por dia por jogador.
+  - Preços em config, ajustáveis pelo I1.
+- **Fora:** preços dinâmicos.
+
+### D-027 — Elias entrega as missões; Raul tem contratos repetíveis
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - **Elias:** faz a introdução pulável e entrega M01–M11. A próxima missão começa ao falar com ele.
+  - **Raul:** oferece 3 contratos de exploração renovados a cada 2 h, 1 ativo por vez, com recompensa por nível de perigo da região. Liberado depois da M05.
+
+### D-028 — Primeiro evento dinâmico: Nevoeiro
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** 25% de chance por ciclo, 4–6 min, com aviso. Reduz a visão do jogador **e** a detecção das criaturas.
+- **Consequências:** tempestade, queda de energia, comboio e expedição especial ficam para depois.
+
+### D-029 — Regiões abertas com perigo crescente
+- **Data:** 03/12/2026 · **Decidido por:** I1
+- **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
