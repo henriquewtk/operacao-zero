@@ -9,12 +9,12 @@
 
 ## 1. Visão geral
 
-- **28 scripts**: 1 `Script` de servidor, 1 `LocalScript` de cliente, 1 `Script` vazio (`Health`) e 25 `ModuleScript`s.
-- **Servidor:** um único `Script` (`ServerBootstrap`) carrega 7 serviços em ordem. Primeiro chama `Init()` em todos, depois `Start()`.
-- **Cliente:** um único `LocalScript` (`ClientController`) carrega 6 controladores em ordem e chama `Start()` em cada um. O `WindowManager` não está no `LOAD_ORDER`: os outros controladores o usam via `require`.
+- **34 scripts**: 1 `Script` de servidor, 1 `LocalScript` de cliente, 1 `Script` vazio (`Health`) e 31 `ModuleScript`s.
+- **Servidor:** um único `Script` (`ServerBootstrap`) carrega 9 serviços em ordem. Primeiro chama `Init()` em todos, depois `Start()`.
+- **Cliente:** um único `LocalScript` (`ClientController`) carrega 8 controladores em ordem e chama `Start()` em cada um. O `WindowManager` não está no `LOAD_ORDER`: os outros controladores o usam via `require`.
 - **Dados de design** (itens, receitas, loot, missões, números) ficam em ModuleScripts de `ReplicatedStorage`, separados da lógica.
 - **Comunicação interna** entre serviços: hub `ServerEvents` (`On` / `Fire`).
-- **Comunicação cliente ↔ servidor:** 9 `RemoteEvent`s, todos validados e com limite de frequência.
+- **Comunicação cliente ↔ servidor:** 13 `RemoteEvent`s, todos validados e com limite de frequência.
 
 O código vive **só no place** (D-002, D-003). Os caminhos citados aqui são caminhos do Studio.
 
@@ -26,8 +26,7 @@ O código vive **só no place** (D-002, D-003). Os caminhos citados aqui são ca
 
 ```text
 PlayerDataService → SurvivalService → InventoryService → ResourceService
-→ CraftingService → LootService → MissionService → BuildingService
--- reservado (comentado): StorageService (T-012)
+→ CraftingService → LootService → MissionService → BuildingService → StorageService
 ```
 
 - Cada `require`, `Init` e `Start` roda em `pcall`. Um serviço com erro gera `warn` e **não derruba** os outros.
@@ -38,7 +37,7 @@ PlayerDataService → SurvivalService → InventoryService → ResourceService
 
 ```text
 HUDController → SurvivalController → InventoryController
-→ CraftingController → LootController → MissionController → BuildingController
+→ CraftingController → LootController → MissionController → BuildingController → StorageController
 -- previstos (comentado): InputController, InteractionController, CameraController
 ```
 
@@ -54,12 +53,13 @@ Use estas funções em vez de duplicar lógica.
 |---|---|---|---|
 | `PlayerDataService` | `GetData(p)`, `WaitForData(p, timeout)`, `AddCredits(p, n, reason)`, `SpendCredits(p, n, reason)`, `AddXP(p, n)`, `OnDataLoaded(cb)`, `IsPersistent()`, `GetBaseData(p)` (documento da base; `nil` = não carregou) | — | — |
 | `SurvivalService` | `Apply(p, {Hunger, Thirst, Energy, Health})`, `GetStats(p)`, `SetSpeedMultiplier(p, fonte, mult)`, `SetResting(p, bool)` | `SetSprint` | — |
-| `InventoryService` | `AddItem(p, id, qty, silent)`, `RemoveItem(p, id, qty, silent)`, `CountItem(p, id)`, `CanAdd(p, id, qty)`, `Refresh(p)`, `SpawnWorldItem(id, qty, pos, opts)`, `GiveOrDrop(p, id, qty)` | `InventoryAction` | dispara `ItemGained`, `ItemUsed`, `InventorySorted`, `Interact` |
+| `InventoryService` | `AddItem(p, id, qty, silent)`, `RemoveItem(p, id, qty, silent)`, `PutInSlot(p, slot, id, qty)` e `TakeFromSlot(p, slot, qty)` (um espaço exato; silenciosos; T-012), `CountItem(p, id)`, `CanAdd(p, id, qty)`, `Refresh(p)`, `SpawnWorldItem(id, qty, pos, opts)`, `GiveOrDrop(p, id, qty)` | `InventoryAction` | dispara `ItemGained`, `ItemUsed`, `InventorySorted`, `Interact` |
 | `ResourceService` | — | (ProximityPrompts) | dispara `Harvest`, `ItemGained` |
 | `CraftingService` | `UnlockRecipe(p, id)` | `CraftRequest` | dispara `Crafted` |
 | `LootService` | `Roll(nomeTabela)` | (ProximityPrompts) | dispara `ItemGained`, `Searched` |
 | `MissionService` | — | `MissionAction` | escuta todos os eventos acima |
 | `BuildingService` | — (a base é salva no documento do `PlayerDataService`, T-013) | `BuildRequest` | dispara `BaseClaimed`, `Built` |
+| `StorageService` | — (o baú fica no documento da base, T-012) | `StorageAction` | — |
 
 **Módulos de apoio** (`ServerScriptService/Server/Modules`):
 
@@ -79,6 +79,7 @@ Use estas funções em vez de duplicar lógica.
 | Missões (ação) | 2/s, rajada 4 |
 | Missões (interagir) | 2/s, rajada 3 |
 | Construção | `BuildingConfig.PlacePerSecond` (4/s, rajada 4) |
+| Baús | 12/s, rajada 24 |
 
 ---
 
@@ -117,6 +118,8 @@ Todos são `RemoteEvent`. Não há `RemoteFunction`.
 | `MissionUpdate` | S→C | — (`missions, event`) | MissionService |
 | `BuildRequest` | C→S | `"Claim", ponto, rot` · `"Place", pieceId, ponto, rot` · `"Remove", uid` · `"Upgrade"` · `"Move"` · `"Refresh"` | BuildingService |
 | `BuildState` | S→C | — (`{ Flag, Level, Pieces }`, `{ Stored = true, Level }` para base guardada, ou `nil`) | BuildingService |
+| `StorageAction` | C→S | `"Open", uid` · `"Close"` · `"Deposit", espaçoMochila, espaçoBaú?, metade?` · `"Withdraw", espaçoBaú, espaçoMochila?, metade?` · `"Move", de, para` · `"StoreAll"` | StorageService |
+| `StorageUpdate` | S→C | — (`{ Uid, Slots }` do baú aberto, ou `nil` = fechou) | StorageService |
 
 **Checklist para todo Remote novo:** validar tipos (`typeof`), validar limites e IDs contra a config, validar distância quando houver objeto, passar pelo `RateLimiter` e nunca aceitar do cliente valores de recompensa, preço ou dano.
 
@@ -145,7 +148,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 **Regras de prompts:**
 - O prompt de missão usa a tecla **F**, `AlwaysShow`, alcance 8 (o servidor aceita até 12 studs) e segura por 1 s. O cliente só o mostra quando ele é o objetivo atual.
 - Dois prompts com a mesma tecla muito próximos: um esconde o outro. Use `PromptKey` ou afaste os objetos.
-- Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água.
+- Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água, com alcance **6**. No baú: **E** "Abrir baú" (`OpenChestPrompt`), alcance 10. A bandeira tem alcance menor porque, com a mesma tecla, o Roblox mostra o prompt mais no centro da tela, e a bandeira vencia o baú perto dela.
 
 **Regiões** não são peças: são caixas em `Configuration/Regions`. Hoje só existe `Refugio` (centro `0, 50, -40`, tamanho `560 × 200 × 560`).
 
@@ -196,6 +199,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
     NextUid = 1,
     Permissions = {},     -- Fase 6 (D-008)
     MovedAt = 0,          -- os.time() da última mudança de lugar (espera de 10 min)
+    Chests = { ["uid"] = { ["1".."12"] = { Id, Qty } } }, -- T-012: conteúdo de cada baú (uid da peça), mesmo formato da mochila
 }
 ```
 
@@ -223,18 +227,18 @@ Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` 
 ```text
 ReplicatedStorage/
 ├── Configuration/  GameConfig, Regions, SurvivalConfig, InventoryConfig,
-│                   ResourceConfig, LootConfig, Missions
+│                   ResourceConfig, LootConfig, Missions, BuildingConfig
 ├── CraftingRecipes/Recipes
 ├── ItemDefinitions/Items
-├── Remotes/        (9 RemoteEvents, seção 5)
+├── Remotes/        (13 RemoteEvents, seção 5)
 ├── UITemplates/ItemSlot
 ├── Shared/         (vazia)
-└── Modules/        (vazia)
+└── Modules/        BuildingRules
 
 ServerScriptService/Server/
 ├── ServerBootstrap
 ├── Modules/   RateLimiter, ServerEvents
-└── Services/  PlayerData, Survival, Inventory, Resource, Crafting, Loot, Mission
+└── Services/  PlayerData, Survival, Inventory, Resource, Crafting, Loot, Mission, Building, Storage
 
 ServerStorage/   ItemModels, BuildingModels, EnemyModels, VehicleModels, LootTemplates  (todas vazias)
 
@@ -242,9 +246,9 @@ StarterPlayer/
 ├── StarterCharacterScripts/Health   (vazio de propósito: desliga a regen padrão)
 └── StarterPlayerScripts/Client/
     ├── ClientController
-    └── Controllers/  HUD, Survival, Inventory, WindowManager, Crafting, Loot, Mission
+    └── Controllers/  HUD, Survival, Inventory, WindowManager, Crafting, Loot, Mission, Building, Storage
 
-StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI
+StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI
 
 Workspace/
 ├── Map/Refugio/   Vegetacao (120 árvores), Sucata (4 pilhas), Arbustos (6),
@@ -285,7 +289,7 @@ Workspace/
 
 ---
 
-## 12. Construção (Fase 4, T-011 e T-013)
+## 12. Construção (Fase 4, T-011, T-012 e T-013)
 
 **Arquivos:**
 
@@ -321,4 +325,13 @@ Workspace/
 - **Melhorar** (prompt E na bandeira): primeiro confere o lote maior com `Rules.CheckClaim`; se falhar, mostra "Sem espaço para expandir aqui. Mude a base de lugar.". Depois confere os materiais e os créditos, cobra tudo sem pausa e atualiza `PlotSize`/`Level` na pasta. No nível máximo, o `UpgradePrompt` some.
 - Peça com `Id` que não existe mais na config: aviso no Output, e ela sai do documento. **Não mude os `Id` das peças.**
 
-**Ainda não feito (outras tarefas):** baú com itens e "só sai vazio" (T-012), cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018), modelos do I2 (T-016).
+**Baús (T-012):**
+- **Abrir:** prompt E no baú, só para o dono. O servidor só procura o baú na pasta da base do próprio jogador (`PieceUid`, `PieceId == "Chest"`) e confere a distância (`BuildingConfig.ChestDistance`, 12 studs) em **todo** pedido. Longe, baú removido ou base guardada: o servidor manda `nil` e o cliente fecha.
+- **Mover itens:** com o baú aberto, clicar num espaço da mochila guarda a pilha, e clicar num espaço do baú pega a pilha de volta. Arrastar põe no espaço exato; se ele estiver ocupado por outro item, vai para onde couber. "Mover metade" (botão) vale para clique e arrasto. "Guardar tudo" guarda a mochila inteira, **menos a barra rápida**. Arrastar dentro do baú move ou junta pilhas.
+- **Limites:** 12 espaços (`BuildingConfig.ChestSlots`), o mesmo `MaxStack` da mochila e sem limite de peso no baú. Ao tirar, vale o peso da mochila. Mensagens: "Baú cheio.", "Mochila cheia." e "Baú cheio: parte dos itens ficou na mochila.".
+- **Salvar:** o conteúdo fica em `Chests[uid]` no documento da base (seção 7) e é salvo junto com ela. Mudar a base de lugar mantém os baús; fincar uma base **nova** zera `Chests`.
+- **Remover:** o `BuildingService` recusa com "Esvazie o baú antes de remover." enquanto houver itens. Removido vazio, `Chests[uid]` sai do documento.
+- **Cliente:** o `StorageController` monta 12 `ItemSlot` (atributo `ChestSlot`) em `InventoryUI.Window.ChestPanel.Grid` e abre a janela da mochila com o painel no lugar de `Details`. Ele usa o que o `InventoryController` exporta: `PaintStack(botão, pilha)`, `HookDrag(botão, podeArrastar, aoSoltar, aoClicar)`, `SlotAt(posição)` e `SetTransfer({ Click, Drop } ou nil)`. Com um `SetTransfer` ativo, clique e arrasto para fora da mochila vão para o baú.
+- **Nomes da interface (para o I2):** `InventoryUI.Window.ChestPanel.{Title, Grid, StoreAll, Half}`. `Grid` tem um `UIGridLayout`, e os espaços `Chest1..Chest12` são criados pelo código.
+
+**Ainda não feito (outras tarefas):** cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018), modelos do I2 (T-016).
