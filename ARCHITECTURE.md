@@ -52,14 +52,14 @@ Use estas funções em vez de duplicar lógica.
 
 | Serviço | Funções públicas | Remotes que escuta | Eventos internos |
 |---|---|---|---|
-| `PlayerDataService` | `GetData(p)`, `WaitForData(p, timeout)`, `AddCredits(p, n, reason)`, `SpendCredits(p, n, reason)`, `AddXP(p, n)`, `OnDataLoaded(cb)`, `IsPersistent()` | — | — |
+| `PlayerDataService` | `GetData(p)`, `WaitForData(p, timeout)`, `AddCredits(p, n, reason)`, `SpendCredits(p, n, reason)`, `AddXP(p, n)`, `OnDataLoaded(cb)`, `IsPersistent()`, `GetBaseData(p)` (documento da base; `nil` = não carregou) | — | — |
 | `SurvivalService` | `Apply(p, {Hunger, Thirst, Energy, Health})`, `GetStats(p)`, `SetSpeedMultiplier(p, fonte, mult)`, `SetResting(p, bool)` | `SetSprint` | — |
 | `InventoryService` | `AddItem(p, id, qty, silent)`, `RemoveItem(p, id, qty, silent)`, `CountItem(p, id)`, `CanAdd(p, id, qty)`, `Refresh(p)`, `SpawnWorldItem(id, qty, pos, opts)`, `GiveOrDrop(p, id, qty)` | `InventoryAction` | dispara `ItemGained`, `ItemUsed`, `InventorySorted`, `Interact` |
 | `ResourceService` | — | (ProximityPrompts) | dispara `Harvest`, `ItemGained` |
 | `CraftingService` | `UnlockRecipe(p, id)` | `CraftRequest` | dispara `Crafted` |
 | `LootService` | `Roll(nomeTabela)` | (ProximityPrompts) | dispara `ItemGained`, `Searched` |
 | `MissionService` | — | `MissionAction` | escuta todos os eventos acima |
-| `BuildingService` | — (base só na memória até a T-013) | `BuildRequest` | dispara `BaseClaimed`, `Built` |
+| `BuildingService` | — (a base é salva no documento do `PlayerDataService`, T-013) | `BuildRequest` | dispara `BaseClaimed`, `Built` |
 
 **Módulos de apoio** (`ServerScriptService/Server/Modules`):
 
@@ -115,8 +115,8 @@ Todos são `RemoteEvent`. Não há `RemoteFunction`.
 | `LootState` | S→C | — (`cooldowns, serverTime`) | LootService |
 | `MissionAction` | C→S | `action` (`Refresh`) | MissionService |
 | `MissionUpdate` | S→C | — (`missions, event`) | MissionService |
-| `BuildRequest` | C→S | `"Claim", ponto, rot` · `"Place", pieceId, ponto, rot` · `"Remove", uid` · `"Refresh"` | BuildingService |
-| `BuildState` | S→C | — (`{ Flag, Level, Pieces }` ou `nil`) | BuildingService |
+| `BuildRequest` | C→S | `"Claim", ponto, rot` · `"Place", pieceId, ponto, rot` · `"Remove", uid` · `"Upgrade"` · `"Move"` · `"Refresh"` | BuildingService |
+| `BuildState` | S→C | — (`{ Flag, Level, Pieces }`, `{ Stored = true, Level }` para base guardada, ou `nil`) | BuildingService |
 
 **Checklist para todo Remote novo:** validar tipos (`typeof`), validar limites e IDs contra a config, validar distância quando houver objeto, passar pelo `RateLimiter` e nunca aceitar do cliente valores de recompensa, preço ou dano.
 
@@ -145,6 +145,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 **Regras de prompts:**
 - O prompt de missão usa a tecla **F**, `AlwaysShow`, alcance 8 (o servidor aceita até 12 studs) e segura por 1 s. O cliente só o mostra quando ele é o objetivo atual.
 - Dois prompts com a mesma tecla muito próximos: um esconde o outro. Use `PromptKey` ou afaste os objetos.
+- Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água.
 
 **Regiões** não são peças: são caixas em `Configuration/Regions`. Hoje só existe `Refugio` (centro `0, 50, -40`, tamanho `560 × 200 × 560`).
 
@@ -168,7 +169,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
     Inventory = {},            -- ["1".."24"] = { Id, Qty }  (chaves texto)
     Survival = { Hunger = 100, Thirst = 100, Energy = 100 },
     Equipment = {},
-    Base = { Owned = false, Structures = {} },   -- Fase 4
+    Base = { Owned = false, Level = 0 },         -- Fase 4: só o resumo (D-036); perfis antigos ainda têm Structures = {} vazio
     Missions = { Completed = {}, Active = {} },  -- Completed[id] = os.time(); Active[id] = { Step, Progress }
     UnlockedRecipes = {},      -- [recipeId] = true
     LootCooldowns = {},        -- [ContainerId] = os.time() de liberação
@@ -182,7 +183,21 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 1. Só o `PlayerDataService` fala com o DataStore.
 2. Campo novo: adicione ao `newTemplate()`; o `reconcile` preenche os perfis antigos.
 3. Mudança de formato: suba `SchemaVersion` e escreva `Migrations[n]`.
-4. 📘 Fase 4 (D-007): a base é salva ao sair e recriada ao entrar. 💡 Proposta do I3: guardar as estruturas numa store separada (`OperacaoZero_Bases`, chave `Base_<UserId>`), para não estourar 4 MB por chave. Hoje o save só tem `Base = { Owned, Structures }`. Precisa virar decisão no `DECISIONS.md` antes da T-013.
+4. Bases (D-036, T-013): store `OperacaoZero_Bases`, chave `Base_<UserId>` (nomes em `GameConfig.Data.BaseStoreName`/`BaseKeyPrefix`). O `PlayerDataService` carrega a base logo depois do perfil (antes do `OnDataLoaded`) e a salva junto com ele: autosave, ao sair e no `BindToClose`, com a mesma trava de sessão (`lockAndLoad`/`writeLocked`). Se a base não carregar, `GetBaseData` devolve `nil` e o `BuildingService` recusa os pedidos, para nunca sobrescrever a base real. Sem DataStore (Studio sem API), a base é temporária.
+
+**Documento da base** (`newBaseTemplate()` em `PlayerDataService`; quem escreve é o `BuildingService`):
+
+```lua
+{
+    SchemaVersion = 1,
+    Level = 0,            -- 0 = sem base
+    Flag = { X, Y, Z, R }, -- bandeira no mundo (R = giro em passos de 90°); nil com Level >= 1 = base guardada
+    Pieces = { ["uid"] = { Id, X, Y, Z, R, T, F } }, -- posição e giro relativos à bandeira; T = hora da colocação (regra dos 60 s); F = OnFloor
+    NextUid = 1,
+    Permissions = {},     -- Fase 6 (D-008)
+    MovedAt = 0,          -- os.time() da última mudança de lugar (espera de 10 min)
+}
+```
 
 ---
 
@@ -266,10 +281,11 @@ Workspace/
 - **Nomes de elementos de interface:** não use nomes que já são métodos de `Instance` (`Remove`, `Destroy`, `Clone`, `Name`...). `Tabs.Remove` devolve a função `Instance:Remove`, não o botão. Por isso as abas da construção se chamam `BuildTab` e `RemoveTab`.
 - **Chaves com `math.round`:** `math.round(-0.3)` dá `-0`, e `tostring(-0)` é `"-0"`, uma chave diferente de `"0"`. Monte chaves com `string.format("%d", n)`.
 - **Prévias finas somem na grama alta do terreno.** Use peças de pelo menos 1 stud de altura e um `Highlight` com `DepthMode = AlwaysOnTop`.
+- **`RemoveItem(..., true)` (silencioso) não atualiza a mochila no cliente.** Depois de tirar itens assim, chame `InventoryService:Refresh(p)` uma vez (ou dê um `AddItem` não silencioso, como o crafting faz). Na T-011 a construção esquecia isso; corrigido na T-013.
 
 ---
 
-## 12. Construção (Fase 4, T-011)
+## 12. Construção (Fase 4, T-011 e T-013)
 
 **Arquivos:**
 
@@ -277,7 +293,7 @@ Workspace/
 |---|---|
 | `ReplicatedStorage/Configuration/BuildingConfig` | Todos os números da spec (grade, distâncias, níveis, 11 peças com custo, tamanho, nível e encaixe). **O I1 ajusta aqui.** |
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
-| `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place` e `Remove`; tudo validado no servidor. |
+| `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
 | `StarterGui/BuildingUI` + `HUD/BuildButton` | Tela funcional e simples. O visual é do I2 (T-014), **mantendo os nomes** abaixo. |
 
@@ -286,7 +302,7 @@ Workspace/
 **Distância de POI:** medida da **caixa** do modelo (`BuildingConfig.POIs`, por nome em `Map/Refugio`) até a borda do lote. A spec diz "do centro do POI"; para a estrada, que tem 220 studs, o centro deixaria construir em cima dela.
 
 **No mapa:** `Workspace/PlayerBases/<UserId>` (Folder) tem os atributos `Owner`, `PlotCenter`, `PlotSize` e `Level`, com:
-- `Flag`: Model; as partes têm o atributo `IsFlag` e não bloqueiam peças;
+- `Flag`: Model; as partes têm o atributo `IsFlag` e não bloqueiam peças. No `Pole` ficam os prompts `UpgradePrompt` (só enquanto existe nível seguinte) e `MovePrompt`, com os atributos `BuildAction` e `Owner`. O cliente abre a confirmação (`BuildingUI.Confirm`) e manda `"Upgrade"` ou `"Move"`;
 - `Pieces/<peça>`: cada peça tem os atributos `PieceUid`, `PieceId` e `Owner`. A bancada e a fogueira ganham a tag `CraftingStation`.
 
 **Modelos do I2 (T-010/T-016):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`.
@@ -294,6 +310,15 @@ Workspace/
 **Nomes da interface (contrato para a T-014):**
 `BuildingUI.Window.{Header.Close, Tabs.BuildTab, Tabs.RemoveTab, Status, List.RowTemplate.{PieceName, Cost}}`, `BuildingUI.ActionBar.{Reason, Hint, Buttons.{Rotate, Place, Cancel}}`, `BuildingUI.Confirm.{Text, Yes, No}`, `HUD.BuildButton`.
 
-**Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`, mais `Permissions = {}` (Fase 6). Para salvar (T-013, D-036), converta `CFrame` para relativo à bandeira.
+**Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`. A base guardada é `{ Stored = true, Level }`. O documento salvo está na seção 7.
 
-**Ainda não feito (outras tarefas):** salvar a base e o modo "guardada" (T-013), mudar a base de lugar (T-013), nível 2 (T-013), baú com itens (T-012), cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018). **Até a T-013, a base some quando o dono sai, e a bandeira e os materiais gastos se perdem.**
+**Salvar, voltar e guardar (T-013, D-007):**
+- Cada mudança (fincar, colocar, remover, melhorar) regrava o documento. O `PlayerDataService` salva o documento no autosave, ao sair e no `BindToClose`. Ao sair, a pasta da base some do mapa.
+- **Ao entrar:** se o lugar salvo passa no `Rules.CheckClaim` (outros lotes, POIs, região, chão), a base volta igual. Se não passa, fica **guardada** e o jogador recebe "Sua base está guardada. Escolha um novo local".
+- **Base guardada:** o menu mostra só "Fincar bandeira (base guardada)", sem gastar outra bandeira. A prévia usa o lote do nível da base. A base inteira volta onde a bandeira for fincada, **girada junto com a bandeira** (R).
+- **Cerca e fogueira no chão:** na volta, a altura é recalculada pelo terreno do lugar novo. As outras peças mantêm a altura relativa à bandeira.
+- **Mudar de lugar** (prompt F na bandeira): grátis, com espera de `BuildingConfig.MoveCooldown` (600 s) entre mudanças. A primeira mudança é livre. A base fica guardada, e o documento fica sem `Flag`; se o jogador sair assim, continua guardada.
+- **Melhorar** (prompt E na bandeira): primeiro confere o lote maior com `Rules.CheckClaim`; se falhar, mostra "Sem espaço para expandir aqui. Mude a base de lugar.". Depois confere os materiais e os créditos, cobra tudo sem pausa e atualiza `PlotSize`/`Level` na pasta. No nível máximo, o `UpgradePrompt` some.
+- Peça com `Id` que não existe mais na config: aviso no Output, e ela sai do documento. **Não mude os `Id` das peças.**
+
+**Ainda não feito (outras tarefas):** baú com itens e "só sai vazio" (T-012), cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018), modelos do I2 (T-016).
