@@ -248,6 +248,17 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Requisito:** a mesma proteção do perfil: `UpdateAsync`, trava de sessão, autosave, salvar ao sair e no `BindToClose`.
 - **Consequência:** o campo `Base` do perfil guarda só o resumo (ex.: se tem base e o nível). Vale para a T-013.
 
+### D-037 — Correções das missões M05–M07 e objetivo "ter na mochila"
+- **Data:** 03/12/2026 · **Decidido por:** I1, a partir dos achados da T-005 (I3)
+- **Contexto:** seguindo só os objetivos, o jogador ficava sem material para fabricar (M05, M06) ou travava esperando loot (M07: 14 min parado com tecido na mochila).
+- **Decisão:**
+  1. **"Ter na mochila":** objetivos de coletar (`Collect`) passam a contar o que o jogador **já tem** na mochila (`CountItem` ≥ N). Se ele já tem, o passo conclui na hora.
+  2. **M05:** novo passo "Junte 3 madeiras" antes de "Fabrique uma machadinha". A receita não muda.
+  3. **M06:** reordenada para que as pedras (e a madeira, se a receita pedir) venham **antes** de fabricar a picareta: tecido → corda → juntar os materiais da picareta → fabricar a picareta.
+  4. **Regra geral para missões:** antes de todo passo "Fabrique X", a missão garante passos "ter na mochila" para os ingredientes que os passos anteriores não garantem.
+  5. **Dano de queda mantido:** 8 studs = 0, 15 ≈ 4, 40 ≈ 64.
+- **Responsável:** I3 faz o código e os dados juntos (T-039), porque mexem no mesmo arquivo `Configuration/Missions`. O I1 aprova.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
