@@ -423,11 +423,11 @@ Os outros eventos do GDD (tempestade, queda de energia, comboio, expedição esp
 | `INTRO_02` | Texto sobre fundo escuro | Primeiro caiu a energia. Depois os telefones. Em uma semana, as cidades estavam vazias. |
 | `INTRO_03` | Texto | Ninguém explicou o que aconteceu. Chamaram de **O Colapso**, e cada um seguiu como pôde. |
 | `INTRO_04` | Texto | Você não lembra como chegou aqui. Só lembra de andar... até não aguentar mais. |
-| `INTRO_05` | O personagem acorda no abrigo. Elias está ao lado. | **Elias:** Ei, calma. Você está segura aqui... ou seguro. Desculpa, faz tempo que não converso com gente nova. \| Eu sou o Elias. Te achei perto da estrada ontem à noite, sem forças. |
+| `INTRO_05` | O personagem acorda no abrigo. Elias está ao lado. | **Elias:** Ei, calma. Você está a salvo aqui. Desculpa, faz tempo que não converso com gente nova. \| Eu sou o Elias. Te achei perto da estrada ontem à noite, sem forças. |
 | `INTRO_06` | Elias entrega a mochila | **Elias:** Tome, é pouca coisa: água, comida e um curativo. \| Aqui ninguém sobrevive sozinho, {nome}. Mas todo mundo começa aprendendo a cuidar de si. |
 | `INTRO_07` | Transição para a M01 | **Elias:** Primeira lição: água antes de tudo. Vem comigo. |
 
-> A fala `INTRO_05` brinca com o fato de o Elias não saber o gênero do jogador. **Alternativa neutra**, se o I1 preferir: "Ei, calma. Você está a salvo aqui."
+> `INTRO_05` e `MARTA_SELL_LIMIT` usam a versão neutra (decisão do I1 na revisão da T-027).
 
 ---
 
@@ -445,9 +445,9 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 | `ELIAS_M03_DONE` | | Boas tábuas. Meu velho capitão diria que você tem mão firme. |
 | `ELIAS_M04_OFFER` | M04 Primeira expedição | Tem um acampamento abandonado a oeste. Deixaram uma caixa lacrada lá. \| Traga ela para mim. E volte antes de escurecer, se puder. |
 | `ELIAS_M04_DONE` | | Você voltou. Isso é o mais importante numa expedição: voltar. \| Vamos ver o que tem nessa caixa... suprimentos. Alguém se preparou bem. Pena que não voltou. |
-| `ELIAS_M05_OFFER` | M05 Preparação | Lá fora, ferramenta boa é a diferença entre um dia de trabalho e uma semana. \| Quebre uma rocha, faça uma machadinha e arrume essa mochila. Bombeiro bagunçado não acha a mangueira na hora do fogo. |
+| `ELIAS_M05_OFFER` | M05 Preparação | Lá fora, ferramenta boa é a diferença entre um dia de trabalho e uma semana. \| Quebre uma rocha, junte 3 madeiras e faça uma machadinha. \| E arrume essa mochila: bombeiro bagunçado não acha a mangueira na hora do fogo. |
 | `ELIAS_M05_DONE` | | Agora sim, parece alguém preparado. \| Ah, o Raul andou perguntando de você. Ele tem trabalho para quem não tem medo de andar. |
-| `ELIAS_M06_OFFER` | M06 Pedra sobre pedra | Para quebrar pedra direito, você precisa de uma picareta. Para a picareta, de corda. Para a corda, de tecido. \| Tudo neste mundo é uma corrente. Comece pelo primeiro elo. |
+| `ELIAS_M06_OFFER` | M06 Pedra sobre pedra | Para quebrar pedra direito, precisa de picareta. Ela leva corda, e a corda, tecido. \| Tudo neste mundo é uma corrente. Comece pelo primeiro elo. |
 | `ELIAS_M06_DONE` | | Picareta na mão. Agora nenhuma pedra fica no seu caminho. |
 | `ELIAS_M07_OFFER` | M07 Primeiros socorros | Todo mundo se machuca. Quem sobrevive é quem sabe fazer um curativo. \| Junte tecido e faça alguns. Deixe sempre um na barra rápida. |
 | `ELIAS_M07_DONE` | | Muito bem. Agora você pode fazer kits médicos também, mas não gaste à toa. |
@@ -456,8 +456,8 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 | `ELIAS_M09_OFFER` | M09 Sucateiro | Metal é ouro hoje em dia. Com chapas, dá para fazer telhado, ferramenta, quase tudo. \| Desmonte mais sucata e faça algumas chapas na bancada. |
 | `ELIAS_M09_DONE` | | A Marta paga bem por chapas, se um dia você precisar de créditos. Mas pechinche: ela gosta. |
 | `ELIAS_M10_OFFER` | M10 Luz na escuridão | As noites aqui são longas, e lá fora tem coisa que prefere o escuro. \| Revire o Refúgio atrás de material e faça algumas tochas. |
-| `ELIAS_M10_DONE` | | Fogo na mão. Passei a vida apagando incêndios... e agora ensino a acender. \| Quando eu ainda era bombeiro, recebemos uma ordem estranha na última noite: isolar a Zona Industrial. Nunca disseram por quê. |
-| `ELIAS_M11_OFFER` | M11 Meu canto | Você já se vira bem. Está na hora de ter um lugar seu. \| Faça uma bandeira de base, escolha um canto e levante umas paredes. Um baú também, para guardar o que é seu. |
+| `ELIAS_M10_DONE` | | Fogo na mão. Passei a vida apagando incêndios... e agora ensino a acender. \| Na minha última noite de bombeiro, veio uma ordem estranha: isolar a Zona Industrial. \| Nunca disseram por quê. |
+| `ELIAS_M11_OFFER` | M11 Meu canto | Você já se vira bem. Está na hora de ter um lugar seu. \| Faça uma bandeira de base, escolha um canto e levante umas paredes. \| Um baú também, para guardar o que é seu. |
 | `ELIAS_M11_DONE` | | Bem-vindo ao seu primeiro lar no fim do mundo. \| Daqui pra frente, o caminho é seu. Mas a porta do abrigo está sempre aberta. |
 
 > **Gancho da história:** a fala `ELIAS_M10_DONE` é a primeira pista do Colapso. Ela conversa com os documentos do capítulo 1 (T-028) e com a Zona Industrial.
@@ -487,13 +487,11 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 | `MARTA_SELL_OK` | Vendeu algo | Negócio fechado! Não conte para ninguém quanto eu paguei, hein. |
 | `MARTA_NO_CREDITS` | Créditos insuficientes | Ih, faltaram {x} créditos. Fiado eu não faço, nem no fim do mundo. |
 | `MARTA_BAG_FULL` | Mochila cheia | Sua mochila não cabe nem um alfinete. Libere espaço primeiro. |
-| `MARTA_SELL_LIMIT` | Atingiu o limite diário de venda | Meu cofre de hoje fechou, querido. Volte amanhã que eu compro mais. |
+| `MARTA_SELL_LIMIT` | Atingiu o limite diário de venda | Meu cofre de hoje fechou. Volte amanhã que eu compro mais. |
 | `MARTA_BACKPACK` | Comprou a Mochila reforçada | Costurei essa com as próprias mãos. Seis bolsos a mais e muito mais estilo! |
 | `MARTA_BACKPACK_OWNED` | Já tem a Mochila reforçada | Você já tem a minha melhor mochila. Melhor que essa, só se eu fizer outra... e eu não vou. |
 | `MARTA_NIGHT` | Conversar à noite | Loja aberta 24 horas. Não tenho mais nada pra fazer mesmo. |
 | `MARTA_BYE` | Fechar a loja | Volte sempre! E traga coisa boa. |
-
-> `MARTA_SELL_LIMIT` usa "querido". **Alternativa neutra:** "Meu cofre de hoje fechou. Volte amanhã que eu compro mais."
 
 ---
 
@@ -502,7 +500,7 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 | ID | Quando | Texto |
 |---|---|---|
 | `RAUL_LOCKED` | Conversar antes da M05 | Opa! Sou o Raul, explorador. Quando o Elias disser que é hora, me procure. Tenho trabalho dos bons. |
-| `RAUL_FIRST` | Primeira conversa depois da M05 | Finalmente! O Elias falou bem de você. \| Eu mapeio o que tem lá fora e preciso de gente para os serviços. Paga bem e quase nunca é perigoso. Quase. |
+| `RAUL_FIRST` | Primeira conversa depois da M05 | Finalmente! O Elias falou bem de você. \| Eu mapeio o que tem lá fora e preciso de gente para os serviços. \| Paga bem e quase nunca é perigoso. Quase. |
 | `RAUL_GREET_1` | Conversas seguintes | E aí, pronto para mais uma? Olha o que eu tenho hoje. |
 | `RAUL_GREET_2` | Variação | Sabia que uma vez eu enfrentei cinco lobos sozinho? Tá, eram dois. E eu corri. Mas corri bem! |
 | `RAUL_GREET_3` | Variação | Cada contrato é um pedaço do mapa que a gente conhece melhor. |
@@ -519,10 +517,10 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 ---
 
 ### Checklist de revisão (I1)
-- [ ] Ler todas as falas em voz alta e cortar o que estiver longo.
-- [ ] Escolher entre as versões com gênero e as neutras (`INTRO_05`, `MARTA_SELL_LIMIT`).
-- [ ] Conferir que nenhuma fala revela demais sobre o Colapso (só pistas).
-- [ ] Depois do Bloco 5B, testar no celular se cabe na caixa de diálogo.
+- [x] Ler todas as falas em voz alta e cortar o que estiver longo. ✅ Nenhuma tela passa de ~100 caracteres. `ELIAS_M05_OFFER` e `ELIAS_M06_OFFER` seguem a ordem da D-037.
+- [x] Escolher entre as versões com gênero e as neutras (`INTRO_05`, `MARTA_SELL_LIMIT`). ✅ Neutras.
+- [x] Conferir que nenhuma fala revela demais sobre o Colapso (só pistas). ✅
+- [ ] Depois do Bloco 5B, testar no celular se cabe na caixa de diálogo (fica para a T-033).
 
 ---
 
@@ -842,13 +840,13 @@ Brute = {
 ### Recompensa e mensagem do capítulo
 - Ao coletar os 8: **200 créditos + 150 XP** (spec da Fase 5, 5.9).
 - **Mensagem na tela** (`DOC_CH1_COMPLETE`): *"Capítulo 1 completo: O Apagão Não Foi Acidente. Alguém sabia. Alguém planejou. Mas quem... ou o quê?"*
-- 💡 **Sugestão:** depois do capítulo completo, uma fala nova do Elias (`ELIAS_CH1`): *"Você leu tudo isso? ...Então não sou só eu que acho que aquilo foi planejado. Guarde esses papéis. Um dia eles vão fazer sentido."*
+- **Fala do Elias** depois do capítulo completo (`ELIAS_CH1`, aprovada): *"Você leu tudo isso? ...Então não sou só eu que acho que aquilo foi planejado. Guarde esses papéis. Um dia eles vão fazer sentido."*
 
 ### Checklist de revisão (I1)
 - [x] Aprovar a proposta dos infectados (cânone, item 4). ✅ Aprovado.
-- [ ] Conferir que nenhum documento cita "IA", "Instituto Aurora" ou "ZERO" como máquina. Isso fica para os capítulos 2 e 3.
-- [ ] Os textos de `DOC_06` e `DOC_08` são emocionais e com um pouco de tensão. Conferir se o tom está ok para 13+.
-- [ ] Aprovar a fala extra `ELIAS_CH1`.
+- [x] Conferir que nenhum documento cita "IA", "Instituto Aurora" ou "ZERO" como máquina. Isso fica para os capítulos 2 e 3. ✅
+- [x] Os textos de `DOC_06` e `DOC_08` são emocionais e com um pouco de tensão. Conferir se o tom está ok para 13+. ✅ Ok.
+- [x] Aprovar a fala extra `ELIAS_CH1`. ✅ Aprovada.
 
 ---
 

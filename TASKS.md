@@ -57,8 +57,8 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-024 | Aprovar o layout das regiões | I1 | Bloqueada | T-023 |
 | T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I2 | Bloqueada | T-024 |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I2 | A fazer (adiantável) | — |
-| T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Em revisão (rascunho v1 no `GDD.md`; falta o checklist de revisão do I1) | — |
-| T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Em revisão (rascunho v1 no `GDD.md`; infectados aprovados; falta o restante do checklist) | — |
+| T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
+| T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
 | T-029 | Itens novos (Bandeira, Couro, Carnes, Pé de cabra) + tabelas de loot novas + modelos de contrato do Raul | I1 | Concluída (`GDD.md`, D-032 e D-033; valores para ajustar no playtest) | — |
 | T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Bloqueada | T-017 |
 | T-031 | Playtest e aprovação do Bloco 5A | I1 | Bloqueada | T-030 |
