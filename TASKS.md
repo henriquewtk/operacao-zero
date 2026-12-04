@@ -25,7 +25,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-021 | Decidir as pendências restantes (retenção, monetização, vida, places, público) | I1 | Concluída (D-013 a D-021) | — |
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
 | T-005 | Testar as missões M05–M10 jogando até o fim | I3 | Concluída (aprovado pelo I1; M01–M10 passam; dano de queda corrigido; achados viraram D-037 e T-039) | T-002 |
-| T-039 | Corrigir M05–M07 e objetivo "ter na mochila" (D-037) | I3 | A fazer | — |
+| T-039 | Corrigir M05–M07 e objetivo "ter na mochila" (D-037) | I3 | Em revisão (Collect conta a mochila; M05, M06 e M10 ajustadas; place v19) | — |
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
 | T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |

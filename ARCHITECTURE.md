@@ -191,7 +191,9 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 
 **Tipos de objetivo de missão** que o `MissionService` entende (para o I1 usar em `Configuration/Missions`):
 `Interact`, `UseItem`, `Search`, `Harvest`, `Craft`, `Collect`, `Sort`, `Reach`, `Deliver`.
-`Reach` e `Deliver` usam `Position` + `Radius` (padrão 12) e são checados 1×/s. Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` (pedir ao I3).
+`Reach` e `Deliver` usam `Position` + `Radius` (padrão 12) e são checados 1×/s.
+`Collect` = **"ter na mochila"** (D-037): o progresso é `CountItem` (o que o jogador tem agora, até `Count`). Se ele já tem tudo, o passo conclui na hora, e passos `Collect` seguidos concluem juntos. O item **não** é consumido. A checagem roda no `ItemGained` (imediata) e 1×/s (cobre itens fabricados e largados). Regra para o I1: antes de todo `Craft`, um `Collect` para cada ingrediente que os passos anteriores não garantem.
+Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` (pedir ao I3).
 
 ---
 
