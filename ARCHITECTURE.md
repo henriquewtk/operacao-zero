@@ -97,7 +97,7 @@ Use estas funções em vez de duplicar lógica.
 | `BaseClaimed` | `player` | BuildingService (fincou a bandeira) |
 | `Built` | `player, pieceId` | BuildingService (colocou uma peça) |
 
-Hoje só o `MissionService` escuta esses eventos. Um serviço novo deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. `BaseClaimed` e `Built` já são disparados; o objetivo `Build` que os usa é a T-018.
+Hoje só o `MissionService` escuta esses eventos. Um serviço novo deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. `BaseClaimed` e `Built` alimentam o objetivo `Build` (T-018).
 
 ---
 
@@ -211,11 +211,12 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 |---|---|---|
 | Itens | 26 | BaseFlag (T-011), Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
 | Receitas | 11 | BaseFlag (T-011), Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
-| Missões | 10 | M01 … M10 |
+| Missões | 11 | M01 … M11 |
 | Tabelas de loot | 4 | Campsite, Car, House, Shelter |
 
 **Tipos de objetivo de missão** que o `MissionService` entende (para o I1 usar em `Configuration/Missions`):
-`Interact`, `UseItem`, `Search`, `Harvest`, `Craft`, `Collect`, `Sort`, `Reach`, `Deliver`.
+`Interact`, `UseItem`, `Search`, `Harvest`, `Craft`, `Collect`, `Sort`, `Reach`, `Deliver`, `Build`.
+`Build` (T-018): `Target = "Flag"` conta o evento `BaseClaimed` e conclui na hora se a base do jogador já está no mapa, porque uma segunda bandeira seria recusada. Com `Target = Id da peça` ou `Targets = { Ids }` (qualquer um), conta o evento `Built`, só para peças colocadas **depois** que o passo começou.
 `Reach` e `Deliver` usam `Position` + `Radius` (padrão 12) e são checados 1×/s.
 `Collect` = **"ter na mochila"** (D-037): o progresso é `CountItem` (o que o jogador tem agora, até `Count`). Se ele já tem tudo, o passo conclui na hora, e passos `Collect` seguidos concluem juntos. O item **não** é consumido. A checagem roda no `ItemGained` (imediata) e 1×/s (cobre itens fabricados e largados). Regra para o I1: antes de todo `Craft`, um `Collect` para cada ingrediente que os passos anteriores não garantem.
 Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` (pedir ao I3).
@@ -334,4 +335,4 @@ Workspace/
 - **Cliente:** o `StorageController` monta 12 `ItemSlot` (atributo `ChestSlot`) em `InventoryUI.Window.ChestPanel.Grid` e abre a janela da mochila com o painel no lugar de `Details`. Ele usa o que o `InventoryController` exporta: `PaintStack(botão, pilha)`, `HookDrag(botão, podeArrastar, aoSoltar, aoClicar)`, `SlotAt(posição)` e `SetTransfer({ Click, Drop } ou nil)`. Com um `SetTransfer` ativo, clique e arrasto para fora da mochila vão para o baú.
 - **Nomes da interface (para o I2):** `InventoryUI.Window.ChestPanel.{Title, Grid, StoreAll, Half}`. `Grid` tem um `UIGridLayout`, e os espaços `Chest1..Chest12` são criados pelo código.
 
-**Ainda não feito (outras tarefas):** cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018), modelos do I2 (T-016).
+**Ainda não feito (outras tarefas):** cama, porta e portão funcionando (T-019), modelos do I2 (T-016).
