@@ -38,7 +38,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
 | T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I2 | A fazer | — |
-| T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | A fazer | T-005 a T-007 |
+| T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | Em revisão (place v23; nomes da interface para a T-014 no ARCHITECTURE.md, seção 12) | T-005 a T-007 |
 | T-012 | StorageService: baús (mochila ↔ baú) | I3 | A fazer | T-011 |
 | T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | A fazer | T-011 |
 | T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | A fazer | T-011 |

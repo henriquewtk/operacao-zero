@@ -26,8 +26,8 @@ O código vive **só no place** (D-002, D-003). Os caminhos citados aqui são ca
 
 ```text
 PlayerDataService → SurvivalService → InventoryService → ResourceService
-→ CraftingService → LootService → MissionService
--- reservado (comentado): BuildingService, StorageService (Fase 4)
+→ CraftingService → LootService → MissionService → BuildingService
+-- reservado (comentado): StorageService (T-012)
 ```
 
 - Cada `require`, `Init` e `Start` roda em `pcall`. Um serviço com erro gera `warn` e **não derruba** os outros.
@@ -38,7 +38,7 @@ PlayerDataService → SurvivalService → InventoryService → ResourceService
 
 ```text
 HUDController → SurvivalController → InventoryController
-→ CraftingController → LootController → MissionController
+→ CraftingController → LootController → MissionController → BuildingController
 -- previstos (comentado): InputController, InteractionController, CameraController
 ```
 
@@ -59,6 +59,7 @@ Use estas funções em vez de duplicar lógica.
 | `CraftingService` | `UnlockRecipe(p, id)` | `CraftRequest` | dispara `Crafted` |
 | `LootService` | `Roll(nomeTabela)` | (ProximityPrompts) | dispara `ItemGained`, `Searched` |
 | `MissionService` | — | `MissionAction` | escuta todos os eventos acima |
+| `BuildingService` | — (base só na memória até a T-013) | `BuildRequest` | dispara `BaseClaimed`, `Built` |
 
 **Módulos de apoio** (`ServerScriptService/Server/Modules`):
 
@@ -77,6 +78,7 @@ Use estas funções em vez de duplicar lógica.
 | Loot | 1/s, rajada 3 |
 | Missões (ação) | 2/s, rajada 4 |
 | Missões (interagir) | 2/s, rajada 3 |
+| Construção | `BuildingConfig.PlacePerSecond` (4/s, rajada 4) |
 
 ---
 
@@ -91,8 +93,10 @@ Use estas funções em vez de duplicar lógica.
 | `Searched` | `player, containerId, lootTable` | LootService |
 | `Interact` | `player, nome` (`"Drink"`, `"FillBottle"`, `"FillDirty"`) | InventoryService (fontes de água) |
 | `InventorySorted` | `player` | InventoryService |
+| `BaseClaimed` | `player` | BuildingService (fincou a bandeira) |
+| `Built` | `player, pieceId` | BuildingService (colocou uma peça) |
 
-Hoje só o `MissionService` escuta esses eventos. Um serviço novo (ex.: `BuildingService`) deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. 📘 Previstos na Fase 4 (T-018): `BaseClaimed` e `Built`.
+Hoje só o `MissionService` escuta esses eventos. Um serviço novo deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. `BaseClaimed` e `Built` já são disparados; o objetivo `Build` que os usa é a T-018.
 
 ---
 
@@ -111,6 +115,8 @@ Todos são `RemoteEvent`. Não há `RemoteFunction`.
 | `LootState` | S→C | — (`cooldowns, serverTime`) | LootService |
 | `MissionAction` | C→S | `action` (`Refresh`) | MissionService |
 | `MissionUpdate` | S→C | — (`missions, event`) | MissionService |
+| `BuildRequest` | C→S | `"Claim", ponto, rot` · `"Place", pieceId, ponto, rot` · `"Remove", uid` · `"Refresh"` | BuildingService |
+| `BuildState` | S→C | — (`{ Flag, Level, Pieces }` ou `nil`) | BuildingService |
 
 **Checklist para todo Remote novo:** validar tipos (`typeof`), validar limites e IDs contra a config, validar distância quando houver objeto, passar pelo `RateLimiter` e nunca aceitar do cliente valores de recompensa, preço ou dano.
 
@@ -124,7 +130,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 |---|---|---|---|---|
 | `ResourceNode` | `NodeType` = `Tree` \| `Rock` \| `Scrap` \| `Bush` | — | ResourceService | 144 (Tree 120, Rock 13, Scrap 5, Bush 6) |
 | `LootContainer` | `ContainerId` (único no mapa todo), `LootTable` = `House` \| `Car` \| `Shelter` \| `Campsite` | `PromptKey` | LootService, LootController | 8 |
-| `CraftingStation` | `StationType` = `Workbench` \| `Campfire` | — | CraftingService, CraftingController | 2 (1 de cada) |
+| `CraftingStation` | `StationType` = `Workbench` \| `Campfire` | — | CraftingService, CraftingController | 2 (1 de cada) + as bancadas e fogueiras construídas (o BuildingService põe a tag) |
 | `WaterSource` | — | — | InventoryService | 1 |
 | `DirtyWaterSource` | — | — | InventoryService | 1 |
 | `MissionInteract` | `InteractId` | `ActionText` | MissionService, MissionController | 1 (`M04_SupplyCrate`) |
@@ -184,8 +190,8 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 
 | Tipo | Qtd | IDs |
 |---|---|---|
-| Itens | 25 | Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
-| Receitas | 10 | Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
+| Itens | 26 | BaseFlag (T-011), Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
+| Receitas | 11 | BaseFlag (T-011), Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
 | Missões | 10 | M01 … M10 |
 | Tabelas de loot | 4 | Campsite, Car, House, Shelter |
 
@@ -257,3 +263,37 @@ Workspace/
 - **Testes automatizados pela IA:** teleportar o personagem e logo em seguida mandar um Remote pode chegar ao servidor antes da nova posição. Espere ~1 s depois do teleporte.
 - **Prompts com a mesma tecla:** só o mais próximo aparece, e `InputHoldBegin` em um prompt escondido não faz nada.
 - **Orientação no celular (D-035):** `StarterGui.ScreenOrientation = LandscapeSensor`. O jogo fica sempre deitado e só vira entre os dois lados. Conferido no emulador (iPhone 17 Pro em pé → tela 750×381, `LandscapeRight`). Telas novas só precisam funcionar deitadas.
+- **Nomes de elementos de interface:** não use nomes que já são métodos de `Instance` (`Remove`, `Destroy`, `Clone`, `Name`...). `Tabs.Remove` devolve a função `Instance:Remove`, não o botão. Por isso as abas da construção se chamam `BuildTab` e `RemoveTab`.
+- **Chaves com `math.round`:** `math.round(-0.3)` dá `-0`, e `tostring(-0)` é `"-0"`, uma chave diferente de `"0"`. Monte chaves com `string.format("%d", n)`.
+- **Prévias finas somem na grama alta do terreno.** Use peças de pelo menos 1 stud de altura e um `Highlight` com `DepthMode = AlwaysOnTop`.
+
+---
+
+## 12. Construção (Fase 4, T-011)
+
+**Arquivos:**
+
+| Onde | O quê |
+|---|---|
+| `ReplicatedStorage/Configuration/BuildingConfig` | Todos os números da spec (grade, distâncias, níveis, 11 peças com custo, tamanho, nível e encaixe). **O I1 ajusta aqui.** |
+| `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
+| `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place` e `Remove`; tudo validado no servidor. |
+| `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
+| `StarterGui/BuildingUI` + `HUD/BuildButton` | Tela funcional e simples. O visual é do I2 (T-014), **mantendo os nomes** abaixo. |
+
+**Grade e lote:** a bandeira fica no centro de uma célula de 8 studs, que é o centro do lote. O nível 1 (40 × 40) tem 5 × 5 células. As fundações ficam todas na altura do chão da bandeira (1 stud de altura). As paredes ficam nas bordas das células, os telhados 8 studs acima das fundações e os móveis livres sobre as fundações. Cerca e fogueira ficam no chão.
+
+**Distância de POI:** medida da **caixa** do modelo (`BuildingConfig.POIs`, por nome em `Map/Refugio`) até a borda do lote. A spec diz "do centro do POI"; para a estrada, que tem 220 studs, o centro deixaria construir em cima dela.
+
+**No mapa:** `Workspace/PlayerBases/<UserId>` (Folder) tem os atributos `Owner`, `PlotCenter`, `PlotSize` e `Level`, com:
+- `Flag`: Model; as partes têm o atributo `IsFlag` e não bloqueiam peças;
+- `Pieces/<peça>`: cada peça tem os atributos `PieceUid`, `PieceId` e `Owner`. A bancada e a fogueira ganham a tag `CraftingStation`.
+
+**Modelos do I2 (T-010/T-016):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`.
+
+**Nomes da interface (contrato para a T-014):**
+`BuildingUI.Window.{Header.Close, Tabs.BuildTab, Tabs.RemoveTab, Status, List.RowTemplate.{PieceName, Cost}}`, `BuildingUI.ActionBar.{Reason, Hint, Buttons.{Rotate, Place, Cancel}}`, `BuildingUI.Confirm.{Text, Yes, No}`, `HUD.BuildButton`.
+
+**Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`, mais `Permissions = {}` (Fase 6). Para salvar (T-013, D-036), converta `CFrame` para relativo à bandeira.
+
+**Ainda não feito (outras tarefas):** salvar a base e o modo "guardada" (T-013), mudar a base de lugar (T-013), nível 2 (T-013), baú com itens (T-012), cama, porta e portão funcionando (T-019), M11 e objetivo `Build` (T-018). **Até a T-013, a base some quando o dono sai, e a bandeira e os materiais gastos se perdem.**
