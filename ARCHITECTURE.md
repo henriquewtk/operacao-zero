@@ -256,10 +256,15 @@ Workspace/
 │                  AbrigoInicial, BancadaSimples, Fogueira, FonteAgua,
 │                  CasaAbandonada1, CasaAbandonada2, CarroAbandonado,
 │                  EstradaVelha, AcampamentoAbandonado
+├── Map/Floresta/  Arvores (535 "Pinheiro", tag ResourceNode, NodeType=Tree, PrimaryPart=Tronco),
+│                  Rochas (45, NodeType=Rock), Arbustos (23), PonteDoRio   (I1, T-025, place v34)
+├── Terrain        mapa inteiro x −1240..1000, z −560..480, rio, estrada e trilha (D-040)
 └── Regions, ResourceNodes, LootLocations, NPCs, Enemies, PlayerBases  (todas vazias)
 ```
 
 `workspace.StreamingEnabled = true`.
+
+`ServerStorage/MundoModelos/PinheiroCopa`: malha da copa do pinheiro (gerada no Studio), usada pelas árvores da Floresta. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
 
 ---
 

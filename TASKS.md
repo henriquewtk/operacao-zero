@@ -56,7 +56,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 |----|--------|-------|--------|------------|
 | T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | Concluída (D-040; GDD 5.1a) | — |
 | T-024 | Aprovar o layout das regiões | I1 | Cancelada (D-039: o layout já é do I1) | — |
-| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | A fazer | — |
+| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | Em andamento (place v34: terreno do mapa inteiro, iluminação D-041, rio, 535 pinheiros, rochas, estrada, trilha e ponte; faltam os locais da Floresta, a Cidade e a Zona Industrial) | — |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I1 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
