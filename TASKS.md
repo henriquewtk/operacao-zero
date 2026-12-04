@@ -29,24 +29,24 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
 | T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |
-| T-038 | Aumentar os alvos de toque pequenos no celular | I2 | A fazer | — |
-| T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I2 | A fazer | T-002 |
+| T-038 | Aumentar os alvos de toque pequenos no celular | I3 | A fazer | — |
+| T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I1 | A fazer | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
 ## Ciclo 2 — Fase 4 (Construção)
 
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
-| T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I2 | A fazer | — |
+| T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I3 | A fazer | — |
 | T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | Concluída (aprovado pelo I1, D-038; place v23; nomes da interface para a T-014 no ARCHITECTURE.md, seção 12) | T-005 a T-007 |
 | T-012 | StorageService: baús (mochila ↔ baú) | I3 | Concluída (aprovado pelo I1, D-038; place v28; 12 espaços, só o dono abre, clique/arrasto/metade/guardar tudo, salvo no documento da base) | T-011 |
 | T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | Concluída (aprovado pelo I1, D-038; place v26; base salva em `OperacaoZero_Bases`, mudar de lugar e nível 2 na bandeira) | T-011 |
 | T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | Concluída (aprovado pelo I1, D-038; place v29; M11 com 3 passos "ter na mochila" antes da bandeira, pela D-037) | T-011 |
 | T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Concluída (aprovado pelo I1, D-038; place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
 | T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | A fazer | — |
-| T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I2 | A fazer (nomes no ARCHITECTURE.md, seção 12) | — |
-| T-015 | Começar a Cidade Abandonada pequena | I2 | A fazer | T-023 (o layout define onde a Cidade fica) |
-| T-016 | Trocar as peças `_TEMP` pelos modelos do I2 | I3 | Bloqueada | T-010, T-011 |
+| T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | A fazer (nomes no ARCHITECTURE.md, seção 12) | — |
+| T-015 | Começar a Cidade Abandonada pequena | I1 | A fazer | T-023 (o layout define onde a Cidade fica) |
+| T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Bloqueada | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
 
@@ -54,10 +54,10 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
-| T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I2 | A fazer (adiantável) | — |
-| T-024 | Aprovar o layout das regiões | I1 | Bloqueada | T-023 |
-| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I2 | Bloqueada | T-024 |
-| T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I2 | A fazer (adiantável) | — |
+| T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | A fazer (adiantável) | — |
+| T-024 | Aprovar o layout das regiões | I1 | Cancelada (D-039: o layout já é do I1) | — |
+| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | Bloqueada | T-023 |
+| T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I1 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
 | T-029 | Itens novos (Bandeira, Couro, Carnes, Pé de cabra) + tabelas de loot novas + modelos de contrato do Raul | I1 | Concluída (`GDD.md`, D-032 e D-033; valores para ajustar no playtest) | — |
@@ -66,5 +66,5 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |
 | T-033 | Playtest e aprovação do Bloco 5B | I1 | Bloqueada | T-032 |
 | T-034 | **Bloco 5C:** Infectado, Brutamontes, mapa e descoberta, nevoeiro, colecionáveis, integração das regiões | I3 | Bloqueada | T-033, T-025, T-028 |
-| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I2 | A fazer (adiantável) | — |
+| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | A fazer (adiantável) | — |
 | T-036 | Playtest final da Fase 5 com 3 jogadores e aprovação | I1 | Bloqueada | T-034 |

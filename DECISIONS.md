@@ -280,6 +280,16 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   12. Renascer na cama vale depois de morrer; ao entrar no jogo, começa no abrigo. Várias camas são permitidas, e vale a mais nova.
   13. Para os outros jogadores, a porta aberta parece fechada e continua sólida. A porta não fecha sozinha.
 
+### D-039 — Equipe com 2 integrantes: o papel do I2 é dividido
+- **Data:** 04/12/2026 · **Decidido por:** I1
+- **Contexto:** o Felipe saiu da equipe. Não há mais Integrante 2.
+- **Decisão:**
+  - **I1 (com a IA operando o Studio pelo MCP) fica com o mundo:** layout e construção das regiões, Refúgio Inicial, Cidade, Floresta e Zona Industrial, e os modelos dos NPCs e criaturas. Tarefas: T-008, T-015, T-023, T-025 e T-026.
+  - **I3 fica com o visual das telas e os modelos de construção:** T-010, T-014, T-035 e T-038.
+  - **T-024 (aprovar o layout) deixa de existir:** o layout já é feito pelo I1. O I3 só confere se as coordenadas funcionam com os sistemas.
+  - A D-001 continua valendo no espírito: quem mexe no visual de uma tela não renomeia elementos que os scripts usam.
+- **Consequência:** a etiqueta `I2-mundo` continua nas issues só para indicar o tipo de trabalho. O responsável é quem está atribuído na issue.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

@@ -249,7 +249,11 @@ O jogo foi programado de forma **orientada a dados**. Itens, receitas, loot, mis
 - **Integrante 2** é dono do **mundo e do visual**: `Workspace`, modelos e o visual das telas.
 - **Integrante 3** é dono do **código**: serviços, controladores e remotes.
 
-> **Quem é quem (GitHub / Roblox):** I1 = `JJJret` / `NINEFILIX` (dono do place) · I2 = Felipe, `Felipex-7` / `Meliodas9930` · I3 = `henriquewtk` / `gdlevelzin`. I2 e I3 editam o place pelo Team Create.
+> **Quem é quem (GitHub / Roblox):** I1 = `JJJret` / `NINEFILIX` (dono do place) · I3 = `henriquewtk` / `gdlevelzin`, que edita o place pelo Team Create.
+>
+> ⚠️ **Equipe com 2 integrantes desde 04/12/2026 (D-039).** Não há mais Integrante 2. Onde este Guia diz "I2":
+> - **mundo** (mapa, regiões, Refúgio, iluminação, modelos de NPCs e criaturas) agora é do **I1**, com a IA operando o Studio;
+> - **visual das telas e modelos de construção** agora é do **I3**.
 
 ```mermaid
 flowchart LR
