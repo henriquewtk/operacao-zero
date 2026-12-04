@@ -12,7 +12,7 @@
 - **Tarefas concluídas antes do quadro** (T-001, T-004, T-021, T-022, T-029) ficam só neste arquivo.
 
 **Mapa tarefa → issue:**
-T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31 · T-037 #32 · T-038 #33 · T-039 #34
+T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31 · T-037 #32 · T-038 #33 · T-039 #34 · T-040 #35
 
 ## Ciclo 1 — Fechar a Fase 3 e preparar a Fase 4
 
@@ -38,12 +38,13 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
 | T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I2 | A fazer | — |
-| T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | Em revisão (place v23; nomes da interface para a T-014 no ARCHITECTURE.md, seção 12) | T-005 a T-007 |
-| T-012 | StorageService: baús (mochila ↔ baú) | I3 | Em revisão (place v28; 12 espaços, só o dono abre, clique/arrasto/metade/guardar tudo, salvo no documento da base) | T-011 |
-| T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | Em revisão (place v26; base salva em `OperacaoZero_Bases`, mudar de lugar e nível 2 na bandeira) | T-011 |
-| T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | Em revisão (place v29; M11 com 3 passos "ter na mochila" antes da bandeira, pela D-037) | T-011 |
-| T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Em revisão (place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
-| T-014 | Visual do menu de construção (BuildingUI) | I2 | Bloqueada | T-011 (nomes dos elementos) |
+| T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | Concluída (aprovado pelo I1, D-038; place v23; nomes da interface para a T-014 no ARCHITECTURE.md, seção 12) | T-005 a T-007 |
+| T-012 | StorageService: baús (mochila ↔ baú) | I3 | Concluída (aprovado pelo I1, D-038; place v28; 12 espaços, só o dono abre, clique/arrasto/metade/guardar tudo, salvo no documento da base) | T-011 |
+| T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | Concluída (aprovado pelo I1, D-038; place v26; base salva em `OperacaoZero_Bases`, mudar de lugar e nível 2 na bandeira) | T-011 |
+| T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | Concluída (aprovado pelo I1, D-038; place v29; M11 com 3 passos "ter na mochila" antes da bandeira, pela D-037) | T-011 |
+| T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Concluída (aprovado pelo I1, D-038; place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
+| T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | A fazer | — |
+| T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I2 | A fazer (nomes no ARCHITECTURE.md, seção 12) | — |
 | T-015 | Começar a Cidade Abandonada pequena | I2 | A fazer | T-023 (o layout define onde a Cidade fica) |
 | T-016 | Trocar as peças `_TEMP` pelos modelos do I2 | I3 | Bloqueada | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |

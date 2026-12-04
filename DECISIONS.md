@@ -259,6 +259,27 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   5. **Dano de queda mantido:** 8 studs = 0, 15 ≈ 4, 40 ≈ 64.
 - **Responsável:** I3 faz o código e os dados juntos (T-039), porque mexem no mesmo arquivo `Configuration/Missions`. O I1 aprova.
 
+### D-038 — Regras da construção confirmadas na revisão da Fase 4
+- **Data:** 04/12/2026 · **Decidido por:** I1, aprovando as interpretações do I3 nas T-011, T-012, T-013, T-018 e T-019
+- **Item e lote:**
+  1. A Bandeira de base usa a categoria `Equipment` (não existe `Special`).
+  2. A distância mínima dos locais importantes é medida da **caixa** do modelo até a borda do lote, não do centro.
+- **Base:**
+  3. A espera de 10 min (`MoveCooldown`) vale entre duas mudanças de lugar. A primeira mudança é livre.
+  4. Ao fincar de novo, a base gira junto com a bandeira (tecla R).
+  5. Melhoria sem espaço (outro lote, local importante, região ou terreno) mostra a mesma mensagem.
+- **Baú:**
+  6. "Guardar tudo" deixa a barra rápida (espaços 1–6) na mochila.
+  7. "Metade" arredonda para baixo, com no mínimo 1.
+  8. O baú não tem limite de peso, só os 12 espaços e o tamanho de pilha.
+  9. Mudar a base de lugar mantém os baús cheios. Uma base nova começa sem baús.
+- **M11:**
+  10. Passos "ter na mochila" antes da bandeira (regra 4 da D-037). As peças contam a partir do passo delas.
+  11. Quem já tem base pula os passos 1 a 4 (juntar e fabricar a bandeira). Ajuste do I3 na T-040.
+- **Cama e porta:**
+  12. Renascer na cama vale depois de morrer; ao entrar no jogo, começa no abrigo. Várias camas são permitidas, e vale a mais nova.
+  13. Para os outros jogadores, a porta aberta parece fechada e continua sólida. A porta não fecha sozinha.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

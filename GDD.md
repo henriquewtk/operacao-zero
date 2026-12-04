@@ -126,11 +126,16 @@ A M11 começa depois da M10, como as outras. A M03 continua como está.
 
 | Passo | Tipo | Texto | Detalhe |
 |---|---|---|---|
-| 1 | Craft | Fabrique uma Bandeira de base | Na bancada |
-| 2 | **Build** (novo tipo) | Finque a bandeira num lugar livre | Evento `BaseClaimed` |
-| 3 | Build | Construa 2 fundações | Evento `Built`, peça `Foundation` |
-| 4 | Build | Construa 3 paredes (qualquer tipo de parede) | `Wall`, `DoorWall` ou `WindowWall` |
-| 5 | Build | Construa um baú | `Chest` |
+| 1 | Collect | Tenha 4 tábuas | Regra 4 da D-037 |
+| 2 | Collect | Tenha 2 tecidos | Regra 4 da D-037 |
+| 3 | Collect | Tenha 1 corda | Regra 4 da D-037 |
+| 4 | Craft | Fabrique uma Bandeira de base | Na bancada |
+| 5 | **Build** (novo tipo) | Finque a bandeira num lugar livre | Evento `BaseClaimed`. Conclui sozinho se a base já está no mapa |
+| 6 | Build | Construa 2 fundações | Evento `Built`, peça `Foundation` |
+| 7 | Build | Construa 3 paredes (qualquer tipo de parede) | `Wall`, `DoorWall` ou `WindowWall` |
+| 8 | Build | Construa um baú | `Chest` |
+
+> **D-038:** quem já tem base (no mapa ou guardada) quando chega aos passos 1 a 4 pula direto para o passo 5, sem fabricar uma bandeira que sobraria.
 
 **Recompensa:** 120 créditos + 120 XP + 4 Tábua.
 
@@ -536,7 +541,7 @@ Cada missão tem a fala de **oferta** (ao conversar para começar) e a de **conc
 
 -- FASE 4 — CONSTRUÇÃO
 BaseFlag = {
-	Name = "Bandeira de base", Icon = "🚩", Category = "Special", MaxStack = 1, Weight = 2, Value = 0, Rarity = "Uncommon",
+	Name = "Bandeira de base", Icon = "🚩", Category = "Equipment", MaxStack = 1, Weight = 2, Value = 0, Rarity = "Uncommon",
 	Description = "Finque num lugar livre para criar o seu lote. Só uma por sobrevivente.",
 },
 
