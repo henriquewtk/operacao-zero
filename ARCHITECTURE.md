@@ -148,7 +148,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 **Regras de prompts:**
 - O prompt de missão usa a tecla **F**, `AlwaysShow`, alcance 8 (o servidor aceita até 12 studs) e segura por 1 s. O cliente só o mostra quando ele é o objetivo atual.
 - Dois prompts com a mesma tecla muito próximos: um esconde o outro. Use `PromptKey` ou afaste os objetos.
-- Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água, com alcance **6**. No baú: **E** "Abrir baú" (`OpenChestPrompt`), alcance 10. A bandeira tem alcance menor porque, com a mesma tecla, o Roblox mostra o prompt mais no centro da tela, e a bandeira vencia o baú perto dela.
+- Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água, com alcance **6**. No baú: **E** "Abrir baú" (`OpenChestPrompt`), alcance 10. Na porta e no portão: **E** "Abrir"/"Fechar" (`DoorPrompt`). Na cama: **E** "Descansar" (`RestPrompt`). Os dois com alcance 10. A bandeira tem alcance menor porque, com a mesma tecla, o Roblox mostra o prompt mais no centro da tela, e a bandeira vencia o baú perto dela.
 
 **Regiões** não são peças: são caixas em `Configuration/Regions`. Hoje só existe `Refugio` (centro `0, 50, -40`, tamanho `560 × 200 × 560`).
 
@@ -290,7 +290,7 @@ Workspace/
 
 ---
 
-## 12. Construção (Fase 4, T-011, T-012 e T-013)
+## 12. Construção (Fase 4, T-011, T-012, T-013 e T-019)
 
 **Arquivos:**
 
@@ -310,7 +310,7 @@ Workspace/
 - `Flag`: Model; as partes têm o atributo `IsFlag` e não bloqueiam peças. No `Pole` ficam os prompts `UpgradePrompt` (só enquanto existe nível seguinte) e `MovePrompt`, com os atributos `BuildAction` e `Owner`. O cliente abre a confirmação (`BuildingUI.Confirm`) e manda `"Upgrade"` ou `"Move"`;
 - `Pieces/<peça>`: cada peça tem os atributos `PieceUid`, `PieceId` e `Owner`. A bancada e a fogueira ganham a tag `CraftingStation`.
 
-**Modelos do I2 (T-010/T-016):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`.
+**Modelos do I2 (T-010/T-016):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`. **`DoorWall` e `Gate`** precisam de uma parte chamada **`Door`** (a folha que abre). Na **`Bed`**, um `Seat` é opcional: sem ele, o serviço cria um invisível em cima da cama.
 
 **Nomes da interface (contrato para a T-014):**
 `BuildingUI.Window.{Header.Close, Tabs.BuildTab, Tabs.RemoveTab, Status, List.RowTemplate.{PieceName, Cost}}`, `BuildingUI.ActionBar.{Reason, Hint, Buttons.{Rotate, Place, Cancel}}`, `BuildingUI.Confirm.{Text, Yes, No}`, `HUD.BuildButton`.
@@ -335,4 +335,9 @@ Workspace/
 - **Cliente:** o `StorageController` monta 12 `ItemSlot` (atributo `ChestSlot`) em `InventoryUI.Window.ChestPanel.Grid` e abre a janela da mochila com o painel no lugar de `Details`. Ele usa o que o `InventoryController` exporta: `PaintStack(botão, pilha)`, `HookDrag(botão, podeArrastar, aoSoltar, aoClicar)`, `SlotAt(posição)` e `SetTransfer({ Click, Drop } ou nil)`. Com um `SetTransfer` ativo, clique e arrasto para fora da mochila vão para o baú.
 - **Nomes da interface (para o I2):** `InventoryUI.Window.ChestPanel.{Title, Grid, StoreAll, Half}`. `Grid` tem um `UIGridLayout`, e os espaços `Chest1..Chest12` são criados pelo código.
 
-**Ainda não feito (outras tarefas):** cama, porta e portão funcionando (T-019), modelos do I2 (T-016).
+**Porta, portão e cama (T-019):**
+- **Porta e portão:** o prompt "Abrir"/"Fechar" fica na parte `Door`. Na parede com porta `_TEMP`, ela é a folha no vão de 3 × 6,5; no portão `_TEMP`, é a peça inteira. Só o dono aciona, e o servidor confere quem acionou e a distância (12 studs). O servidor guarda o atributo `Open` e **nunca** tira a colisão. Quem tira é o `BuildingController`, só no cliente do dono, com `CanCollide = false` e `LocalTransparencyModifier = 0.7`. A física do personagem roda no cliente de cada jogador, então o dono atravessa e, para os outros, a porta continua sólida e fechada. O estado não é salvo: ao voltar, tudo começa fechado.
+- **Cama:** "Descansar" senta o dono no `Seat` da cama (o `CanTouch` desligado impede outros de sentar encostando). Enquanto ele está sentado, vale `SurvivalService:SetResting(true)`, com energia 3× mais rápida (`SurvivalConfig.EnergyRestMultiplier`). Pular, morrer ou remover a cama desliga.
+- **Renascer:** depois de morrer, o dono reaparece em cima da cama de maior uid, a última colocada (GDD 4.4). Sem cama, ou com a base guardada, reaparece no abrigo (`SpawnRefugio`). Ao entrar no jogo, o ponto de partida continua sendo o abrigo.
+
+**Ainda não feito (outras tarefas):** modelos do I2 (T-016).
