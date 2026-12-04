@@ -202,8 +202,59 @@ Todas as regiões são **acessíveis a pé desde o início**. O perigo e as reco
 | **Cidade Abandonada (pequena)** | 2 | Infectados (mais à noite) | Casas, supermercado, farmácia, posto de combustível, garagem | House, Supermarket 📘, Pharmacy 📘, Garage 📘 |
 | **Zona Industrial** | 3 | Infectados + Brutamontes | Fábrica, armazém, oficina, máquinas | Workshop 📘, Warehouse 📘 |
 
-- **Layout:** o I2 propõe um esboço (vista de cima, com as distâncias) e o I1 aprova antes de construir. Sugestão: Refúgio no centro, Floresta ao redor, Cidade de um lado e Zona Industrial do lado oposto e mais longe.
+- **Layout:** aprovado pelo I1 na T-023 (D-040). Detalhes na seção 5.1a logo abaixo.
 - **Coordenadas:** cada região nova entra em `Configuration/Regions` (centro e tamanho).
+
+#### 5.1a Layout das regiões (T-023, D-040)
+
+Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa **x de −1240 a 1000 e z de −560 a 480** (cerca de 2.240 × 1.040 studs). O terreno atual só cobre o Refúgio (x −400 a 440, z −400 a 480) e precisa ser estendido.
+
+```
+ z −560 ┌───────────────────────── FLORESTA (perigo 1) ─────────────────────────┐
+        │                rio ↓        ┌──── REFÚGIO ────┐                        │
+ z −280 ┌──────────┐       │          │   zona segura   │          ┌──────────┐
+        │   ZONA   │       │          │                 │ estrada  │          │
+        │INDUSTRIAL│ ◄─trilha─────────│  abrigo (0,0)   │══════════│  CIDADE  │
+        │ perigo 3 │◄──────┘ rio      │                 │          │ perigo 2 │
+ z  200 └──────────┘                  └─────────────────┘          └──────────┘
+ z  480 └────────────────────────────────────────────────────────────────────────┘
+      x −1240     −760          −280                280         520        1000
+```
+
+| Ordem | Id | Nome | Centro | Tamanho (X × Y × Z) | Distância do abrigo | A pé (~16 studs/s) |
+|---|---|---|---|---|---|---|
+| 1 | `Refugio` | Refúgio Inicial | (0, 50, −40) | 560 × 200 × 560 | — | — |
+| 2 | `Cidade` | Cidade Abandonada | (760, 50, −40) | 480 × 200 × 480 | ~760 (centro) | ~50 s |
+| 3 | `ZonaIndustrial` | Zona Industrial | (−1000, 50, −40) | 480 × 200 × 480 | ~1.000 (centro) | ~65 s |
+| 4 | `Floresta` | Floresta | (−120, 50, −40) | 1280 × 200 × 1040 | em volta do Refúgio | — |
+
+> Para o I3: a **ordem importa**. `GetRegionAt` devolve a primeira caixa que contém a posição, e a caixa da Floresta cobre o Refúgio. Por isso a Floresta fica por último.
+
+**Caminhos e água**
+- **Estrada velha:** continua para o leste a partir do fim atual (x 300, z −100) até virar a rua principal da Cidade (z −100). É o caminho natural para a Cidade.
+- **Trilha:** sai da borda oeste do Refúgio (x −280, z −40) e atravessa a Floresta até a Zona Industrial. Mais estreita que a estrada, sem placa no começo.
+- **Rio:** nasce no norte da Floresta (perto de x −520, z −560), desce para o sul e vira para o oeste, entrando na Zona Industrial pela parte sul (z 130 a 200). Lá ele alimenta a **central de tratamento de água**. Serve de guia natural até a Zona Industrial.
+- **Bordas do mapa:** montanhas, rochedos ou água funda em volta, para o jogador não sair do mapa.
+
+**Onde fica cada coisa** (posições aproximadas, para o I1 ajustar ao construir)
+
+| Região | Local | Onde | Liga com |
+|---|---|---|---|
+| Floresta | Cabana do rio | Margem do rio, norte (≈ −520, −300) | Contrato `C_F1` |
+| Floresta | Cabana com antena no telhado | Morro no noroeste (≈ −420, −480) | `DOC_02` |
+| Floresta | Placa numa trilha afastada | Desvio ao sul da trilha (≈ −600, 360) | `DOC_03` (escondido) |
+| Floresta | 2 acampamentos | Nordeste (≈ 360, −460) e sudoeste (≈ −320, 400) | Loot `Campsite` |
+| Floresta | Áreas de lobos | Pelo menos 80 studs fora da borda do Refúgio | Lobo (5.4) |
+| Cidade | Posto de combustível | Entrada da cidade, na estrada (≈ 560, −100) | Primeiro local que o jogador vê |
+| Cidade | Rua principal | z −100, de x 560 a 960 | Infectados à noite |
+| Cidade | Supermercado, farmácia, garagem, casas | Dos dois lados da rua | `DOC_04` (farmácia), `DOC_05` (garagem ou viatura), `DOC_06` (quarto de criança numa casa) |
+| Zona Industrial | Portão com cerca e placa de isolamento | Entrada pela trilha (≈ −760, −40) | Fala do Elias sobre "isolar a Zona Industrial" |
+| Zona Industrial | Fábrica, armazém, oficina | Centro e norte da zona | `DOC_07` (escritório da fábrica), loot `Workshop`/`Warehouse` |
+| Zona Industrial | Central de tratamento de água | Sul, na beira do rio (≈ −1000, 160) | `DOC_08` (sala de controle dos tanques) e as máscaras do `DOC_04` |
+| Zona Industrial | Brutamontes (1 ou 2) | Pátio da fábrica e perto da central | 5.4 |
+
+- **Construir base** continua permitido só no Refúgio (v1). A Floresta logo em volta fica livre de bases.
+- **Desempenho no celular:** o place usa StreamingEnabled. Cada região deve ser montada como um Model próprio em `Workspace/Map/<Id>`, com poucas peças repetidas (árvores e casas reutilizadas).
 - **Tabelas novas** (📘): o I1 escreve os itens e as chances em `LootConfig` (tarefa própria). Tema de cada uma:
   - Supermarket: comida e bebida;
   - Pharmacy: curativo, analgésico, kit médico raro;

@@ -45,7 +45,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Concluída (aprovado pelo I1, D-038; place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
 | T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | A fazer | — |
 | T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | A fazer (nomes no ARCHITECTURE.md, seção 12) | — |
-| T-015 | Começar a Cidade Abandonada pequena | I1 | A fazer | T-023 (o layout define onde a Cidade fica) |
+| T-015 | Começar a Cidade Abandonada pequena | I1 | A fazer (Cidade a leste, GDD 5.1a) | — |
 | T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Bloqueada | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
@@ -54,9 +54,9 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
-| T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | A fazer (adiantável) | — |
+| T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | Concluída (D-040; GDD 5.1a) | — |
 | T-024 | Aprovar o layout das regiões | I1 | Cancelada (D-039: o layout já é do I1) | — |
-| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | Bloqueada | T-023 |
+| T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | A fazer | — |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I1 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |

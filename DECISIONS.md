@@ -290,6 +290,15 @@ Quem aprova: **Integrante 1 (Coordenação)**.
   - A D-001 continua valendo no espírito: quem mexe no visual de uma tela não renomeia elementos que os scripts usam.
 - **Consequência:** a etiqueta `I2-mundo` continua nas issues só para indicar o tipo de trabalho. O responsável é quem está atribuído na issue.
 
+### D-040 — Layout das regiões da v1
+- **Data:** 04/12/2026 · **Decidido por:** I1 (T-023)
+- **Decisão:**
+  - Refúgio no centro, Floresta em volta, **Cidade a leste** no fim da estrada velha (~760 studs, ~50 s a pé) e **Zona Industrial a oeste**, atrás da Floresta (~1.000 studs, ~65 s a pé).
+  - Mapa de cerca de 2.240 × 1.040 studs (x −1240 a 1000, z −560 a 480).
+  - O **rio** nasce no norte da Floresta e desce até a central de tratamento de água da Zona Industrial.
+- **Detalhes:** GDD, seção 5.1a (caixas das regiões, caminhos, locais e documentos).
+- **Responsável:** I1 constrói as regiões (T-025, T-015). I3 coloca as caixas em `Configuration/Regions`, com a Floresta por último.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
