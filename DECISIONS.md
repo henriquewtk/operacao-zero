@@ -299,6 +299,13 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Detalhes:** GDD, seção 5.1a (caixas das regiões, caminhos, locais e documentos).
 - **Responsável:** I1 constrói as regiões (T-025, T-015). I3 coloca as caixas em `Configuration/Regions`, com a Floresta por último.
 
+### D-041 — Direção de arte: natureza tomando conta, luz baixa e névoa
+- **Data:** 04/12/2026 · **Decidido por:** I1
+- **Decisão:** o mundo segue o clima de jogos como *The Last of Us* e *Never Be Alone* (só como inspiração, sem copiar nada): natureza tomando conta das cidades, luz baixa e quente de dia, névoa sempre presente e sinais de gente que foi embora. O visual continua **low-poly estilizado**, pensado primeiro para o celular.
+- **Detalhes:** GDD, seção 5.1b (pilares, paleta, clima de cada região e valores de iluminação para dia, noite e nevoeiro).
+- **Novos pontos de referência:** viaduto quebrado e parque de diversões abandonado na Floresta, prédio alto no fim da rua da Cidade.
+- **Responsável:** I1 aplica no mundo (T-008, T-015, T-025). I3 usa os valores na transição de dia e noite (T-030) e no nevoeiro (T-034).
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

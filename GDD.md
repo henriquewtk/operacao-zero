@@ -244,6 +244,8 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
 | Floresta | Cabana com antena no telhado | Morro no noroeste (≈ −420, −480) | `DOC_02` |
 | Floresta | Placa numa trilha afastada | Desvio ao sul da trilha (≈ −600, 360) | `DOC_03` (escondido) |
 | Floresta | 2 acampamentos | Nordeste (≈ 360, −460) e sudoeste (≈ −320, 400) | Loot `Campsite` |
+| Floresta | Viaduto de estrada quebrado | Cruza a Floresta de leste a oeste no norte (z ≈ −440), visível de longe | Marco no horizonte (5.1b) |
+| Floresta | Parque de diversões abandonado | Sudeste (≈ 300, 360), roda-gigante tomada pela hera | Marco no horizonte e área de loot (5.1b) |
 | Floresta | Áreas de lobos | Pelo menos 80 studs fora da borda do Refúgio | Lobo (5.4) |
 | Cidade | Posto de combustível | Entrada da cidade, na estrada (≈ 560, −100) | Primeiro local que o jogador vê |
 | Cidade | Rua principal | z −100, de x 560 a 960 | Infectados à noite |
@@ -261,6 +263,51 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
   - Garage e Workshop: sucata, fita, ferramentas;
   - Warehouse: chapas, peças eletrônicas, baterias;
   - Cabin: tecido, corda, comida.
+
+#### 5.1b Direção de arte: mundo, atmosfera e iluminação (D-041)
+
+**Referências de clima** (só como inspiração de sensação, nunca copiar personagens, prédios, logos ou cenas): jogos de sobrevivência em que a **natureza tomou conta do mundo** depois do colapso, como *The Last of Us* e *Never Be Alone*. O OPERAÇÃO ZERO usa um visual **low-poly estilizado**, que roda bem no celular, com luz e névoa fazendo o trabalho pesado.
+
+**Os 4 pilares**
+1. **A natureza venceu.** Hera e musgo nos prédios, grama alta rachando o asfalto, árvores crescendo dentro de casas, carros cobertos de folhas. Nada está limpo nem novo.
+2. **Luz baixa e quente de dia.** Sol baixo, raios de luz atravessando as árvores (sol "de fim de tarde" na maior parte do dia), poeira no ar e sombras longas.
+3. **Névoa sempre presente.** Uma névoa leve esconde o horizonte de dia e deixa a distância azulada. À noite e no evento de Nevoeiro (5.6) ela fecha. O que está longe vira silhueta.
+4. **Silêncio e sinais de gente que foi embora.** Varais de lâmpadas apagadas, faixas pintadas à mão, cadeiras viradas, brinquedos no chão, recados nas paredes. O mundo conta a história sem texto.
+
+**Paleta**
+| Uso | Cor | Onde |
+|---|---|---|
+| Verde musgo dessaturado | `#4f5d3a` | Vegetação, hera, grama |
+| Cinza concreto frio | `#6b6f72` | Prédios, asfalto, Zona Industrial |
+| Marrom madeira velha | `#5a4632` | Cabanas, cercas, móveis |
+| Âmbar do sol e das chamas | `#ffb067` | Luz do dia baixa, fogueira, tocha, janelas acesas do Refúgio |
+| Azul da noite | `#26364a` | Céu e sombras à noite |
+| Vermelho de alerta (pouco) | `#b8402e` | Placas de isolamento, objetos de missão |
+
+**Cada região tem seu clima**
+| Região | Sensação | Luz e névoa | Detalhes que contam a história |
+|---|---|---|---|
+| **Refúgio** | Abrigo, calor, alívio | Luz mais quente e clara, névoa fraca. Janelas e fogueira acesas à noite. | Varal de roupas, horta, lâmpadas penduradas que **funcionam** (o único lugar com luz) |
+| **Floresta** | Bonita e perigosa | Raios de sol entre pinheiros altos, névoa média no chão. | Viaduto de estrada quebrado cruzando as árvores, faixa pintada à mão, acampamentos abandonados, **parque de diversões abandonado com roda-gigante tomada pela hera** (ponto de referência no horizonte) |
+| **Cidade** | Melancolia, abandono | Luz fria e acinzentada, névoa média. Rua principal como corredor, com um prédio alto no fim servindo de marco. | Varais de lâmpadas apagadas cruzando a rua, vitrines quebradas, carros parados no meio da rua, hera subindo nas fachadas |
+| **Zona Industrial** | Ameaça, segredo | A mais escura e enevoada, de tom esverdeado e frio. Chaminés e tanques em silhueta. | Cerca alta com placas "ÁREA ISOLADA", portão arrombado, tambores, máscaras com filtro no chão (ligam com o `DOC_04`) |
+
+**Iluminação no Roblox** (valores de partida, para ajustar olhando no celular)
+| Ajuste | Dia | Noite | Nevoeiro |
+|---|---|---|---|
+| `Lighting.Technology` | `Future` | `Future` | `Future` |
+| `ClockTime` (sol baixo) | 8–9 e 16–17 na maior parte do dia | 0–4 | — |
+| `Atmosphere.Density` | 0,30 | 0,40 | 0,65 |
+| `Atmosphere.Haze` | 1,5 | 2,0 | 3,0 |
+| `Atmosphere.Color` / `Decay` | âmbar claro / azul acinzentado | azul escuro / azul | cinza / cinza |
+| `ColorCorrection` | Saturação −0,15, contraste +0,1, leve âmbar | Saturação −0,3, leve azul | Saturação −0,35 |
+| `Bloom` | Intensidade 0,6 | 0,8 (luzes e tocha brilham) | 0,4 |
+| `SunRays` | Intensidade 0,15 | desligado | desligado |
+| `DepthOfField` | **desligado no celular** | — | — |
+
+- A noite segue a regra da 5.2: escura, **nunca preta**. O chão perto do jogador sempre aparece.
+- O código do dia e noite (T-030, I3) troca esses valores com transição suave. Os números ficam numa tabela de configuração, para o I1 ajustar sem mexer em código.
+- **Celular primeiro:** nada de sombras de muitas luzes ao mesmo tempo. No máximo poucas luzes dinâmicas por área (fogueira, tocha, Refúgio). Sem `DepthOfField` e sem partículas pesadas.
 
 ### 5.2 Dia e noite (D-025)
 
