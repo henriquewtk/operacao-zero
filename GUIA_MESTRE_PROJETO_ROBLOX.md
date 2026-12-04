@@ -249,6 +249,8 @@ O jogo foi programado de forma **orientada a dados**. Itens, receitas, loot, mis
 - **Integrante 2** é dono do **mundo e do visual**: `Workspace`, modelos e o visual das telas.
 - **Integrante 3** é dono do **código**: serviços, controladores e remotes.
 
+> **Quem é quem no GitHub:** I1 = `JJJret` · I2 = Felipe (`Felipex-7`) · I3 = `henriquewtk`.
+
 ```mermaid
 flowchart LR
     I1["Integrante 1<br/>Design e Dados<br/>(Configuration, ItemDefinitions,<br/>CraftingRecipes, GDD)"]
