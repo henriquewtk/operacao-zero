@@ -43,7 +43,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | Concluída (aprovado pelo I1, D-038; place v26; base salva em `OperacaoZero_Bases`, mudar de lugar e nível 2 na bandeira) | T-011 |
 | T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | Concluída (aprovado pelo I1, D-038; place v29; M11 com 3 passos "ter na mochila" antes da bandeira, pela D-037) | T-011 |
 | T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Concluída (aprovado pelo I1, D-038; place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
-| T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | A fazer | — |
+| T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | Em revisão (place v58) | — |
 | T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | Em revisão (place v49; estilo no ARCHITECTURE.md, seção 12) | — |
 | T-015 | Começar a Cidade Abandonada pequena | I1 | Concluída (place v37, feita dentro da T-025) | — |
 | T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Bloqueada | T-010, T-011 |
