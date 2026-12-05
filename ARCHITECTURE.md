@@ -261,7 +261,10 @@ Workspace/
 ├── Map/Floresta/  Arvores (491 "Pinheiro", tag ResourceNode, NodeType=Tree, PrimaryPart=Tronco),
 │                  Rochas (45, NodeType=Rock), Arbustos (23), PonteDoRio, Locais: CabanaDoRio,
 │                  CabanaDaAntena, AcampamentoNordeste, AcampamentoSudoeste, PlacaFlorestal,
-│                  PontoRio1-3 (DirtyWaterSource), ViadutoQuebrado, ParqueAbandonado   (I1, T-025, place v36)
+│                  PontoRio1-3 (DirtyWaterSource), ViadutoQuebrado, ParqueAbandonado   (I1, T-025, place v36),
+│                  Vida (T-045, place v78): Arvores (1.100: 784 "Pinheiro" e 316 "ArvoreFolhas", ResourceNode),
+│                  Vegetacao (arbustos, samambaias, capim, flores nas 4 clareiras, troncos e pedras com musgo),
+│                  Ambiente (névoa no chão, vaga-lumes no rio e nas clareiras, sons de mata e de rio)
 ├── Map/Cidade/    Locais: PostoDeCombustivel, Supermercado, Farmacia (DOC_04), Garagem, CasaDoLeo (DOC_06),
 │                  LojaDeRoupas, 6 casas, PredioNorte, PredioSul, PredioAlto (marco), Carros (Viatura com DOC_05),
 │                  Rua (postes, varais de lâmpadas, entulho)   (I1, T-025, place v37)
@@ -323,7 +326,7 @@ Workspace/
 | `ReplicatedStorage/Configuration/BuildingConfig` | Todos os números da spec (grade, distâncias, níveis, 11 peças com custo, tamanho, nível e encaixe). **O I1 ajusta aqui.** |
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
 | `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
-| `StarterPlayerScripts/Client/Controllers/AmbienteController` | Vida do mundo, só no cliente (D-044). Para cada região em `ZONES`, lê a pasta `Ambiente` do mapa: liga os emissores `VagaLumes` à noite, muda a taxa da `Nevoa` (mais forte ao amanhecer e à noite), troca o volume dos sons `Passaros` (dia) e `Noite` (grilos e sapos), faz a textura da cachoeira correr e solta até 8 borboletas perto do jogador de dia (pasta local `workspace.AmbienteLocal`). Não mexe na iluminação (T-030). |
+| `StarterPlayerScripts/Client/Controllers/AmbienteController` | Vida do mundo, só no cliente (D-044). Para cada região em `ZONES` (hoje Lago do Vale e Floresta), lê a pasta `Ambiente` do mapa: liga os emissores `VagaLumes` à noite, muda a taxa da `Nevoa` a partir do atributo `BaseRate` (×2,5 ao amanhecer, ×1,7 à noite), troca o volume dos sons `Passaros` (dia) e `Noite` (grilos e sapos), faz a textura da cachoeira correr e solta até 8 borboletas perto do jogador de dia (pasta local `workspace.AmbienteLocal`). Não mexe na iluminação (T-030). |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
 | `StarterGui/BuildingUI` + `HUD/BuildButton` | Visual da T-014 (estilo abaixo), place v49. Quem mexer no visual mantém **os nomes** abaixo. |
 
