@@ -381,7 +381,7 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
 
 **Contraste: a natureza viva e o que o homem construiu morto (D-044)**
 
-> **Status:** bloco 2 com a natureza pronta (T-045, place v78). **Lago do Vale:** mata fechada, margem com taboas e vitórias-régias, névoa sobre a água, cachoeira com spray, borboletas de dia, vaga-lumes à noite e sons. **Floresta do centro:** +1.100 árvores com partes fechadas e abertas, chão coberto, 4 clareiras com flores, névoa no chão, vaga-lumes no rio e sons de mata. Falta no bloco 2: dar cara de abandono ao parque e ao viaduto e conferir a performance no celular.
+> **Status:** bloco 2 com a natureza pronta (T-045, place v78). **Lago do Vale:** mata fechada, margem com taboas e vitórias-régias, névoa sobre a água, cachoeira com spray, borboletas de dia, vaga-lumes à noite e sons. **Floresta do centro:** +1.100 árvores com partes fechadas e abertas, chão coberto, 4 clareiras com flores, névoa no chão, vaga-lumes no rio e sons de mata. **Parque e viaduto** (place v80): chão seco, gôndolas caídas, carrossel cedendo, lâmpadas mortas, bancos quebrados, lixo, placa "NÃO FIQUE AQUI À NOITE", metal rangendo; no viaduto, concreto sujo, ferragens expostas, engavetamento, um carro pendurado na ponta quebrada, barreiras, hera e vento. Falta no bloco 2: conferir a performance no celular.
 
 O mapa é o grande diferencial do jogo. Onde a natureza manda, o mundo é denso, verde e cheio de vida. Onde o homem construiu, o lugar é seco, cinza e assusta. O Refúgio é a única exceção quente. A tabela acima continua valendo; esta amplia o mapa grande (D-042).
 
