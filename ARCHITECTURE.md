@@ -271,7 +271,7 @@ Workspace/
 
 `workspace.StreamingEnabled = true`.
 
-`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
+`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
 
 ---
 
