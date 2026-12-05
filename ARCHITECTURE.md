@@ -241,7 +241,7 @@ ServerScriptService/Server/
 ├── Modules/   RateLimiter, ServerEvents
 └── Services/  PlayerData, Survival, Inventory, Resource, Crafting, Loot, Mission, Building, Storage
 
-ServerStorage/   ItemModels, BuildingModels, EnemyModels, VehicleModels, LootTemplates  (todas vazias)
+ServerStorage/   BuildingModels (12 modelos, T-010); ItemModels, EnemyModels, VehicleModels, LootTemplates  (vazias)
 
 StarterPlayer/
 ├── StarterCharacterScripts/Health   (vazio de propósito: desliga a regen padrão)
@@ -356,4 +356,9 @@ Cópia do visual anterior: `ServerStorage/Backup_UI_T014_2026-12-04`.
 - **Cama:** "Descansar" senta o dono no `Seat` da cama (o `CanTouch` desligado impede outros de sentar encostando). Enquanto ele está sentado, vale `SurvivalService:SetResting(true)`, com energia 3× mais rápida (`SurvivalConfig.EnergyRestMultiplier`). Pular, morrer ou remover a cama desliga.
 - **Renascer:** depois de morrer, o dono reaparece em cima da cama de maior uid, a última colocada (GDD 4.4). Sem cama, ou com a base guardada, reaparece no abrigo (`SpawnRefugio`). Ao entrar no jogo, o ponto de partida continua sendo o abrigo.
 
-**Ainda não feito (outras tarefas):** modelos das peças (T-010 e T-016).
+**Modelos das peças (T-010, place v52):** os 11 modelos e a `Flag` existem em `ServerStorage/BuildingModels`, feitos só de partes (low-poly, paleta da D-041), sem scripts.
+- Cada peça tem `PrimaryPart` com `PivotOffset` no centro da caixa. As partes com colisão ocupam exatamente `BuildingConfig.Pieces[Id].Size`. Os enfeites (musgo, cintas, travesseiro, ferramentas, lenha) ficam com `CanCollide`, `CanQuery` e `CanTouch` desligados, para não contar na sobreposição nem na mira.
+- `DoorWall` e `Gate`: a folha é uma parte só, chamada `Door`. Só ela abre, então nada de enfeite separado na folha.
+- `Bed` traz o `BedSeat` (invisível, em cima do colchão). `Campfire` traz `FireCore` com `Fire` e uma `PointLight` âmbar (alcance 16, sem sombra).
+- **`Flag`:** pivô no pé do mastro (no chão, como `base.Flag`), com `Pole`, `Cloth` e enfeites, todas as partes com `IsFlag`. **Ainda não é usada:** o `spawnFlag` monta a bandeira no código. Ligar isso é da T-016.
+- O `spawnPiece` já usa os modelos quando eles existem, então as peças novas aparecem no jogo desde a v52. Na T-016 falta ligar a bandeira e tirar o código `_TEMP`.
