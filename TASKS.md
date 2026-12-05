@@ -69,5 +69,5 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |
 | T-033 | Playtest e aprovação do Bloco 5B | I1 | Bloqueada | T-032 |
 | T-034 | **Bloco 5C:** Infectado, Brutamontes, mapa e descoberta, nevoeiro, colecionáveis, integração das regiões | I3 | Bloqueada | T-033, T-025, T-028 |
-| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Em revisão (place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
+| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Em andamento (ajuste pedido pelo I1 em 05/12: a setinha do "Continuar" aparece como quadradinho; place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
 | T-036 | Playtest final da Fase 5 com 3 jogadores e aprovação | I1 | Bloqueada | T-034 |
