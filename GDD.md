@@ -266,7 +266,7 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
 
 #### 5.1c Mapa ampliado: vale cercado por montanhas (D-042)
 
-> **Status:** em construção (T-042, place v57: terreno do mapa inteiro, lago com cachoeira e gruta, Mina São Bento, Gruta do Oeste, 1.549 pinheiros, 170 rochas de recurso, ~400 afloramentos de rocha e paredes invisíveis nas bordas). Faltam os lugares das regiões novas. A ideia é a de um grande vale de sobrevivência (inspirado no clima de jogos como *Sons of the Forest*, **sem copiar mapa, lugares nem nomes**). As quatro regiões da 5.1a **ficam onde estão**, no centro, e o mapa cresce em volta delas.
+> **Status:** todos os lugares da tabela abaixo estão no mapa (T-042, place v73), com estradas e trilhas ligando as regiões e 52 baús no mapa novo. Antes disso (place v57): terreno do mapa inteiro, lago com cachoeira e gruta, Mina São Bento, Gruta do Oeste, 1.549 pinheiros, 170 rochas de recurso, ~400 afloramentos de rocha e paredes invisíveis nas bordas. Próximo passo: dividir o mundo nos 7 blocos da 5.1d. A ideia é a de um grande vale de sobrevivência (inspirado no clima de jogos como *Sons of the Forest*, **sem copiar mapa, lugares nem nomes**). As quatro regiões da 5.1a **ficam onde estão**, no centro, e o mapa cresce em volta delas.
 
 - **Tamanho:** cerca de **4.000 × 4.000 studs**, de **x −2120 a 1880** e **z −2000 a 2000**. Cruzar de ponta a ponta leva uns 4 minutos a pé.
 - **Bordas:** montanhas altas fecham o norte, o leste e o oeste. O sul termina no **mar**, com uma parede invisível um pouco depois da praia.
