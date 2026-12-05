@@ -132,13 +132,13 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 | Tag | Atributos obrigatórios | Opcionais | Lido por | No place hoje |
 |---|---|---|---|---|
 | `ResourceNode` | `NodeType` = `Tree` \| `Rock` \| `Scrap` \| `Bush` | — | ResourceService | 144 (Tree 120, Rock 13, Scrap 5, Bush 6) |
-| `LootContainer` | `ContainerId` (único no mapa todo), `LootTable` = `House` | `Car` | `Shelter` | `Campsite` | `Cabin` | `Supermarket` | `Pharmacy` | `Garage`| `Car` | `Shelter` | `Campsite` | `Cabin`\| `Car` \| `Shelter` \| `Campsite` | `PromptKey` | LootService, LootController | 8 |
+| `LootContainer` | `ContainerId` (único no mapa todo), `LootTable` = `House` | `Car` | `Shelter` | `Campsite` | `Cabin` | `Supermarket` | `Pharmacy` | `Garage` | `Workshop` | `Warehouse`| `Supermarket` | `Pharmacy` | `Garage`| `Car` | `Shelter` | `Campsite` | `Cabin`\| `Car` \| `Shelter` \| `Campsite` | `PromptKey` | LootService, LootController | 8 |
 | `CraftingStation` | `StationType` = `Workbench` \| `Campfire` | — | CraftingService, CraftingController | 2 (1 de cada) + as bancadas e fogueiras construídas (o BuildingService põe a tag) |
 | `WaterSource` | — | — | InventoryService | 1 |
 | `DirtyWaterSource` | — | — | InventoryService | 1 |
 | `MissionInteract` | `InteractId` | `ActionText` | MissionService, MissionController | 1 (`M04_SupplyCrate`) |
 
-**ContainerIds em uso (não reutilizar):** `R_Camp_Crate1`, `R_Camp_Crate2`, `R_Car_Glovebox`, `R_House1_Cabinet`, `R_House1_Table`, `R_House2_Cabinet`, `R_House2_Table`, `R_Shelter_Crate`; Floresta (T-025): `F_RiverCabin_Shelf`, `F_RiverCabin_Table`, `F_RadioCabin_Shelf`, `F_RadioCabin_Table`, `F_CampNE_Crate1`, `F_CampNE_Crate2`, `F_CampSW_Crate1`, `F_CampSW_Crate2`, `F_Park_Booth`, `F_Park_Crate`; Cidade (T-025): `C_Gas_Shelf`, `C_Market_Shelf1`, `C_Market_Shelf2`, `C_Market_Shelf3`, `C_Pharmacy_Counter`, `C_Pharmacy_Back`, `C_HouseN1_Cabinet`, `C_HouseN2_Table`, `C_HouseS1_Cabinet`, `C_HouseS2_Table`, `C_HouseS3_Cabinet`, `C_LeoHouse_Wardrobe`, `C_Clothes_Counter`, `C_Garage_Bench`, `C_Garage_Toolbox`, `C_AptN_Boxes`, `C_AptS_Locker`, `C_PoliceCar_Trunk`, `C_StreetCar_Glovebox`.
+**ContainerIds em uso (não reutilizar):** `R_Camp_Crate1`, `R_Camp_Crate2`, `R_Car_Glovebox`, `R_House1_Cabinet`, `R_House1_Table`, `R_House2_Cabinet`, `R_House2_Table`, `R_Shelter_Crate`; Floresta (T-025): `F_RiverCabin_Shelf`, `F_RiverCabin_Table`, `F_RadioCabin_Shelf`, `F_RadioCabin_Table`, `F_CampNE_Crate1`, `F_CampNE_Crate2`, `F_CampSW_Crate1`, `F_CampSW_Crate2`, `F_Park_Booth`, `F_Park_Crate`; Cidade (T-025): `C_Gas_Shelf`, `C_Market_Shelf1`, `C_Market_Shelf2`, `C_Market_Shelf3`, `C_Pharmacy_Counter`, `C_Pharmacy_Back`, `C_HouseN1_Cabinet`, `C_HouseN2_Table`, `C_HouseS1_Cabinet`, `C_HouseS2_Table`, `C_HouseS3_Cabinet`, `C_LeoHouse_Wardrobe`, `C_Clothes_Counter`, `C_Garage_Bench`, `C_Garage_Toolbox`, `C_AptN_Boxes`, `C_AptS_Locker`, `C_PoliceCar_Trunk`, `C_StreetCar_Glovebox`; Zona Industrial (T-025): `I_Factory_Bench1`, `I_Factory_Bench2`, `I_Factory_Office`, `I_Warehouse_Rack1`, `I_Warehouse_Rack2`, `I_Warehouse_Rack3`, `I_Workshop_Bench`, `I_Workshop_Cabinet`, `I_WaterPlant_Locker`.
 
 **Atributos que os serviços criam em tempo de execução** (não colocar à mão):
 - `ResourceNode`: `Charges`. As partes também recebem `BaseTransparency`.
@@ -212,7 +212,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 | Itens | 26 | BaseFlag (T-011), Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
 | Receitas | 11 | BaseFlag (T-011), Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
 | Missões | 11 | M01 … M11 |
-| Tabelas de loot | 8 | Cabin, Campsite, Car, Garage, House, Pharmacy, Shelter, Supermarket |
+| Tabelas de loot | 10 | Cabin, Campsite, Car, Garage, House, Pharmacy, Shelter, Supermarket, Warehouse, Workshop |
 
 **Tipos de objetivo de missão** que o `MissionService` entende (para o I1 usar em `Configuration/Missions`):
 `Interact`, `UseItem`, `Search`, `Harvest`, `Craft`, `Collect`, `Sort`, `Reach`, `Deliver`, `Build`.
@@ -263,6 +263,8 @@ Workspace/
 ├── Map/Cidade/    Locais: PostoDeCombustivel, Supermercado, Farmacia (DOC_04), Garagem, CasaDoLeo (DOC_06),
 │                  LojaDeRoupas, 6 casas, PredioNorte, PredioSul, PredioAlto (marco), Carros (Viatura com DOC_05),
 │                  Rua (postes, varais de lâmpadas, entulho)   (I1, T-025, place v37)
+├── Map/ZonaIndustrial/  CercaIsolamento, Locais: PortaoArrombado, Fabrica (DOC_07, chaminés), Armazem, Oficina,
+│                  CentralDeAgua (tanques, tubo até o rio, sala de controle com DOC_08, máscaras), Patio   (I1, T-025, place v39)
 ├── Terrain        mapa inteiro x −1240..1000, z −560..480, rio, estrada e trilha (D-040)
 └── Regions, ResourceNodes, LootLocations, NPCs, Enemies, PlayerBases  (todas vazias)
 ```
