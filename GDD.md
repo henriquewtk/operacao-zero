@@ -14,7 +14,7 @@ Quando uma spec da Parte A contradiz a Parte B, **vale a Parte A**, que é mais 
 
 ## FASE 4 — CONSTRUÇÃO (spec v1, 03/12/2026)
 
-> **Status:** aprovada pelo I1. Pronta para o I2 e o I3.
+> **Status:** ✅ **concluída e aprovada pelo I1 no playtest (T-017, 05/12/2026).** Pendentes: teste com 2 jogadores (vai para a T-031) e toque no celular de verdade (T-037).
 > **Decisões:** D-005 a D-012 no `DECISIONS.md`.
 > **Os números de custo e tamanho são valores iniciais** para o playtest (T-017). O I3 deve deixá-los em `ReplicatedStorage/Configuration/BuildingConfig`, para o I1 ajustar sem mexer no código.
 
@@ -158,18 +158,18 @@ Decisão técnica do I3. Requisitos do design:
 
 ### 4.10 Critérios de conclusão da Fase 4
 
-- [ ] Fabricar a bandeira e fincar num lugar válido. Em lugar inválido aparece o motivo.
-- [ ] Construir as 11 peças com prévia verde ou vermelha, rotação e custo correto.
-- [ ] O servidor rejeita: peça fora do lote, sem material, sobreposta, acima do limite, nível insuficiente.
-- [ ] Remover devolve 100% antes de 60 s e 50% depois. Baú cheio e fundação com peças em cima não saem.
-- [ ] O baú guarda itens e eles continuam lá depois de sair e voltar.
-- [ ] A cama vira ponto de renascimento e acelera a energia.
-- [ ] Porta e portão: o dono passa, outro jogador não.
-- [ ] Outro jogador não constrói, remove nem abre baú no seu lote (teste com 2 jogadores).
-- [ ] A base some ao sair, volta ao entrar e vai para o modo "guardada" quando o espaço está ocupado.
-- [ ] A melhoria para o nível 2 cobra o custo, aumenta o lote e o limite.
-- [ ] M11 completa de ponta a ponta com recompensa.
-- [ ] Funciona no celular (botões Girar, Colocar e Cancelar).
+- [x] Fabricar a bandeira e fincar num lugar válido. Em lugar inválido aparece o motivo.
+- [x] Construir as 11 peças com prévia verde ou vermelha, rotação e custo correto.
+- [x] O servidor rejeita: peça fora do lote, sem material, sobreposta, acima do limite, nível insuficiente.
+- [x] Remover devolve 100% antes de 60 s e 50% depois. Baú cheio e fundação com peças em cima não saem.
+- [x] O baú guarda itens e eles continuam lá depois de sair e voltar.
+- [x] A cama vira ponto de renascimento e acelera a energia.
+- [ ] Porta e portão: o dono passa, outro jogador não. *(no servidor a porta continua sólida para os outros; falta testar com 2 jogadores, T-031)*
+- [ ] Outro jogador não constrói, remove nem abre baú no seu lote (teste com 2 jogadores, vai para a T-031).
+- [x] A base some ao sair, volta ao entrar e vai para o modo "guardada" quando o espaço está ocupado.
+- [x] A melhoria para o nível 2 cobra o custo, aumenta o lote e o limite.
+- [x] M11 completa de ponta a ponta com recompensa.
+- [ ] Funciona no celular (botões Girar, Colocar e Cancelar). *(botões conferidos no Studio; o toque real é a T-037)*
 
 ---
 
