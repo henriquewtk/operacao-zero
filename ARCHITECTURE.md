@@ -271,7 +271,7 @@ Workspace/
 
 `workspace.StreamingEnabled = true`.
 
-`ServerStorage/MundoModelos/PinheiroCopa`: malha da copa do pinheiro (gerada no Studio), usada pelas árvores da Floresta. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
+`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
 
 ---
 

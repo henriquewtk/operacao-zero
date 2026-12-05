@@ -12,7 +12,7 @@
 - **Tarefas concluídas antes do quadro** (T-001, T-004, T-021, T-022, T-029) ficam só neste arquivo.
 
 **Mapa tarefa → issue:**
-T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31 · T-037 #32 · T-038 #33 · T-039 #34 · T-040 #35
+T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7 · T-010 #8 · T-011 #9 · T-012 #10 · T-013 #11 · T-014 #12 · T-015 #13 · T-016 #14 · T-017 #15 · T-018 #16 · T-019 #17 · T-020 #18 · T-023 #19 · T-024 #20 · T-025 #21 · T-026 #22 · T-027 #23 · T-028 #24 · T-030 #25 · T-031 #26 · T-032 #27 · T-033 #28 · T-034 #29 · T-035 #30 · T-036 #31 · T-037 #32 · T-038 #33 · T-039 #34 · T-040 #35 · T-041 #36
 
 ## Ciclo 1 — Fechar a Fase 3 e preparar a Fase 4
 
@@ -57,7 +57,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | Concluída (D-040; GDD 5.1a) | — |
 | T-024 | Aprovar o layout das regiões | I1 | Cancelada (D-039: o layout já é do I1) | — |
 | T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | Concluída (primeira versão, place v39: terreno do mapa inteiro, iluminação D-041, rio; Floresta com 10 baús e DOC_02–03; Cidade com 19 baús e DOC_04–06; Zona Industrial com 9 baús e DOC_07–08; 10 tabelas de loot. Os modelos ainda são feitos de blocos: o acabamento fica na T-041) | — |
-| T-041 | Acabamento dos modelos do mundo (carros, móveis, roda-gigante, tanques, fachadas) com malhas e texturas, mantendo nomes, tags e atributos | I1 | A fazer | T-025 |
+| T-041 | Acabamento dos modelos do mundo (carros, móveis, roda-gigante, tanques, fachadas) com malhas e texturas, mantendo nomes, tags e atributos | I1 | Em andamento (place v42: carros, bombas do posto, tambores e gôndolas trocados por malhas; faltam móveis, tanques, fachadas e o Refúgio) | T-025 |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I1 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
