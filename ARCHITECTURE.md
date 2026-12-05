@@ -312,7 +312,7 @@ Workspace/
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
 | `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
-| `StarterGui/BuildingUI` + `HUD/BuildButton` | Visual da T-014 (estilo abaixo). Quem mexer no visual mantém **os nomes** abaixo. |
+| `StarterGui/BuildingUI` + `HUD/BuildButton` | Visual da T-014 (estilo abaixo), place v49. Quem mexer no visual mantém **os nomes** abaixo. |
 
 **Grade e lote:** a bandeira fica no centro de uma célula de 8 studs, que é o centro do lote. O nível 1 (40 × 40) tem 5 × 5 células. As fundações ficam todas na altura do chão da bandeira (1 stud de altura). As paredes ficam nas bordas das células, os telhados 8 studs acima das fundações e os móveis livres sobre as fundações. Cerca e fogueira ficam no chão.
 
