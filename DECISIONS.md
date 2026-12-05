@@ -306,6 +306,15 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Novos pontos de referência:** viaduto quebrado e parque de diversões abandonado na Floresta, prédio alto no fim da rua da Cidade.
 - **Responsável:** I1 aplica no mundo (T-008, T-015, T-025). I3 usa os valores na transição de dia e noite (T-030) e no nevoeiro (T-034).
 
+### D-042 — Mapa ampliado: vale de 4.000 × 4.000 cercado por montanhas
+- **Data:** 04/12/2026 · **Decidido por:** I1
+- **Decisão:** o mapa cresce de cerca de 2.240 × 1.040 para **cerca de 4.000 × 4.000 studs** (x −2120 a 1880, z −2000 a 2000). A ideia é a de um grande vale de sobrevivência, inspirado no clima de jogos como *Sons of the Forest*, **sem copiar mapa, lugares nem nomes**.
+  - As quatro regiões da D-040 **ficam onde estão**, no centro. O mapa cresce em volta delas.
+  - Paisagens novas: **Serra do Norte** com neve, **Lago do Vale** com cachoeira, **3 cavernas**, **Pântano** e **Litoral** com mar ao sul. Também entram a Floresta Oeste, o Planalto Leste e as Colinas do Sul.
+  - Relevo no mapa inteiro, inclusive um relevo suave dentro da área antiga, longe dos lugares, das estradas e do rio.
+- **Detalhes:** GDD, seção 5.1c.
+- **Responsável:** I1 constrói (T-042). I3 coloca as caixas novas em `Configuration/Regions`, **antes** da Floresta, quando as coordenadas finais entrarem na 5.1c.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

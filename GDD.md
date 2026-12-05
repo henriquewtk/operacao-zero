@@ -264,6 +264,45 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
   - Warehouse: chapas, peças eletrônicas, baterias;
   - Cabin: tecido, corda, comida.
 
+#### 5.1c Mapa ampliado: vale cercado por montanhas (D-042)
+
+> **Status:** em construção (T-042, place v57: terreno do mapa inteiro, lago com cachoeira e gruta, Mina São Bento, Gruta do Oeste, 1.549 pinheiros, 170 rochas de recurso, ~400 afloramentos de rocha e paredes invisíveis nas bordas). Faltam os lugares das regiões novas. A ideia é a de um grande vale de sobrevivência (inspirado no clima de jogos como *Sons of the Forest*, **sem copiar mapa, lugares nem nomes**). As quatro regiões da 5.1a **ficam onde estão**, no centro, e o mapa cresce em volta delas.
+
+- **Tamanho:** cerca de **4.000 × 4.000 studs**, de **x −2120 a 1880** e **z −2000 a 2000**. Cruzar de ponta a ponta leva uns 4 minutos a pé.
+- **Bordas:** montanhas altas fecham o norte, o leste e o oeste. O sul termina no **mar**, com uma parede invisível um pouco depois da praia.
+- **Relevo:** colinas no vale inteiro, paredões de rocha e encostas íngremes perto das montanhas. Neve acima de uns 260 studs de altura.
+
+```
+ z −2000 ┌──────────────── SERRA DO NORTE (neve, perigo 3) ─────────────────┐
+         │  abrigo de     estação no pico     mina velha      torre de      │
+         │  montanhista   cachoeira ▼ (gruta atrás)  (caverna)  rádio       │
+ z −900  │ FLORESTA        LAGO DO VALE                        PLANALTO      │
+         │ OESTE (gruta)       └─ riacho ─┐                    LESTE         │
+ z −560  │        ┌──────────── mapa da 5.1a (D-040) ───────────┐ fazenda    │
+         │        │ ZONA IND. ◄ FLORESTA ◄ REFÚGIO ═► CIDADE     │ pedreira   │
+ z  480  │        └──────────────────────────────────────────────┘           │
+         │ PÂNTANO          COLINAS DO SUL (vilarejo e igreja)                │
+ z 1550  │ (palafitas)                                                        │
+         │ ~~~~~~ LITORAL: praia, rochedos, vila de pescadores, farol ~~~~~~  │
+ z  2000 └───────────────────────────── mar ─────────────────────────────────┘
+       x −2120        −1240                     0                1000      1880
+```
+
+| Região nova | Onde | Perigo | Relevo | Lugares para explorar |
+|---|---|---|---|---|
+| **Serra do Norte** | z −2000 a −1000 | 3 | Montanhas até ~450 studs, neve no alto, paredões | Estação meteorológica no pico, abrigo de montanhista, **mina velha** (caverna), torre de rádio |
+| **Lago do Vale** | ≈ (−420, −880), ~460 de largura | 1 | Lago no meio de um vale. **Cachoeira** desce do paredão ao norte | Cais de pesca, casa do guarda, canoa virada, **gruta atrás da cachoeira** |
+| **Floresta Oeste** | x −2120 a −1240 | 2 | Morros com pinheiros fechados e paredões | **Gruta do Oeste**, posto de controle militar abandonado (liga com a ordem de "isolar a Zona Industrial") |
+| **Planalto Leste** | x 1000 a 1880 | 2 | Campos abertos em morros suaves | Fazenda abandonada (celeiro e silos), pedreira, torre de vigia |
+| **Colinas do Sul** | z 480 a 1500 | 2 | Colinas suaves | Vilarejo com igreja, estrada da Cidade até o litoral |
+| **Pântano** | ≈ (−1300, 1100) | 2 | Baixo e alagado, poças e lama | Palafitas, barco afundado, cabana de pescador |
+| **Litoral** | z 1550 a 2000 | 1 | Praia e rochedos que descem até o mar | Vila de pescadores, farol, navio encalhado |
+
+- **Água:** o lago desagua num riacho que desce até a nascente do rio atual (≈ −520, −560). O rio continua a oeste, passa pela Zona Industrial, entra no Pântano e chega ao mar.
+- **Cavernas (3):** gruta da cachoeira, mina velha e Gruta do Oeste. São escuras por dentro, com loot melhor e perigo (infectados na Fase 5C).
+- **Celular:** o terreno é gerado com `StreamingEnabled` (já ligado). Os detalhes (árvores, rochas, props) ficam perto dos lugares e caminhos, sem encher o mapa inteiro.
+- **Para o I3:** as caixas novas de `Configuration/Regions` entram **antes** da Floresta. As coordenadas finais entram aqui quando o terreno estiver pronto.
+
 #### 5.1b Direção de arte: mundo, atmosfera e iluminação (D-041)
 
 **Referências de clima** (só como inspiração de sensação, nunca copiar personagens, prédios, logos ou cenas): jogos de sobrevivência em que a **natureza tomou conta do mundo** depois do colapso, como *The Last of Us* e *Never Be Alone*. O OPERAÇÃO ZERO usa um visual **low-poly estilizado**, que roda bem no celular, com luz e névoa fazendo o trabalho pesado.
