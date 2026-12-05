@@ -38,6 +38,7 @@ PlayerDataService → SurvivalService → InventoryService → ResourceService
 ```text
 HUDController → SurvivalController → InventoryController
 → CraftingController → LootController → MissionController → BuildingController → StorageController
+→ AmbienteController
 -- previstos (comentado): InputController, InteractionController, CameraController
 ```
 
@@ -264,7 +265,7 @@ Workspace/
 ├── Map/Cidade/    Locais: PostoDeCombustivel, Supermercado, Farmacia (DOC_04), Garagem, CasaDoLeo (DOC_06),
 │                  LojaDeRoupas, 6 casas, PredioNorte, PredioSul, PredioAlto (marco), Carros (Viatura com DOC_05),
 │                  Rua (postes, varais de lâmpadas, entulho)   (I1, T-025, place v37)
-├── Map/Novo/       mapa ampliado (D-042, T-042): LagoDoVale (Cachoeira com gruta, CasaDoGuarda, CaisDePesca, CanoaVirada), SerraDoNorte (MinaVelha, EstacaoNoPico, TorreDeRadio, AbrigoDeMontanhista), FlorestaOeste (GrutaDoOeste, PostoMilitar),
+├── Map/Novo/       mapa ampliado (D-042, T-042): LagoDoVale (Cachoeira com gruta, CasaDoGuarda, CaisDePesca, CanoaVirada e `Vida`: `Arvores` com 754 árvores que dão para cortar (374 de folhas e salgueiros, 380 pinheiros), `Vegetacao`, `Margem` com taboas, `Agua` com vitórias-régias e `Ambiente` com névoa, spray da cachoeira, vaga-lumes e sons, T-045), SerraDoNorte (MinaVelha, EstacaoNoPico, TorreDeRadio, AbrigoDeMontanhista), FlorestaOeste (GrutaDoOeste, PostoMilitar),
 │                  Litoral (VilaDePescadores, Farol, NavioEncalhado), PlanaltoLeste (FazendaAbandonada, Pedreira, TorreDeVigia), ColinasDoSul (Vilarejo com Igreja e poço), Pantano (Palafitas, BarcoAfundado),
 │                  Natureza (Arvores: pinheiros com tag ResourceNode; Rochas: tag ResourceNode, NodeType=Rock), LimitesDoMapa (paredes invisíveis)
 ├── Map/ZonaIndustrial/  CercaIsolamento, Locais: PortaoArrombado, Fabrica (DOC_07, chaminés), Armazem, Oficina,
@@ -275,7 +276,7 @@ Workspace/
 
 `workspace.StreamingEnabled = true`.
 
-`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041. `ServerStorage/Backup_UI_T014_2026-12-04`: `BuildingUI` e `ChestPanel` como eram antes da T-014.  `ServerStorage/Backup_UI_T038_2026-12-04`: HUD e as 4 janelas como eram antes da T-038. `ServerStorage/Backup_UI_T035_2026-12-04`: HUD e iluminação (`Lighting`: cópia dos efeitos e os valores do serviço como atributos) como eram antes da T-035.
+`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). Natureza viva (D-044, T-045): `ArvoreFolhas`, `Salgueiro`, `Taboas`, `TroncoMusgo`, `Samambaia`, `Capim`, `Flores`, `PedraMusgo`, `Arbusto`, `VitoriaRegia`. As árvores de folhas e os salgueiros são modelos com a tag `ResourceNode` (`NodeType` = `Tree`): `Tronco` é um toco curto escondido dentro da malha, que aparece quando a `Copa` some ao esgotar; `Colisor` é um cilindro invisível. As peças pequenas não têm colisão nem sombra. `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041. `ServerStorage/Backup_UI_T014_2026-12-04`: `BuildingUI` e `ChestPanel` como eram antes da T-014.  `ServerStorage/Backup_UI_T038_2026-12-04`: HUD e as 4 janelas como eram antes da T-038. `ServerStorage/Backup_UI_T035_2026-12-04`: HUD e iluminação (`Lighting`: cópia dos efeitos e os valores do serviço como atributos) como eram antes da T-035.
 
 ---
 
@@ -322,6 +323,7 @@ Workspace/
 | `ReplicatedStorage/Configuration/BuildingConfig` | Todos os números da spec (grade, distâncias, níveis, 11 peças com custo, tamanho, nível e encaixe). **O I1 ajusta aqui.** |
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
 | `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
+| `StarterPlayerScripts/Client/Controllers/AmbienteController` | Vida do mundo, só no cliente (D-044). Para cada região em `ZONES`, lê a pasta `Ambiente` do mapa: liga os emissores `VagaLumes` à noite, muda a taxa da `Nevoa` (mais forte ao amanhecer e à noite), troca o volume dos sons `Passaros` (dia) e `Noite` (grilos e sapos), faz a textura da cachoeira correr e solta até 8 borboletas perto do jogador de dia (pasta local `workspace.AmbienteLocal`). Não mexe na iluminação (T-030). |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
 | `StarterGui/BuildingUI` + `HUD/BuildButton` | Visual da T-014 (estilo abaixo), place v49. Quem mexer no visual mantém **os nomes** abaixo. |
 

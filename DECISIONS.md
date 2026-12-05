@@ -324,6 +324,15 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Detalhes:** GDD, seção 5.1d.
 - **Responsável:** I1 escreve o capítulo 2 e cria as tarefas dos blocos quando a T-042 terminar.
 
+### D-044 — O mapa é o diferencial: natureza viva, construções mortas
+- **Data:** 05/12/2026 · **Decidido por:** I1
+- **Decisão:** o mapa precisa ser **muito detalhado e vivo**, o grande diferencial do jogo. A regra é o contraste:
+  - **Onde a natureza manda**, o mundo é denso e cheio de vida: florestas mais fechadas, pântano mais carregado e o **Lago do Vale como a parte mais viva do mundo**.
+  - **Onde o homem construiu** (Cidade, Zona Industrial, posto militar, vilarejo), o lugar é seco e aterrorizante, no clima de *The Last of Us* (só como inspiração, sem sangue explícito).
+  - O Refúgio continua sendo a única exceção quente.
+- **Detalhes:** GDD, seção 5.1b (tabela por região e regras para o celular).
+- **Responsável:** I1 aplica em cada um dos 7 blocos (T-044 a T-050), começando pelo Lago do Vale (T-045). Cada bloco termina com uma conferência de performance no celular.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).

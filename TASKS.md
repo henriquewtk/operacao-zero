@@ -61,7 +61,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-041 | Acabamento dos modelos do mundo (carros, móveis, roda-gigante, tanques, fachadas) com malhas e texturas, mantendo nomes, tags e atributos | I1 | Concluída (aprovada pelo I1; place v46: carros, bombas do posto, tambores, gôndolas, armários, mesas, prateleiras do mercado, bancadas e tanques trocados por malhas; fachadas com materiais desgastados; e o Refúgio no place v47, junto com a T-008) | T-025 |
 | T-042 | Mapa ampliado (D-042): relevo, regiões novas, cavernas e lugares para explorar (GDD 5.1c) | I1 | Concluída (aprovada pelo I1 em 05/12; place v73: todos os lugares prontos. Novos no v73: posto militar, estação no pico, torre de rádio, abrigo de montanhista, pedreira, torre de vigia, vilarejo com igreja, palafitas e estradas, com 31 baús novos. Antes, no v62: terreno 4.000 × 4.000, Serra do Norte, Lago do Vale com cachoeira, gruta, cais, casa do guarda e canoa, Mina São Bento, Gruta do Oeste, Pântano, Litoral com vila de pescadores, farol e navio encalhado, fazenda no Planalto Leste, pinheiros e rochas; 21 baús novos. ) | — |
 | T-044 | **Bloco 1 do mundo:** Refúgio (acabamento, saque, perigos, som, luz e história; GDD 5.1d) | I1 | A fazer | T-042 |
-| T-045 | **Bloco 2 do mundo:** Floresta + Lago do Vale | I1 | A fazer | T-042 |
+| T-045 | **Bloco 2 do mundo:** Floresta + Lago do Vale | I1 | Em andamento | T-042 |
 | T-046 | **Bloco 3 do mundo:** Cidade + Colinas do Sul | I1 | A fazer | T-042 |
 | T-047 | **Bloco 4 do mundo:** Zona Industrial + Pântano + Floresta Oeste | I1 | A fazer | T-042 |
 | T-048 | **Bloco 5 do mundo:** Serra do Norte e cavernas | I1 | A fazer | T-042 |

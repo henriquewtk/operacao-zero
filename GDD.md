@@ -379,6 +379,28 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
 - O código do dia e noite (T-030, I3) troca esses valores com transição suave. Os números ficam numa tabela de configuração, para o I1 ajustar sem mexer em código.
 - **Celular primeiro:** nada de sombras de muitas luzes ao mesmo tempo. No máximo poucas luzes dinâmicas por área (fogueira, tocha, Refúgio). Sem `DepthOfField` e sem partículas pesadas.
 
+**Contraste: a natureza viva e o que o homem construiu morto (D-044)**
+
+> **Status:** Lago do Vale pronto (T-045, place v76): mata fechada, margem com taboas e vitórias-régias, névoa sobre a água, cachoeira com spray, borboletas de dia, vaga-lumes à noite e sons. Falta o resto da Floresta do bloco 2.
+
+O mapa é o grande diferencial do jogo. Onde a natureza manda, o mundo é denso, verde e cheio de vida. Onde o homem construiu, o lugar é seco, cinza e assusta. O Refúgio é a única exceção quente. A tabela acima continua valendo; esta amplia o mapa grande (D-042).
+
+| Região | Clima | O que precisa ter |
+|---|---|---|
+| **Lago do Vale** (a vitrine) | A parte **mais viva** do mundo | Mata fechada até a beira da água, juncos e taboas nas margens, troncos caídos com musgo, pedras, flores, borboletas de dia e vaga-lumes à noite, névoa baixa sobre a água, cachoeira com espuma e som de água e pássaros |
+| **Florestas** (centro e Oeste) | Densa, bonita e perigosa | Pinheiros de várias alturas com copa fechada, mato, samambaias e arbustos embaixo, troncos caídos, pedras com musgo. Clareiras e trilhas guiam o jogador, para a mata não virar parede |
+| **Pântano** | Bonito e opressivo | Água parada escura, árvores mortas tortas, raízes expostas, névoa verde e baixa, lama, juncos altos, barcos podres, palafitas afundando |
+| **Cidade, Zona Industrial, posto militar, vilarejo** | Seco e aterrorizante (clima de *The Last of Us*, só como inspiração) | Asfalto rachado com mato saindo, poeira no ar, carros enferrujados, entulho, janelas quebradas, manchas escuras, hera nas fachadas, luz fria e desbotada. **Sem sangue explícito** (13+) |
+| **Serra do Norte** | Isolamento | Vento, neve, pedra nua, pinheiros raros e tortos |
+| **Litoral** | Abandono | Maresia cinza, sal, barcos e coisas largadas na areia |
+| **Refúgio** | A exceção quente | Continua acolhedor; o contraste com o resto é o alívio do jogador |
+
+**Regras para o celular:**
+- A densidade fica perto das trilhas, dos lugares e da água; longe delas, a névoa esconde a distância.
+- Vegetação feita de poucas malhas leves repetidas, com o streaming que o jogo já usa. Partes pequenas (juncos, flores, mato) sem colisão e sem sombra.
+- Partículas e sons por área, ligados só perto do jogador.
+- No fim de cada bloco, conferir a performance no celular antes de seguir.
+
 ### 5.2 Dia e noite (D-025)
 
 | Regra | Valor |
