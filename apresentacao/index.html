@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operação Zero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game's poster, hushed and tense, not gory
+   IDEA a survivor's field notice pinned up at the shelter after the blackout
+   PICTURE night scene: shelter with a campfire, forest, dark city and the industrial zone in fog
+   COLOUR night teal ground, fog grey-blue, campfire orange as the one accent
+   TYPE Barlow Condensed for titles + Barlow for text
+   LAYOUT scene full width with the title in its quiet sky; below, bands for story, people, play, phases, team; phone stacks */
+:root{color-scheme:dark;--bg:#0c171c;--bg2:#12232a;--panel:#162b33;--ink:#e9eef0;--soft:#a9bbc2;--fog:#5d7a86;--fire:#ff8a3d;--line:#24414b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;min-height:min(78svh,640px);display:grid;align-items:start;overflow:hidden;background:#0a1418}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:640px}
+.hero h1{font-size:clamp(52px,9vw,96px);color:#fff}
+.hero h1 span{color:var(--fire)}
+.lede{font-size:clamp(17px,2vw,20px);color:#d5e0e4;margin-top:14px}
+.tag{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--fire);color:var(--fire);border-radius:4px;font-weight:600;font-size:14px}
+.story{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.note{background:#e8e1cf;color:#2a2620;padding:22px 24px;border-radius:3px;transform:rotate(-1deg);box-shadow:0 6px 0 #0006;font-size:16px}
+.note b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-bottom:6px}
+.note p:last-child{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card svg{width:64px;height:64px;display:block;margin-bottom:10px}
+.role{color:var(--fire);font-weight:600;font-size:15px;margin-bottom:8px}
+.card p{color:var(--soft);margin:0}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:18px 18px 18px 0;border-top:3px solid var(--fog);position:relative}
+.step:last-child{border-color:var(--fire)}
+.step::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--fog)}
+.step:last-child::before{border-color:var(--fire)}
+.step p{color:var(--soft);font-size:15px;margin:0}
+.regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.reg{border-radius:8px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.reg b{font-family:"Barlow Condensed",sans-serif;font-size:21px}
+.reg span{font-size:14px;opacity:.85}
+.r1{background:#2f4a3a}.r2{background:#2b3f2a}.r3{background:#3a3f47}.r4{background:#4a3a2c}
+.rn{background:var(--panel);border:1px solid var(--line);min-height:100px}
+.rn b{color:var(--ink)}.rn span{color:var(--soft);opacity:1}
+.rn.snow{border-top:3px solid #cfe3ea}.rn.water{border-top:3px solid #4f8fa3}.rn.green{border-top:3px solid #4d7a4f}.rn.sand{border-top:3px solid #c9a86a}
+.sub{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--soft);margin:30px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.phases{background:var(--bg2)}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 22px}
+.seg{height:14px;border-radius:3px;background:var(--line)}
+.seg.done{background:var(--fog)}.seg.almost{background:linear-gradient(90deg,var(--fire) 90%,var(--line) 90%)}.seg.now{background:linear-gradient(90deg,var(--fire) 20%,var(--line) 20%)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:14px}
+.st{white-space:nowrap;font-weight:600}
+.ok{color:#9fd4b4}.wip{color:var(--fire)}.next{color:var(--soft)}
+.team .card{border-top:3px solid var(--fog)}
+footer{padding:22px max(5vw,16px);color:var(--fog);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.loop,.regions{grid-template-columns:repeat(2,minmax(0,1fr))}.step{margin-bottom:14px}}
+@media(max-width:700px){.cols,.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.hero{min-height:560px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)": ";color:var(--soft)}}
+@media(prefers-reduced-motion:no-preference){.flame{animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes fl{to{transform:scaleY(1.18) scaleX(.9)}}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08141a"/><stop offset="1" stop-color="#1d3a44"/></linearGradient>
+      <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f9a" stop-opacity="0"/><stop offset="1" stop-color="#6f8f9a" stop-opacity=".45"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+      <path id="tree" d="M0 0 L-22 0 L-6 -30 L-16 -30 L-2 -60 L-10 -60 L0 -88 L10 -60 L2 -60 L16 -30 L6 -30 L22 0 Z"/>
+    </defs>
+    <rect width="1600" height="700" fill="url(#sky)"/>
+    <g id="stars" fill="#cfe3ea"></g>
+    <circle cx="1380" cy="110" r="38" fill="#d9e4e6" opacity=".85"/>
+    <circle cx="1394" cy="102" r="36" fill="#0f2129"/>
+    <!-- zona industrial distante -->
+    <g fill="#24414b">
+      <rect x="1040" y="330" width="60" height="150"/><rect x="1110" y="280" width="26" height="200"/><rect x="1150" y="360" width="120" height="120"/>
+      <rect x="1290" y="250" width="22" height="230"/><rect x="1320" y="340" width="90" height="140"/><rect x="1420" y="300" width="30" height="180"/>
+      <rect x="1460" y="370" width="140" height="110"/>
+    </g>
+    <circle cx="1301" cy="244" r="4" fill="#ff5a3d"/>
+    <!-- cidade apagada -->
+    <g fill="#1a323b">
+      <rect x="560" y="350" width="70" height="160"/><rect x="640" y="300" width="56" height="210"/><rect x="706" y="380" width="80" height="130"/>
+      <rect x="796" y="320" width="48" height="190"/><rect x="852" y="360" width="90" height="150"/><rect x="950" y="400" width="70" height="110"/>
+    </g>
+    <g fill="#2c4a54"><rect x="652" y="320" width="8" height="10"/><rect x="672" y="350" width="8" height="10"/><rect x="810" y="340" width="8" height="10"/><rect x="870" y="380" width="8" height="10"/></g>
+    <rect x="0" y="380" width="1600" height="220" fill="url(#fog)"/>
+    <!-- floresta -->
+    <g id="forest1" fill="#132a26"></g>
+    <path d="M0 560 Q400 520 800 548 T1600 540 V700 H0 Z" fill="#0d1d1b"/>
+    <g id="forest2" fill="#0b1817"></g>
+    <!-- abrigo -->
+    <g transform="translate(330 600)">
+      <ellipse cx="60" cy="10" rx="200" ry="20" fill="#071211"/>
+      <rect x="-70" y="-90" width="190" height="96" fill="#2a3b3c"/>
+      <rect x="-70" y="-90" width="60" height="96" fill="#223233"/>
+      <path d="M-90 -88 L25 -150 L140 -88 Z" fill="#3a4b49"/>
+      <path d="M-90 -88 L25 -150 L25 -88 Z" fill="#314240"/>
+      <rect x="40" y="-60" width="34" height="66" fill="#16201f"/>
+      <rect x="-40" y="-64" width="40" height="30" fill="#ffb067" opacity=".9"/>
+      <rect x="-22" y="-64" width="3" height="30" fill="#2a3b3c"/><rect x="-40" y="-50" width="40" height="3" fill="#2a3b3c"/>
+    </g>
+    <!-- fogueira -->
+    <g transform="translate(560 612)">
+      <circle r="130" fill="url(#glow)"/>
+      <rect x="-26" y="-6" width="52" height="9" rx="4" fill="#4a2f22" transform="rotate(14)"/>
+      <rect x="-26" y="-6" width="52" height="9" rx="4" fill="#5a3826" transform="rotate(-14)"/>
+      <path class="flame" d="M0 -6 C-18 -14 -14 -40 0 -62 C6 -44 20 -34 14 -12 C10 -4 4 -4 0 -6Z" fill="#ff8a3d"/>
+      <path class="flame" d="M0 -6 C-8 -14 -6 -28 2 -40 C6 -28 12 -22 8 -10 Z" fill="#ffd27a"/>
+      <!-- sobrevivente sentado -->
+      <g transform="translate(70 0)" fill="#091413">
+        <circle cx="0" cy="-58" r="12"/><path d="M-14 -44 Q0 -50 14 -44 L18 -6 L-18 -6 Z"/><rect x="-24" y="-8" width="50" height="8" rx="3"/>
+      </g>
+    </g>
+  </svg>
+  <div class="txt">
+    <h1>Operação <span>Zero</span></h1>
+    <p class="lede">Sobrevivência cooperativa no Roblox, para celular e PC. O mundo apagou de uma vez. Você acorda num abrigo, aprende a se virar e descobre, papel por papel, que o apagão não foi acidente. Tudo num vale de 4 km cercado por montanhas e pelo mar.</p>
+    <span class="tag">Em desenvolvimento · construção quase pronta, mundo em obra</span>
+  </div>
+</header>
+
+<section class="band story">
+  <div class="wrap cols">
+    <div>
+      <h2>Ninguém explicou o que aconteceu</h2>
+      <p>Chamaram de <b>O Colapso</b>. A energia caiu, as cidades esvaziaram e cada um seguiu como pôde. O personagem acorda no Refúgio Inicial sem lembrar como chegou, cuidado por Elias, um ex-bombeiro que ensina o básico: água, fogo, ferramentas e um lugar seguro para dormir.</p>
+      <p>A história não aparece em cutscenes longas. Ela vem em falas curtas dos sobreviventes e em <b>documentos espalhados pelo mapa</b>: diários, cartas, transmissões de rádio. Juntando os oito papéis do primeiro capítulo, o jogador chega à conclusão que dá nome a ele.</p>
+      <p>No mapa, <b>a distância conta a história</b>. Perto do Refúgio estão os sobreviventes e o dia a dia. Mais longe, um posto militar abandonado explica quem isolou a região, um farol e um navio encalhado mostram quem tentou fugir pelo mar, e uma estação no pico da serra capta um sinal de rádio vindo de fora. É ali que começa o capítulo 2.</p>
+      <p>O tom é de tensão e curiosidade, sem violência explícita, para jogadores a partir de 13 anos. O medo vem do que não é dito.</p>
+    </div>
+    <div class="note">
+      <b>Capítulo 1 · O Apagão Não Foi Acidente</b>
+      <p>"Na minha última noite de bombeiro, veio uma ordem estranha: isolar a Zona Industrial. Nunca disseram por quê."</p>
+      <p>— Elias, depois da missão das tochas</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Quem você encontra no Refúgio</h2>
+    <div class="grid3">
+      <div class="card">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#24414b"/><circle cx="32" cy="26" r="11" fill="#c99b7a"/><path d="M18 22 Q32 6 46 22 L46 18 Q32 4 18 18Z" fill="#b8402e"/><rect x="16" y="15" width="32" height="6" rx="3" fill="#d24a33"/><path d="M14 58 Q32 36 50 58Z" fill="#c6863a"/></svg>
+        <h3>Elias</h3><div class="role">O mentor</div>
+        <p>Ex-bombeiro, paciente e um pouco atrapalhado. Entrega as missões da história, da primeira gota de água até a sua primeira base.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#24414b"/><path d="M19 30 Q20 12 32 12 Q44 12 45 30 L45 40 L19 40Z" fill="#6b3b5a"/><circle cx="32" cy="27" r="10" fill="#d8a888"/><path d="M14 58 Q32 36 50 58Z" fill="#3f8f87"/></svg>
+        <h3>Marta</h3><div class="role">A comerciante</div>
+        <p>Compra o que você junta e vende o que falta, com limite diário. Costura a Mochila reforçada, com seis bolsos a mais. Fiado, nem no fim do mundo.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#24414b"/><circle cx="32" cy="27" r="10" fill="#a87556"/><path d="M18 24 L46 24 L42 16 L22 16Z" fill="#4c5a3a"/><rect x="14" y="23" width="36" height="4" rx="2" fill="#5d6b46"/><path d="M14 58 Q32 36 50 58Z" fill="#7a6a3a"/></svg>
+        <h3>Raul</h3><div class="role">O explorador</div>
+        <p>Mapeia o que tem lá fora e oferece contratos que renovam a cada duas horas. "Paga bem e quase nunca é perigoso. Quase."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Como se joga</h2>
+    <div class="loop">
+      <div class="step"><h3>Sobreviver</h3><p>Fome, sede e vida. Revistar casas, carros e acampamentos atrás de saque.</p></div>
+      <div class="step"><h3>Fabricar</h3><p>Madeira, pedra e tecido viram corda, machadinha, picareta, tochas, curativos e lança.</p></div>
+      <div class="step"><h3>Construir</h3><p>Fincar uma bandeira, ganhar um lote e erguer paredes, baú, cama e porta que só o dono abre. A base fica salva.</p></div>
+      <div class="step"><h3>Explorar</h3><p>Noites perigosas, lobos e infectados, nevoeiro e um mapa que se revela aos poucos. Morreu? Sua sacola fica no chão, só para você.</p></div>
+    </div>
+    <p class="sub">No centro do vale, onde o capítulo 1 acontece</p>
+    <div class="regions" style="margin-top:12px">
+      <div class="reg r1"><b>Refúgio Inicial</b><span>Zona segura, onde tudo começa</span></div>
+      <div class="reg r2"><b>Floresta</b><span>Madeira, caça e lobos</span></div>
+      <div class="reg r3"><b>Cidade Abandonada</b><span>Mercado, farmácia e oficina</span></div>
+      <div class="reg r4"><b>Zona Industrial</b><span>Onde as perguntas levam</span></div>
+    </div>
+    <p class="sub">Em volta, para quem vai mais longe</p>
+    <div class="regions" style="margin-top:12px">
+      <div class="reg rn snow"><b>Serra do Norte</b><span>Picos com neve, mina velha e a estação no pico</span></div>
+      <div class="reg rn water"><b>Lago do Vale</b><span>Cachoeira com uma gruta atrás, cais e casa do guarda</span></div>
+      <div class="reg rn green"><b>Floresta Oeste</b><span>Mata fechada, gruta e um posto militar abandonado</span></div>
+      <div class="reg rn green"><b>Planalto Leste</b><span>Fazenda abandonada, pedreira e torre de vigia</span></div>
+      <div class="reg rn green"><b>Colinas do Sul</b><span>Vilarejo com igreja e a estrada até o mar</span></div>
+      <div class="reg rn water"><b>Pântano</b><span>Palafitas, lama e um barco afundado</span></div>
+      <div class="reg rn sand"><b>Litoral</b><span>Vila de pescadores, farol e navio encalhado</span></div>
+      <div class="reg rn"><b>3 cavernas</b><span>Escuras, com saque melhor e mais perigo</span></div>
+    </div>
+    <p style="margin-top:18px;color:var(--soft)">Os jogadores exploram juntos, mas cada um tem seu progresso, suas missões e sua base. Dia e noite duram 23 minutos e são iguais para todos no servidor.</p>
+  </div>
+</section>
+
+<section class="band phases">
+  <div class="wrap">
+    <h2>Onde o projeto está</h2>
+    <div class="track" aria-hidden="true"><div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg almost"></div><div class="seg now"></div></div>
+    <table class="stack">
+      <thead><tr><th>Fase</th><th>O que entra</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Fase">1 a 3</td><td data-l="O que entra">Inventário, fabricação, saque, sobrevivência e as missões M01 a M10</td><td data-l="Situação" class="st ok">Concluídas</td></tr>
+        <tr><td data-l="Fase">4</td><td data-l="O que entra">Construção: bandeira, lote, 11 peças, baús, cama, base salva e a missão M11</td><td data-l="Situação" class="st wip">Quase pronta: sistemas e modelos aprovados, falta o teste final</td></tr>
+        <tr><td data-l="Fase">5</td><td data-l="O que entra">Mundo: mapa de 4 × 4 km, NPCs e diálogos, dia e noite, combate e o capítulo 1 da história. Depois, o mundo é dividido em 7 blocos e cada um recebe acabamento, saque, perigos e história próprios.</td><td data-l="Situação" class="st wip">Começou: terreno, lago, cachoeira e cavernas prontos; textos do capítulo 1 prontos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band team">
+  <div class="wrap">
+    <h2>Quem faz</h2>
+    <div class="grid2">
+      <div class="card"><h3>Integrante 1</h3><div class="role">Coordenação, game design e mundo</div><p>Decide as regras, escreve as missões, falas e documentos, constrói o mapa e aprova cada entrega.</p></div>
+      <div class="card"><h3>Integrante 3</h3><div class="role">Programação, sistemas e telas</div><p>Escreve os sistemas do jogo (inventário, missões, construção, salvamento e combate), modela as peças de construção e desenha as telas.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Operação Zero · projeto em desenvolvimento por uma equipe de duas pessoas. Personagens e regiões descritos como planejados; alguns ainda não estão no jogo.</footer>
+
+<script>
+{
+  const ns="http://www.w3.org/2000/svg";
+  let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const stars=document.getElementById("stars");
+  for(let i=0;i<70;i++){const c=document.createElementNS(ns,"circle");c.setAttribute("cx",(r()*1600).toFixed(0));c.setAttribute("cy",(r()*300).toFixed(0));c.setAttribute("r",(r()*1.4+.4).toFixed(1));c.setAttribute("opacity",(r()*.6+.2).toFixed(2));stars.appendChild(c)}
+  const plant=(id,n,y0,y1,sc0,sc1,skip)=>{const g=document.getElementById(id);for(let i=0;i<n;i++){const x=i*(1600/n)+r()*30;if(skip&&x>skip[0]&&x<skip[1])continue;const u=document.createElementNS(ns,"use");u.setAttribute("href","#tree");const sc=sc0+r()*(sc1-sc0);u.setAttribute("transform",`translate(${x.toFixed(0)} ${(y0+r()*(y1-y0)).toFixed(0)}) scale(${sc.toFixed(2)})`);g.appendChild(u)}};
+  plant("forest1",34,540,560,.8,1.3,[480,1060]);
+  plant("forest2",22,690,700,1.6,2.4,[180,700]);
+}
+</script>
+</body>
+</html>
