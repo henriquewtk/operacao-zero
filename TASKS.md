@@ -29,7 +29,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
 | T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |
-| T-038 | Aumentar os alvos de toque pequenos no celular | I3 | A fazer | — |
+| T-038 | Aumentar os alvos de toque pequenos no celular | I3 | Em revisão (place v56) | — |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I1 | Concluída (aprovada pelo I1; place v47: 120 árvores viraram pinheiros, clareira aberta, carro e móveis com malhas, casas com reboco, lâmpadas acesas, varal e horta da D-041; tags conferidas) | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
