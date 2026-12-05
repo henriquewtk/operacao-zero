@@ -271,7 +271,7 @@ Workspace/
 
 `workspace.StreamingEnabled = true`.
 
-`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041.
+`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041. `ServerStorage/Backup_UI_T014_2026-12-04`: `BuildingUI` e `ChestPanel` como eram antes da T-014.
 
 ---
 
@@ -312,7 +312,7 @@ Workspace/
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
 | `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
-| `StarterGui/BuildingUI` + `HUD/BuildButton` | Tela funcional e simples. O visual é do I3 (T-014, D-039), **mantendo os nomes** abaixo. |
+| `StarterGui/BuildingUI` + `HUD/BuildButton` | Visual da T-014 (estilo abaixo). Quem mexer no visual mantém **os nomes** abaixo. |
 
 **Grade e lote:** a bandeira fica no centro de uma célula de 8 studs, que é o centro do lote. O nível 1 (40 × 40) tem 5 × 5 células. As fundações ficam todas na altura do chão da bandeira (1 stud de altura). As paredes ficam nas bordas das células, os telhados 8 studs acima das fundações e os móveis livres sobre as fundações. Cerca e fogueira ficam no chão.
 
@@ -326,6 +326,10 @@ Workspace/
 
 **Nomes da interface (contrato para a T-014):**
 `BuildingUI.Window.{Header.Close, Tabs.BuildTab, Tabs.RemoveTab, Status, List.RowTemplate.{PieceName, Cost}}`, `BuildingUI.ActionBar.{Reason, Hint, Buttons.{Rotate, Place, Cancel}}`, `BuildingUI.Confirm.{Text, Yes, No}`, `HUD.BuildButton`.
+
+**Estilo das telas (T-014):** é a base para as próximas telas (T-035, T-038). Painéis retos, sem canto arredondado, em carvão `#1b1d1c` com borda fina `#4a4e4a` e um `UIGradient` leve. O cabeçalho é `#0f100f`, com título em **Oswald Bold** maiúsculo. O texto corrido usa **BuilderSans**. Aba ativa: texto claro com sublinhado âmbar; aba inativa: texto cinza. Botão principal em âmbar `#ffb067` com texto escuro, botão de perigo em `#b8402e` e os demais em `#262927` com borda. O custo das peças fica em `#d9a66a`. Botões de toque com 44 de altura (antes do `UIScale`). As cores seguem a paleta da D-041 (GDD 5.1b).
+Partes só decorativas, que nenhum script usa e podem mudar à vontade: `Window.HeaderLine`, `Window.TabsLine`, `Tabs.BuildTab.Underline`, `RowTemplate.Accent`, `Confirm.TopLine`, `ChestPanel.TitleLine` e `ChestPanel.TitleAccent`. A cor de `ChestPanel.Half` é trocada pelo `StorageController` (ligado/desligado).
+Cópia do visual anterior: `ServerStorage/Backup_UI_T014_2026-12-04`.
 
 **Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`. A base guardada é `{ Stored = true, Level }`. O documento salvo está na seção 7.
 
