@@ -303,6 +303,37 @@ Vista de cima, com o **norte = −Z** (para cima no mapa). O mapa inteiro ocupa 
 - **Celular:** o terreno é gerado com `StreamingEnabled` (já ligado). Os detalhes (árvores, rochas, props) ficam perto dos lugares e caminhos, sem encher o mapa inteiro.
 - **Para o I3:** as caixas novas de `Configuration/Regions` entram **antes** da Floresta. As coordenadas finais entram aqui quando o terreno estiver pronto.
 
+#### 5.1d A história no mapa grande e os blocos de trabalho (D-043)
+
+**Como a história ocupa o mapa:**
+1. **A distância conta a história.** Quanto mais longe do Refúgio, mais fundo o jogador entende o Colapso.
+
+   | Onde | O que o jogador descobre |
+   |---|---|
+   | Refúgio | Os sobreviventes e o dia a dia depois do Colapso |
+   | Floresta e Cidade | O que aconteceu com as pessoas |
+   | Zona Industrial | O agente sedativo e o papel da ZERO (cânone da 4.8) |
+   | Posto militar (Floresta Oeste) | Quem isolou a região e por quê |
+   | Estação no pico (Serra do Norte) | Um sinal de rádio de fora: **gancho do capítulo 2** |
+   | Farol e navio encalhado (Litoral) | Quem tentou fugir pelo mar e não conseguiu |
+
+2. **O capítulo 1 fica no centro.** Os 8 documentos (DOC_01 a DOC_08) continuam onde estão. As regiões novas recebem o **capítulo 2**, com documentos novos a partir do `DOC_09` e contratos do Raul nelas.
+3. **Pontos de referência guiam o jogador.** A cachoeira, o farol e a antena no pico são vistos de longe. O Elias manda o jogador "ir até o farol", sem seta no mapa.
+4. **A cena conta junto com os documentos.** Exemplos: máscaras com filtro dentro do navio e barreiras e placas no posto militar.
+5. **Nem todo lugar tem história.** Muitos são só pontos de sobrevivência (loot, abrigo, perigo). Isso deixa o mundo vivo sem cansar o jogador com texto.
+
+**Blocos de trabalho:** quando os lugares da T-042 estiverem prontos, o mundo é dividido em 7 blocos. Cada bloco vira uma tarefa no quadro e é trabalhado sozinho: acabamento, loot, inimigos, som, iluminação e história daquela parte, sem mexer no resto.
+
+| Bloco | Regiões |
+|---|---|
+| 1 | Refúgio |
+| 2 | Floresta + Lago do Vale |
+| 3 | Cidade + Colinas do Sul |
+| 4 | Zona Industrial + Pântano + Floresta Oeste |
+| 5 | Serra do Norte e cavernas |
+| 6 | Litoral |
+| 7 | Planalto Leste |
+
 #### 5.1b Direção de arte: mundo, atmosfera e iluminação (D-041)
 
 **Referências de clima** (só como inspiração de sensação, nunca copiar personagens, prédios, logos ou cenas): jogos de sobrevivência em que a **natureza tomou conta do mundo** depois do colapso, como *The Last of Us* e *Never Be Alone*. O OPERAÇÃO ZERO usa um visual **low-poly estilizado**, que roda bem no celular, com luz e névoa fazendo o trabalho pesado.

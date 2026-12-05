@@ -315,6 +315,15 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Detalhes:** GDD, seção 5.1c.
 - **Responsável:** I1 constrói (T-042). I3 coloca as caixas novas em `Configuration/Regions`, **antes** da Floresta, quando as coordenadas finais entrarem na 5.1c.
 
+### D-043 — História no mapa grande e divisão em blocos
+- **Data:** 04/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - A história segue a distância do Refúgio: quanto mais longe, mais fundo o jogador entende o Colapso. O capítulo 1 (DOC_01 a DOC_08) fica no centro. As regiões novas recebem o **capítulo 2** (documentos a partir do `DOC_09`), com a estação no pico como gancho.
+  - Pontos de referência visíveis de longe (cachoeira, farol, antena) guiam o jogador. Cenas montadas contam a história junto com os documentos. Nem todo lugar precisa de história.
+  - Depois da T-042, o mundo é dividido em **7 blocos**, cada um com sua tarefa: Refúgio; Floresta + Lago; Cidade + Colinas do Sul; Zona Industrial + Pântano + Floresta Oeste; Serra do Norte e cavernas; Litoral; Planalto Leste.
+- **Detalhes:** GDD, seção 5.1d.
+- **Responsável:** I1 escreve o capítulo 2 e cria as tarefas dos blocos quando a T-042 terminar.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
