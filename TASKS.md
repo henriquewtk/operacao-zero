@@ -29,7 +29,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-006 | Testar com 2 jogadores ao mesmo tempo (Test → 2 Players) | I3 | Concluída (aprovado pelo I1; 5 testes passam: missões e saque separados por jogador, recurso dividido, fabricação simultânea, largar/pegar entre jogadores; sem erros no servidor) | T-002 |
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
 | T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |
-| T-038 | Aumentar os alvos de toque pequenos no celular | I3 | Em revisão (place v56) | — |
+| T-038 | Aumentar os alvos de toque pequenos no celular | I3 | Concluída (aprovado pelo I1; botões com 52 de altura, `ScreenScale` no WindowManager; place v56; o teste no celular de verdade fica na T-037) | — |
 | T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I1 | Concluída (aprovada pelo I1; place v47: 120 árvores viraram pinheiros, clareira aberta, carro e móveis com malhas, casas com reboco, lâmpadas acesas, varal e horta da D-041; tags conferidas) | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
@@ -37,17 +37,17 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 
 | ID | Tarefa | Resp. | Status | Depende de |
 |----|--------|-------|--------|------------|
-| T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I3 | Em revisão (place v52) | — |
+| T-010 | Modelar as 11 peças + a bandeira em `ServerStorage/BuildingModels` (GDD Fase 4, 4.4 e 4.9) | I3 | Concluída (aprovado pelo I1; 12 modelos com a colisão igual à BuildingConfig; place v52) | — |
 | T-011 | BuildingConfig + BuildingService: bandeira, lote, prévia, grade, rotação, validação, remoção (peças `_TEMP`) | I3 | Concluída (aprovado pelo I1, D-038; place v23; nomes da interface para a T-014 no ARCHITECTURE.md, seção 12) | T-005 a T-007 |
 | T-012 | StorageService: baús (mochila ↔ baú) | I3 | Concluída (aprovado pelo I1, D-038; place v28; 12 espaços, só o dono abre, clique/arrasto/metade/guardar tudo, salvo no documento da base) | T-011 |
 | T-013 | Salvamento da base (sai e volta, modo "guardada") + níveis 1–2 | I3 | Concluída (aprovado pelo I1, D-038; place v26; base salva em `OperacaoZero_Bases`, mudar de lugar e nível 2 na bandeira) | T-011 |
 | T-018 | Missão M11 "Meu canto" + objetivo `Build` + eventos `BaseClaimed`/`Built` | I3 | Concluída (aprovado pelo I1, D-038; place v29; M11 com 3 passos "ter na mochila" antes da bandeira, pela D-037) | T-011 |
 | T-019 | Cama (renascimento + descanso), porta e portão só para o dono | I3 | Concluída (aprovado pelo I1, D-038; place v30; porta e portão abrem só no cliente do dono; cama com Seat, energia 3× e renascimento) | T-011 |
-| T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | Em revisão (place v58) | — |
-| T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | Em revisão (place v49; estilo no ARCHITECTURE.md, seção 12) | — |
+| T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | Concluída (aprovado pelo I1; `skipToFlag` no MissionService; place v58) | — |
+| T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | Concluída (aprovado pelo I1; place v49; o botão da mochila no HUD ainda usa Gotham; estilo no ARCHITECTURE.md, seção 12) | — |
 | T-015 | Começar a Cidade Abandonada pequena | I1 | Concluída (place v37, feita dentro da T-025) | — |
-| T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Em revisão (place v59) | T-010, T-011 |
-| T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
+| T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Concluída (aprovado pelo I1; `cloneModel` sem peças `_TEMP`; place v59; volta ao jogo e foto da bandeira ficam para a T-017) | T-010, T-011 |
+| T-017 | Playtest da construção e aprovação da Fase 4 | I1 | A fazer (liberada: T-016 aprovada) | T-016 |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
 
 ## Ciclo 3 — Fase 5 (Mundo), começa depois da T-017. Itens marcados "adiantável" podem começar antes.
