@@ -30,7 +30,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-007 | Testar o layout no celular (emulador do Studio) e o arrastar por toque | I3 | Concluída (aprovado pelo I1; paisagem travada e versão 0.3.0 no place v18; pendências viraram T-037 e T-038) | T-002 |
 | T-037 | Testar o arrastar por toque num celular real | I1 | A fazer | — |
 | T-038 | Aumentar os alvos de toque pequenos no celular | I3 | A fazer | — |
-| T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I1 | Em revisão (place v47: 120 árvores viraram pinheiros, clareira aberta, carro e móveis com malhas, casas com reboco, lâmpadas acesas, varal e horta da D-041; tags conferidas; falta o I1 olhar no Studio) | T-002 |
+| T-008 | Refazer o visual do Refúgio Inicial mantendo as tags e atributos (Guia, 4.6) | I1 | Concluída (aprovada pelo I1; place v47: 120 árvores viraram pinheiros, clareira aberta, carro e móveis com malhas, casas com reboco, lâmpadas acesas, varal e horta da D-041; tags conferidas) | T-002 |
 | T-009 | Escrever o `ARCHITECTURE.md` a partir do place real (serviços, remotes, tags, save) | I3 | Concluída (aprovado pelo I1; D-036) | T-002 |
 
 ## Ciclo 2 — Fase 4 (Construção)
@@ -57,7 +57,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-023 | Esboço do layout das regiões (vista de cima, com distâncias) | I1 | Concluída (D-040; GDD 5.1a) | — |
 | T-024 | Aprovar o layout das regiões | I1 | Cancelada (D-039: o layout já é do I1) | — |
 | T-025 | Construir Floresta, Cidade pequena e Zona Industrial com as tags do contrato | I1 | Concluída (primeira versão, place v39: terreno do mapa inteiro, iluminação D-041, rio; Floresta com 10 baús e DOC_02–03; Cidade com 19 baús e DOC_04–06; Zona Industrial com 9 baús e DOC_07–08; 10 tabelas de loot. Os modelos ainda são feitos de blocos: o acabamento fica na T-041) | — |
-| T-041 | Acabamento dos modelos do mundo (carros, móveis, roda-gigante, tanques, fachadas) com malhas e texturas, mantendo nomes, tags e atributos | I1 | Em revisão (place v46: carros, bombas do posto, tambores, gôndolas, armários, mesas, prateleiras do mercado, bancadas e tanques trocados por malhas; fachadas com materiais desgastados; e o Refúgio no place v47, junto com a T-008; falta o I1 olhar no Studio) | T-025 |
+| T-041 | Acabamento dos modelos do mundo (carros, móveis, roda-gigante, tanques, fachadas) com malhas e texturas, mantendo nomes, tags e atributos | I1 | Concluída (aprovada pelo I1; place v46: carros, bombas do posto, tambores, gôndolas, armários, mesas, prateleiras do mercado, bancadas e tanques trocados por malhas; fachadas com materiais desgastados; e o Refúgio no place v47, junto com a T-008) | T-025 |
 | T-026 | Modelos + animações: Elias, Marta, Raul, Lobo, Infectado, Brutamontes | I1 | A fazer (adiantável) | — |
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
