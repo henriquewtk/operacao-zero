@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — OPERAÇÃO ZERO
 
 > **Dono:** Integrante 3 (Programação e Sistemas)
-> **Conferido no place em:** 03/12/2026 (placeId `134578800128293`, modo Edit)
+> **Conferido no place em:** 04/12/2026 (placeId `134578800128293`, modo Edit)
 > **Fonte da verdade:** o place. Este arquivo descreve o que **existe**; o `GUIA_MESTRE` descreve o que foi **decidido**.
 > Atualize este arquivo sempre que mudar um contrato (tag, atributo, Remote, API pública, formato do save).
 
@@ -125,17 +125,17 @@ Todos são `RemoteEvent`. Não há `RemoteFunction`.
 
 ---
 
-## 6. Contrato de tags e atributos (para o Integrante 2)
+## 6. Contrato de tags e atributos (para quem mexe no mapa)
 
 Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**. Mantendo isto, o visual pode mudar à vontade.
 
 | Tag | Atributos obrigatórios | Opcionais | Lido por | No place hoje |
 |---|---|---|---|---|
-| `ResourceNode` | `NodeType` = `Tree` \| `Rock` \| `Scrap` \| `Bush` | — | ResourceService | 144 (Tree 120, Rock 13, Scrap 5, Bush 6) |
-| `LootContainer` | `ContainerId` (único no mapa todo), `LootTable` = `House` | `Car` | `Shelter` | `Campsite` | `Cabin` | `Supermarket` | `Pharmacy` | `Garage` | `Workshop` | `Warehouse`| `Supermarket` | `Pharmacy` | `Garage`| `Car` | `Shelter` | `Campsite` | `Cabin`\| `Car` \| `Shelter` \| `Campsite` | `PromptKey` | LootService, LootController | 8 |
+| `ResourceNode` | `NodeType` = `Tree` \| `Rock` \| `Scrap` \| `Bush` | — | ResourceService | 703 (Tree 611, Rock 58, Bush 29, Scrap 5) |
+| `LootContainer` | `ContainerId` (único no mapa todo), `LootTable` = `House` \| `Car` \| `Shelter` \| `Campsite` \| `Cabin` \| `Supermarket` \| `Pharmacy` \| `Garage` \| `Workshop` \| `Warehouse` | `PromptKey` | LootService, LootController | 46 (House 14, Campsite 7, Warehouse 5, Cabin 4, Supermarket 4, Workshop 4, Car 3, Garage 2, Pharmacy 2, Shelter 1) |
 | `CraftingStation` | `StationType` = `Workbench` \| `Campfire` | — | CraftingService, CraftingController | 2 (1 de cada) + as bancadas e fogueiras construídas (o BuildingService põe a tag) |
 | `WaterSource` | — | — | InventoryService | 1 |
-| `DirtyWaterSource` | — | — | InventoryService | 1 |
+| `DirtyWaterSource` | — | — | InventoryService | 4 |
 | `MissionInteract` | `InteractId` | `ActionText` | MissionService, MissionController | 1 (`M04_SupplyCrate`) |
 
 **ContainerIds em uso (não reutilizar):** `R_Camp_Crate1`, `R_Camp_Crate2`, `R_Car_Glovebox`, `R_House1_Cabinet`, `R_House1_Table`, `R_House2_Cabinet`, `R_House2_Table`, `R_Shelter_Crate`; Floresta (T-025): `F_RiverCabin_Shelf`, `F_RiverCabin_Table`, `F_RadioCabin_Shelf`, `F_RadioCabin_Table`, `F_CampNE_Crate1`, `F_CampNE_Crate2`, `F_CampSW_Crate1`, `F_CampSW_Crate2`, `F_Park_Booth`, `F_Park_Crate`; Cidade (T-025): `C_Gas_Shelf`, `C_Market_Shelf1`, `C_Market_Shelf2`, `C_Market_Shelf3`, `C_Pharmacy_Counter`, `C_Pharmacy_Back`, `C_HouseN1_Cabinet`, `C_HouseN2_Table`, `C_HouseS1_Cabinet`, `C_HouseS2_Table`, `C_HouseS3_Cabinet`, `C_LeoHouse_Wardrobe`, `C_Clothes_Counter`, `C_Garage_Bench`, `C_Garage_Toolbox`, `C_AptN_Boxes`, `C_AptS_Locker`, `C_PoliceCar_Trunk`, `C_StreetCar_Glovebox`; Zona Industrial (T-025): `I_Factory_Bench1`, `I_Factory_Bench2`, `I_Factory_Office`, `I_Warehouse_Rack1`, `I_Warehouse_Rack2`, `I_Warehouse_Rack3`, `I_Workshop_Bench`, `I_Workshop_Cabinet`, `I_WaterPlant_Locker`.
@@ -312,7 +312,7 @@ Workspace/
 | `ReplicatedStorage/Modules/BuildingRules` | Regras compartilhadas: encaixe na grade, apoio, lote, sobreposição, reembolso. O servidor valida com elas e o cliente usa as mesmas para a prévia verde/vermelha. |
 | `ServerScriptService/Server/Services/BuildingService` | Pedidos `Claim`, `Place`, `Remove`, `Upgrade` e `Move`; tudo validado no servidor. Grava a base no documento salvo a cada mudança e a recria quando o dono entra. |
 | `StarterPlayerScripts/Client/Controllers/BuildingController` | Menu (tecla **G** ou botão "Construir"), prévia, rotação (**R**), colocar (clique), cancelar (**X** ou botão direito), remover (**Z**, com confirmação). No celular, a mira é o centro da tela e há os botões Girar/Colocar/Cancelar. |
-| `StarterGui/BuildingUI` + `HUD/BuildButton` | Tela funcional e simples. O visual é do I2 (T-014), **mantendo os nomes** abaixo. |
+| `StarterGui/BuildingUI` + `HUD/BuildButton` | Tela funcional e simples. O visual é do I3 (T-014, D-039), **mantendo os nomes** abaixo. |
 
 **Grade e lote:** a bandeira fica no centro de uma célula de 8 studs, que é o centro do lote. O nível 1 (40 × 40) tem 5 × 5 células. As fundações ficam todas na altura do chão da bandeira (1 stud de altura). As paredes ficam nas bordas das células, os telhados 8 studs acima das fundações e os móveis livres sobre as fundações. Cerca e fogueira ficam no chão.
 
@@ -322,7 +322,7 @@ Workspace/
 - `Flag`: Model; as partes têm o atributo `IsFlag` e não bloqueiam peças. No `Pole` ficam os prompts `UpgradePrompt` (só enquanto existe nível seguinte) e `MovePrompt`, com os atributos `BuildAction` e `Owner`. O cliente abre a confirmação (`BuildingUI.Confirm`) e manda `"Upgrade"` ou `"Move"`;
 - `Pieces/<peça>`: cada peça tem os atributos `PieceUid`, `PieceId` e `Owner`. A bancada e a fogueira ganham a tag `CraftingStation`.
 
-**Modelos do I2 (T-010/T-016):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`. **`DoorWall` e `Gate`** precisam de uma parte chamada **`Door`** (a folha que abre). Na **`Bed`**, um `Seat` é opcional: sem ele, o serviço cria um invisível em cima da cama.
+**Modelos das peças (T-010/T-016, I3 desde a D-039):** se existir `ServerStorage/BuildingModels/<Id>` (ex.: `Wall`), o serviço usa o modelo no lugar do bloco `_TEMP`, com `PivotTo` no **centro** da caixa da peça. O modelo precisa ter o pivô no centro, o comprimento no eixo X local e o tamanho de `BuildingConfig.Pieces[Id].Size`. **`DoorWall` e `Gate`** precisam de uma parte chamada **`Door`** (a folha que abre). Na **`Bed`**, um `Seat` é opcional: sem ele, o serviço cria um invisível em cima da cama.
 
 **Nomes da interface (contrato para a T-014):**
 `BuildingUI.Window.{Header.Close, Tabs.BuildTab, Tabs.RemoveTab, Status, List.RowTemplate.{PieceName, Cost}}`, `BuildingUI.ActionBar.{Reason, Hint, Buttons.{Rotate, Place, Cancel}}`, `BuildingUI.Confirm.{Text, Yes, No}`, `HUD.BuildButton`.
@@ -345,11 +345,11 @@ Workspace/
 - **Salvar:** o conteúdo fica em `Chests[uid]` no documento da base (seção 7) e é salvo junto com ela. Mudar a base de lugar mantém os baús; fincar uma base **nova** zera `Chests`.
 - **Remover:** o `BuildingService` recusa com "Esvazie o baú antes de remover." enquanto houver itens. Removido vazio, `Chests[uid]` sai do documento.
 - **Cliente:** o `StorageController` monta 12 `ItemSlot` (atributo `ChestSlot`) em `InventoryUI.Window.ChestPanel.Grid` e abre a janela da mochila com o painel no lugar de `Details`. Ele usa o que o `InventoryController` exporta: `PaintStack(botão, pilha)`, `HookDrag(botão, podeArrastar, aoSoltar, aoClicar)`, `SlotAt(posição)` e `SetTransfer({ Click, Drop } ou nil)`. Com um `SetTransfer` ativo, clique e arrasto para fora da mochila vão para o baú.
-- **Nomes da interface (para o I2):** `InventoryUI.Window.ChestPanel.{Title, Grid, StoreAll, Half}`. `Grid` tem um `UIGridLayout`, e os espaços `Chest1..Chest12` são criados pelo código.
+- **Nomes da interface (visual na T-014):** `InventoryUI.Window.ChestPanel.{Title, Grid, StoreAll, Half}`. `Grid` tem um `UIGridLayout`, e os espaços `Chest1..Chest12` são criados pelo código.
 
 **Porta, portão e cama (T-019):**
 - **Porta e portão:** o prompt "Abrir"/"Fechar" fica na parte `Door`. Na parede com porta `_TEMP`, ela é a folha no vão de 3 × 6,5; no portão `_TEMP`, é a peça inteira. Só o dono aciona, e o servidor confere quem acionou e a distância (12 studs). O servidor guarda o atributo `Open` e **nunca** tira a colisão. Quem tira é o `BuildingController`, só no cliente do dono, com `CanCollide = false` e `LocalTransparencyModifier = 0.7`. A física do personagem roda no cliente de cada jogador, então o dono atravessa e, para os outros, a porta continua sólida e fechada. O estado não é salvo: ao voltar, tudo começa fechado.
 - **Cama:** "Descansar" senta o dono no `Seat` da cama (o `CanTouch` desligado impede outros de sentar encostando). Enquanto ele está sentado, vale `SurvivalService:SetResting(true)`, com energia 3× mais rápida (`SurvivalConfig.EnergyRestMultiplier`). Pular, morrer ou remover a cama desliga.
 - **Renascer:** depois de morrer, o dono reaparece em cima da cama de maior uid, a última colocada (GDD 4.4). Sem cama, ou com a base guardada, reaparece no abrigo (`SpawnRefugio`). Ao entrar no jogo, o ponto de partida continua sendo o abrigo.
 
-**Ainda não feito (outras tarefas):** modelos do I2 (T-016).
+**Ainda não feito (outras tarefas):** modelos das peças (T-010 e T-016).

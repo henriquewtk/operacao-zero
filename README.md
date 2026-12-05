@@ -82,20 +82,23 @@ Os jogadores exploram juntos, mas cada um tem o seu progresso, as suas missões 
 | **1. Fundação** | Estrutura do projeto, mapa inicial, interface básica e sistema de dados | ✅ Concluída |
 | **2. Sobrevivência** | Fome, sede, energia, saúde e inventário | ✅ Concluída |
 | **3. Gameplay** | Coleta, fabricação, saque e as missões M01 a M10 | ✅ Concluída |
-| **4. Construção** | Bandeira e lote, 11 peças, baús, cama, porta, base salva, níveis 1–2 e a missão M11 | 🔶 Em andamento |
-| **5. Mundo** | NPCs e diálogos, dia e noite, combate, morte com sacola, três regiões, mapa e o capítulo 1 da história | 📘 Especificada, textos prontos |
+| **4. Construção** | Bandeira e lote, 11 peças, baús, cama, porta, base salva, níveis 1–2 e a missão M11 | 🔶 Programação aprovada, falta o visual |
+| **5. Mundo** | NPCs e diálogos, dia e noite, combate, morte com sacola, três regiões, mapa e o capítulo 1 da história | 🔶 Regiões construídas, sistemas a fazer |
 | **6. Multiplayer** | Grupos, permissões, bases compartilhadas, expedições e trocas | ⬜ Planejada |
 | **7. Finalização** | Testes, correções, otimização, celular e publicação | ⬜ Planejada |
 
 **Fase 4 em detalhe:**
-- **Programação:** os sistemas de construção, baús, salvamento da base, M11, cama e porta estão prontos e em revisão (T-011 a T-013, T-018 e T-019).
+- **Programação:** os sistemas de construção, baús, salvamento da base, M11, cama e porta foram aprovados (T-011 a T-013, T-018 e T-019, D-038).
 - **Falta:**
+  - pular os passos da bandeira na M11 para quem já tem base (T-040);
   - os modelos das peças (T-010);
-  - o visual do menu de construção (T-014);
+  - o visual do menu de construção e do baú (T-014);
   - a troca dos blocos provisórios pelos modelos (T-016);
   - o playtest de aprovação da fase (T-017).
 
-**Conteúdo no jogo hoje:** 26 itens, 11 receitas, 11 missões, 4 tabelas de saque e 11 peças de construção.
+**Fase 5 até agora:** o layout das regiões foi aprovado (D-040), a direção de arte foi definida (D-041) e a Floresta, a Cidade e a Zona Industrial já estão no mapa (T-025).
+
+**Conteúdo no jogo hoje:** 26 itens, 11 receitas, 11 missões, 10 tabelas de saque, 46 pontos de saque e 11 peças de construção.
 
 O acompanhamento do dia a dia fica no **[quadro do projeto](https://github.com/users/JJJret/projects/1)**.
 
@@ -105,9 +108,10 @@ O acompanhamento do dia a dia fica no **[quadro do projeto](https://github.com/u
 
 | Integrante | Papel | Responsável por |
 |---|---|---|
-| **Integrante 1** | Coordenação e game design | Regras do jogo, missões, falas e documentos da história. Aprova cada entrega e registra as decisões. |
-| **Integrante 2** | Mundo e visual | Mapa, peças de construção, personagens e o visual das telas. |
-| **Integrante 3** | Programação e sistemas | Sistemas do jogo: inventário, missões, construção, salvamento e combate. |
+| **Integrante 1** | Coordenação, game design e mundo | Regras do jogo, missões, falas e documentos da história. Mapa, regiões, personagens e criaturas. Aprova cada entrega e registra as decisões. |
+| **Integrante 3** | Programação, sistemas e visual das telas | Sistemas do jogo: inventário, missões, construção, salvamento e combate. Visual das telas e modelos das peças de construção. |
+
+Desde a D-039 a equipe tem 2 integrantes: o trabalho do antigo Integrante 2 foi dividido entre o I1 (mundo) e o I3 (telas e peças).
 
 Cada integrante trabalha com a própria IA (Claude), seguindo o protocolo da Seção 7 do Guia Mestre.
 
@@ -122,7 +126,7 @@ Este repositório guarda **os documentos oficiais** do projeto (D-003).
 | Arquivo | Para que serve | Dono |
 |---|---|---|
 | [`GUIA_MESTRE_PROJETO_ROBLOX.md`](GUIA_MESTRE_PROJETO_ROBLOX.md) | **Comece por aqui.** Contexto, papéis, regras, roadmap e o protocolo de trabalho das IAs. | I1 |
-| [`GDD.md`](GDD.md) | Design do jogo: as especificações detalhadas de cada fase e o GDD v1.0 original. | I1 |
+| [`GDD.md`](GDD.md) | Design do jogo: as especificações detalhadas de cada fase, o layout das regiões (5.1a), a direção de arte (5.1b) e o GDD v1.0 original. | I1 |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Como o código funciona: serviços, APIs, Remotes, contrato de tags e o formato do salvamento. | I3 |
 | [`DECISIONS.md`](DECISIONS.md) | Decisões numeradas (D-001, D-002…), com o contexto e as consequências. | I1 |
 | [`TASKS.md`](TASKS.md) | Resumo e histórico das tarefas. O dia a dia fica no quadro. | I1 |
@@ -160,7 +164,7 @@ Os detalhes, as APIs públicas e as regras para código novo estão no [`ARCHITE
 
 ## Como trabalhamos
 
-Cada tarefa é uma **issue** `T-0XX` no GitHub (D-034), com responsável e etiquetas. As etiquetas são `I1-design`, `I2-mundo`, `I3-codigo`, `fase-N`, `bloqueada` e `adiantavel`.
+Cada tarefa é uma **issue** `T-0XX` no GitHub (D-034), com responsável e etiquetas. As etiquetas são `I1-design`, `I2-mundo`, `I3-codigo`, `fase-N`, `bloqueada` e `adiantavel`. Hoje `I2-mundo` marca só o tipo de trabalho (mundo e visual), não uma pessoa.
 
 ```mermaid
 flowchart LR
