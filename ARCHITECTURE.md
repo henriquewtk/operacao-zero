@@ -228,7 +228,7 @@ Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` 
 ```text
 ReplicatedStorage/
 ├── Configuration/  GameConfig, Regions, SurvivalConfig, InventoryConfig,
-│                   ResourceConfig, LootConfig, Missions, BuildingConfig
+│                   ResourceConfig, LootConfig, Missions, BuildingConfig, WorldConfig (T-035)
 ├── CraftingRecipes/Recipes
 ├── ItemDefinitions/Items
 ├── Remotes/        (13 RemoteEvents, seção 5)
@@ -249,7 +249,8 @@ StarterPlayer/
     ├── ClientController
     └── Controllers/  HUD, Survival, Inventory, WindowManager, Crafting, Loot, Mission, Building, Storage
 
-StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI
+StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI,
+              DialogueUI, ShopUI, MapUI   (só o visual, sem script ainda: T-035, seção 13)
 
 Workspace/
 ├── Map/Refugio/   Vegetacao (120 árvores, agora pinheiros com a copa PinheiroCopa, T-008), Sucata (4 pilhas), Arbustos (6),
@@ -274,7 +275,7 @@ Workspace/
 
 `workspace.StreamingEnabled = true`.
 
-`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041. `ServerStorage/Backup_UI_T014_2026-12-04`: `BuildingUI` e `ChestPanel` como eram antes da T-014.  `ServerStorage/Backup_UI_T038_2026-12-04`: HUD e as 4 janelas como eram antes da T-038.
+`ServerStorage/MundoModelos`: malhas geradas no Studio (T-041). `PinheiroCopa` (copa das árvores da Floresta), `Carro`, `BombaCombustivel`, `Tambor`, `Gondola`, `Armario`, `Mesa`, `PrateleiraMercado`, `Bancada`, `TanqueAgua` (usados no tamanho natural, repetidos lado a lado quando o móvel é largo). `MaterialService/AssistantMaterials`: materiais gerados para as fachadas, `OZ_FachadaReboco` (base Plaster, prédios da Cidade), `OZ_ConcretoSujo` (base Concrete, Zona Industrial e prédio alto) e `OZ_ChapaOndulada` (base CorrodedMetal, armazém). Para usar, coloque `Material` = base e `MaterialVariant` = nome. Nos carros com loot, a `Carroceria` (com a tag) virou caixa invisível de colisão e a malha `Modelo` vai junto. Nos móveis com loot é igual: a peça com a tag fica invisível e as malhas `<Nome>_Modelo` ficam no mesmo lugar. `ServerStorage/Backup_Iluminacao_2026-12-04`: valores de iluminação de antes da D-041. `ServerStorage/Backup_UI_T014_2026-12-04`: `BuildingUI` e `ChestPanel` como eram antes da T-014.  `ServerStorage/Backup_UI_T038_2026-12-04`: HUD e as 4 janelas como eram antes da T-038. `ServerStorage/Backup_UI_T035_2026-12-04`: HUD e iluminação (`Lighting`: cópia dos efeitos e os valores do serviço como atributos) como eram antes da T-035.
 
 ---
 
@@ -371,3 +372,69 @@ Cópia do visual anterior: `ServerStorage/Backup_UI_T014_2026-12-04`.
 - `DoorWall` e `Gate`: a folha é uma parte só, chamada `Door`. Só ela abre, então nada de enfeite separado na folha.
 - `Bed` traz o `BedSeat` (invisível, em cima do colchão). `Campfire` traz `FireCore` com `Fire` e uma `PointLight` âmbar (alcance 16, sem sombra).
 - **`Flag`:** pivô no pé do mastro (no chão, como `base.Flag`), com `Pole` (`PrimaryPart`; recebe os prompts de melhorar e mudar de lugar), `Cloth` e enfeites, todas as partes com `IsFlag`. Usada pelo `spawnFlag` desde a T-016.
+
+---
+
+## 13. Visual da Fase 5: noite, nevoeiro e telas novas (T-035)
+
+Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script**: a T-030 liga a noite, a T-032 liga o diálogo e a loja, e a T-034 liga o mapa e o nevoeiro. Place v68. **Quem programar mantém os nomes abaixo.**
+
+| Onde | O quê | Quem liga |
+|---|---|---|
+| `ReplicatedStorage/Configuration/WorldConfig` | Iluminação do dia, da noite e do nevoeiro. **O I1 ajusta aqui**, olhando no celular. | T-030 (dia e noite), T-034 (nevoeiro) |
+| `StarterGui/HUD/Survival` | Barra de vida maior, no estilo da T-014. | Já funciona (`SurvivalController`, sem mudança). A T-030 só esconde a barra padrão (seção 10, item 1). |
+| `StarterGui/DialogueUI` | Caixa de diálogo dos NPCs. | T-032 |
+| `StarterGui/ShopUI` | Loja da Marta (comprar e vender). | T-032 |
+| `StarterGui/MapUI` | Mapa com regiões, marcadores e legenda. | T-034 |
+
+**Regras das 3 telas novas:**
+- Começam com `Enabled = false`. Têm `ResetOnSpawn = false`, `IgnoreGuiInset = false`, `ZIndexBehavior = Sibling` e um `UIScale` chamado `Scale`.
+- Escala: `WindowManager.ScreenScale(660, 380)` na loja e no mapa, e `ScreenScale(660, 212)` no diálogo (caixa de 196 mais a margem de 16).
+- `DisplayOrder`: loja e mapa 5, como as outras janelas; diálogo 6, por cima delas.
+- Os modelos com `Visible = false` (`RowTemplate`, `ResponseTemplate`, `RegionTemplate` e `Markers.Templates`) são clonados pelo código, que preenche e liga `Visible`. Os textos de exemplo (Elias, feijão, 575 créditos) servem só para ver o visual.
+- Estilo da seção 12 (T-014) e botões com 52 de altura (T-038).
+
+**`DialogueUI`:** `Box`, embaixo no centro, 660 × 196.
+- `Speaker` (nome, em âmbar), `Role` (ex.: "Comerciante"), `Page` (ex.: "1/2"; vazio quando é uma página só), `Text` (a fala, com `RichText`) e `Close`.
+- `Responses` é uma fila de botões alinhada à direita:
+  - `ResponseTemplate` (botão secundário, 190 × 52) é clonado para cada resposta. A resposta principal pode usar o estilo primário (fundo âmbar, texto escuro).
+  - `Next` ("Continuar ▸", `LayoutOrder` 100) passa a página. Esconda quando houver respostas.
+- A caixa fica por cima da barra rápida. Sugestão para a T-032: esconder a barra rápida durante o diálogo.
+
+**`ShopUI`:** `Window`, 660 × 380.
+- `Header.Title`, `Header.Credits` (o saldo) e `Header.Close`.
+- `Tabs.BuyTab` e `Tabs.SellTab`, com o `Underline` na aba ativa, como na `BuildingUI`.
+- `Status`: fala curta da Marta ou aviso.
+- `List` (`ScrollingFrame` com tamanho automático em Y) e o `RowTemplate` (botão de 52): `Icon`, `ItemName`, `Sub` (ex.: "Você tem 4") e `Price`.
+- `Details.Empty` aparece quando nada foi escolhido. `Details.Info` tem `Icon`, `ItemName`, `Meta`, `Description`, `QtyRow.{Minus, Amount, Plus, TotalTitle, Total}`, `Reason` (por que não dá, em laranja) e `Action` (botão primário "Comprar" ou "Vender").
+
+**`MapUI`:** `Window`, 660 × 380.
+- `Header.Title`, `Header.Region` (a região onde o jogador está) e `Header.Close`.
+- `Map` (316 × 316, corta o que passa da borda) tem o `Canvas`, que é o mundo inteiro (D-042):
+  - `Terrain`: desenho fixo do vale (serras, mar, lago, rios e estradas). **É aproximado:** refazer quando a T-042 terminar.
+  - `Grid`: linhas a cada 1/8 do mapa.
+  - `Regions` e o `RegionTemplate`: um quadro por região, com o nome (`Label`) no alto e a névoa (`Fog`, com "?") enquanto a região não foi descoberta.
+  - `Markers` e os modelos em `Markers.Templates`: `Player` (seta), `Mission`, `Base`, `Bag` e `Poi` (ponto com `Label`).
+- `Map.North` ("N") e o painel `Side`: `Legend` (5 linhas), `Discovered` ("Regiões descobertas: X de Y"), `Places` ("Lugares descobertos: N") e `Hint`.
+- **Posição:** `u = (x + 2120) / 4000` e `v = (z + 2000) / 4000`, e então `Position = UDim2.fromScale(u, v)`. Quadros e marcadores têm `AnchorPoint` (0,5; 0,5). O quadro de uma região mede `UDim2.fromScale(largura / 4000, profundidade / 4000)`. Norte = −Z = para cima.
+- **Direção do jogador:** `Player.Rotation = math.deg(math.atan2(look.X, -look.Z))`, em que 0 é o norte.
+- **Ordem de desenho:** os marcadores já vêm em ordem (`ZIndex`: Poi 1, Bag e Base 2, Mission 3 e Player 4, por cima de tudo). Entre os quadros de região, o menor precisa de `ZIndex` maior que o grande em volta (ex.: Refúgio por cima da Floresta).
+- **Zoom (sugestão para a T-034):** com o mapa inteiro, 4.000 studs cabem em 316, e o Refúgio fica com ~44 px.
+  - Testado: `Canvas.Size = UDim2.fromScale(Z, Z)` e `Canvas.Position = UDim2.fromScale(math.clamp(0.5 - u*Z, 1 - Z, 0), math.clamp(0.5 - v*Z, 1 - Z, 0))` centralizam no jogador sem mostrar o que fica fora do mundo.
+  - Com Z = 2,5 (~1.600 studs na janela), nomes e marcadores ficam legíveis. Os marcadores não mudam de tamanho com o zoom.
+- D-043 (GDD 5.1d, item 3): pedidos como "ir até o farol" não têm seta no mapa.
+
+**`HUD.Survival`:** os nomes não mudaram: `Health`, `Hunger`, `Thirst` e `Energy`, cada um com `Icon`, `Track.Fill` e `Value`, e os atributos `FillColor` e `Low`. A vida ganhou uma barra maior (18 de altura, vermelha) com o texto decorativo `Track.Label` ("VIDA"). As barras ficaram quadradas, no estilo da T-014.
+
+**`WorldConfig` (iluminação):**
+- `WorldConfig.Lighting.Day` e `.Night` listam propriedades por objeto, pelo nome dentro de `Lighting`: `Lighting` (o próprio serviço), `Atmosphere`, `ColorGrade` (`ColorCorrectionEffect`), `Bloom` e `SunRays`.
+- `WorldConfig.Lighting.Fog.Day` e `.Fog.Night` vão **por cima** do preset atual. Mudam só a névoa, as cores e os efeitos; o brilho e o ambiente continuam os do preset.
+- **Como aplicar:** para cada objeto, `obj[prop] = valor`. Para uma transição suave, `TweenService:Create(obj, info, props)`: todos os valores são números ou `Color3`.
+  - Para tirar o nevoeiro, aplique de novo o preset do período (`Day` ou `Night`).
+  - Se a troca de dia e noite acontecer com nevoeiro, aplique o preset novo e depois o `Fog` do mesmo período.
+- O `ClockTime` não está no `WorldConfig`: quem move o relógio é o ciclo da T-030.
+- **Testes:**
+  - `Day` é exatamente a iluminação de hoje no place (D-041);
+  - `Night` foi testada com `ClockTime` 1,5: fica escura, mas o chão perto do jogador aparece (GDD 5.2);
+  - com o nevoeiro dá para ver ~60 studs (GDD 5.7).
+- **O place continua com a iluminação do dia:** os testes de noite e nevoeiro foram desfeitos. A cópia de antes está em `ServerStorage/Backup_UI_T035_2026-12-04` (HUD e `Lighting`).
