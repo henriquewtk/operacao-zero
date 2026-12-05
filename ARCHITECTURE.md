@@ -252,10 +252,10 @@ StarterPlayer/
 StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI
 
 Workspace/
-├── Map/Refugio/   Vegetacao (120 árvores), Sucata (4 pilhas), Arbustos (6),
+├── Map/Refugio/   Vegetacao (120 árvores, agora pinheiros com a copa PinheiroCopa, T-008), Sucata (4 pilhas), Arbustos (6),
 │                  AbrigoInicial, BancadaSimples, Fogueira, FonteAgua,
 │                  CasaAbandonada1, CasaAbandonada2, CarroAbandonado,
-│                  EstradaVelha, AcampamentoAbandonado
+│                  EstradaVelha, AcampamentoAbandonado, DetalhesRefugio (lâmpadas acesas com PointLight, varal, horta)
 ├── Map/Floresta/  Arvores (491 "Pinheiro", tag ResourceNode, NodeType=Tree, PrimaryPart=Tronco),
 │                  Rochas (45, NodeType=Rock), Arbustos (23), PonteDoRio, Locais: CabanaDoRio,
 │                  CabanaDaAntena, AcampamentoNordeste, AcampamentoSudoeste, PlacaFlorestal,
