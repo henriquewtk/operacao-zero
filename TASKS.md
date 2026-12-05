@@ -46,7 +46,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-040 | M11: pular os passos da bandeira para quem já tem base (D-038) | I3 | Em revisão (place v58) | — |
 | T-014 | Visual do menu de construção (BuildingUI) e do painel do baú (`ChestPanel`) | I3 | Em revisão (place v49; estilo no ARCHITECTURE.md, seção 12) | — |
 | T-015 | Começar a Cidade Abandonada pequena | I1 | Concluída (place v37, feita dentro da T-025) | — |
-| T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Bloqueada | T-010, T-011 |
+| T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Em revisão (place v59) | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Bloqueada | T-016 |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
 
