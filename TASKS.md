@@ -71,10 +71,10 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
 | T-029 | Itens novos (Bandeira, Couro, Carnes, Pé de cabra) + tabelas de loot novas + modelos de contrato do Raul | I1 | Concluída (`GDD.md`, D-032 e D-033; valores para ajustar no playtest) | — |
-| T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Em revisão (place v101; ARCHITECTURE seção 14) | T-017 |
-| T-031 | Playtest e aprovação do Bloco 5A (incluir o teste de construção com 2 jogadores que ficou da T-017) | I1 | Bloqueada | T-030 |
+| T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Concluída (place v101; ARCHITECTURE seção 14; revisada pelo I1 em 07/12/2026: lobo, golpe, morte e sacola testados no Studio; decisões de design pendentes com o I1 na #25) | T-017 |
+| T-031 | Playtest e aprovação do Bloco 5A (incluir o teste de construção com 2 jogadores que ficou da T-017) | I1 | A fazer | T-030 |
 | T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |
 | T-033 | Playtest e aprovação do Bloco 5B | I1 | Bloqueada | T-032 |
 | T-034 | **Bloco 5C:** Infectado, Brutamontes, mapa e descoberta, nevoeiro, colecionáveis, integração das regiões | I3 | Bloqueada | T-033, T-025, T-028 |
-| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Em revisão (ajuste de 05/12 feito no place v101: "Continuar »" sem o quadradinho; place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
+| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Concluída (revisada pelo I1 em 07/12/2026; ajuste de 05/12 feito no place v101: "Continuar »" sem o quadradinho; place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
 | T-036 | Playtest final da Fase 5 com 3 jogadores e aprovação | I1 | Bloqueada | T-034 |
