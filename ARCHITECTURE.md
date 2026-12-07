@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — OPERAÇÃO ZERO
 
 > **Dono:** Integrante 3 (Programação e Sistemas)
-> **Conferido no place em:** 04/12/2026 (placeId `134578800128293`, modo Edit)
+> **Conferido no place em:** 07/12/2026 (placeId `134578800128293`, modo Edit)
 > **Fonte da verdade:** o place. Este arquivo descreve o que **existe**; o `GUIA_MESTRE` descreve o que foi **decidido**.
 > Atualize este arquivo sempre que mudar um contrato (tag, atributo, Remote, API pública, formato do save).
 
@@ -9,12 +9,12 @@
 
 ## 1. Visão geral
 
-- **34 scripts**: 1 `Script` de servidor, 1 `LocalScript` de cliente, 1 `Script` vazio (`Health`) e 31 `ModuleScript`s.
-- **Servidor:** um único `Script` (`ServerBootstrap`) carrega 9 serviços em ordem. Primeiro chama `Init()` em todos, depois `Start()`.
-- **Cliente:** um único `LocalScript` (`ClientController`) carrega 8 controladores em ordem e chama `Start()` em cada um. O `WindowManager` não está no `LOAD_ORDER`: os outros controladores o usam via `require`.
+- **48 scripts**: 1 `Script` de servidor, 1 `LocalScript` de cliente, 1 `Script` vazio (`Health`) e 45 `ModuleScript`s.
+- **Servidor:** um único `Script` (`ServerBootstrap`) carrega 13 serviços em ordem. Primeiro chama `Init()` em todos, depois `Start()`.
+- **Cliente:** um único `LocalScript` (`ClientController`) carrega 13 controladores em ordem e chama `Start()` em cada um. O `WindowManager`, o `WorldMarker` e o `TouchButtons` não estão no `LOAD_ORDER`: os outros controladores os usam via `require`.
 - **Dados de design** (itens, receitas, loot, missões, números) ficam em ModuleScripts de `ReplicatedStorage`, separados da lógica.
 - **Comunicação interna** entre serviços: hub `ServerEvents` (`On` / `Fire`).
-- **Comunicação cliente ↔ servidor:** 13 `RemoteEvent`s, todos validados e com limite de frequência.
+- **Comunicação cliente ↔ servidor:** 16 `RemoteEvent`s, todos validados e com limite de frequência.
 
 O código vive **só no place** (D-002, D-003). Os caminhos citados aqui são caminhos do Studio.
 
@@ -27,6 +27,7 @@ O código vive **só no place** (D-002, D-003). Os caminhos citados aqui são ca
 ```text
 PlayerDataService → SurvivalService → InventoryService → ResourceService
 → CraftingService → LootService → MissionService → BuildingService → StorageService
+→ DayNightService → EnemyService → CombatService → DeathService   (T-030)
 ```
 
 - Cada `require`, `Init` e `Start` roda em `pcall`. Um serviço com erro gera `warn` e **não derruba** os outros.
@@ -38,7 +39,7 @@ PlayerDataService → SurvivalService → InventoryService → ResourceService
 ```text
 HUDController → SurvivalController → InventoryController
 → CraftingController → LootController → MissionController → BuildingController → StorageController
-→ AmbienteController
+→ AmbienteController → DayNightController → CombatController → EnemyController → DeathController
 -- previstos (comentado): InputController, InteractionController, CameraController
 ```
 
@@ -54,13 +55,17 @@ Use estas funções em vez de duplicar lógica.
 |---|---|---|---|
 | `PlayerDataService` | `GetData(p)`, `WaitForData(p, timeout)`, `AddCredits(p, n, reason)`, `SpendCredits(p, n, reason)`, `AddXP(p, n)`, `OnDataLoaded(cb)`, `IsPersistent()`, `GetBaseData(p)` (documento da base; `nil` = não carregou) | — | — |
 | `SurvivalService` | `Apply(p, {Hunger, Thirst, Energy, Health})`, `GetStats(p)`, `SetSpeedMultiplier(p, fonte, mult)`, `SetResting(p, bool)` | `SetSprint` | — |
-| `InventoryService` | `AddItem(p, id, qty, silent)`, `RemoveItem(p, id, qty, silent)`, `PutInSlot(p, slot, id, qty)` e `TakeFromSlot(p, slot, qty)` (um espaço exato; silenciosos; T-012), `CountItem(p, id)`, `CanAdd(p, id, qty)`, `Refresh(p)`, `SpawnWorldItem(id, qty, pos, opts)`, `GiveOrDrop(p, id, qty)` | `InventoryAction` | dispara `ItemGained`, `ItemUsed`, `InventorySorted`, `Interact` |
+| `InventoryService` | `AddItem(p, id, qty, silent)`, `RemoveItem(p, id, qty, silent)`, `PutInSlot(p, slot, id, qty)` e `TakeFromSlot(p, slot, qty)` (um espaço exato; silenciosos; T-012), `CountItem(p, id)`, `CanAdd(p, id, qty)`, `Refresh(p)`, `SpawnWorldItem(id, qty, pos, opts)`, `GiveOrDrop(p, id, qty)`, `GetLivingRoot(p)` (o `HumanoidRootPart`, ou `nil` se morto; T-030) | `InventoryAction` | dispara `ItemGained`, `ItemUsed`, `InventorySorted`, `Interact`, `InventoryChanged`, `HoldItem` |
 | `ResourceService` | — | (ProximityPrompts) | dispara `Harvest`, `ItemGained` |
 | `CraftingService` | `UnlockRecipe(p, id)` | `CraftRequest` | dispara `Crafted` |
 | `LootService` | `Roll(nomeTabela)` | (ProximityPrompts) | dispara `ItemGained`, `Searched` |
 | `MissionService` | — | `MissionAction` | escuta todos os eventos acima |
 | `BuildingService` | — (a base é salva no documento do `PlayerDataService`, T-013) | `BuildRequest` | dispara `BaseClaimed`, `Built` |
 | `StorageService` | — (o baú fica no documento da base, T-012) | `StorageAction` | — |
+| `DayNightService` | — (move o `Lighting.ClockTime`) | — | — |
+| `EnemyService` | `FindTarget(root, alcance, frontDot)`, `Damage(criatura, n, p)` | — | — |
+| `CombatService` | — | `Attack` | escuta `HoldItem` e `InventoryChanged` |
+| `DeathService` | — (as sacolas ficam no perfil) | `DeathBagTake` | — |
 
 **Módulos de apoio** (`ServerScriptService/Server/Modules`):
 
@@ -81,6 +86,8 @@ Use estas funções em vez de duplicar lógica.
 | Missões (interagir) | 2/s, rajada 3 |
 | Construção | `BuildingConfig.PlacePerSecond` (4/s, rajada 4) |
 | Baús | 12/s, rajada 24 |
+| Golpe (`Attack`) | 4/s, rajada 8 (além da recarga da arma) |
+| Pegar a sacola de morte | 4/s, rajada 8 |
 
 ---
 
@@ -97,8 +104,10 @@ Use estas funções em vez de duplicar lógica.
 | `InventorySorted` | `player` | InventoryService |
 | `BaseClaimed` | `player` | BuildingService (fincou a bandeira) |
 | `Built` | `player, pieceId` | BuildingService (colocou uma peça) |
+| `InventoryChanged` | `player` | InventoryService (a cada atualização da mochila) |
+| `HoldItem` | `player, espaço, itemId` | InventoryService (usou um item com `Hold` na barra rápida) |
 
-Hoje só o `MissionService` escuta esses eventos. Um serviço novo deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. `BaseClaimed` e `Built` alimentam o objetivo `Build` (T-018).
+`InventoryChanged` e `HoldItem` são do `CombatService`; os outros, só o `MissionService` escuta. Um serviço novo deve **disparar** eventos aqui, em vez de chamar o `MissionService` direto. `BaseClaimed` e `Built` alimentam o objetivo `Build` (T-018).
 
 ---
 
@@ -118,11 +127,14 @@ Todos são `RemoteEvent`. Não há `RemoteFunction`.
 | `MissionAction` | C→S | `action` (`Refresh`) | MissionService |
 | `MissionUpdate` | S→C | — (`missions, event`) | MissionService |
 | `BuildRequest` | C→S | `"Claim", ponto, rot` · `"Place", pieceId, ponto, rot` · `"Remove", uid` · `"Upgrade"` · `"Move"` · `"Refresh"` | BuildingService |
-| `BuildState` | S→C | — (`{ Flag, Level, Pieces }`, `{ Stored = true, Level }` para base guardada, ou `nil`) | BuildingService |
+| `BuildState` | S→C | — (`{ Flag, Level, Pieces }`, `{ Stored = true, Level, Pieces }` para base guardada, ou `nil`) | BuildingService |
 | `StorageAction` | C→S | `"Open", uid` · `"Close"` · `"Deposit", espaçoMochila, espaçoBaú?, metade?` · `"Withdraw", espaçoBaú, espaçoMochila?, metade?` · `"Move", de, para` · `"StoreAll"` | StorageService |
 | `StorageUpdate` | S→C | — (`{ Uid, Slots }` do baú aberto, ou `nil` = fechou) | StorageService |
+| `Attack` | C→S | nenhum (o servidor decide arma, alvo e dano) | CombatService |
+| `DeathBagTake` | C→S | nenhum (pega as sacolas do próprio jogador ao alcance) | DeathService |
+| `DeathBagUpdate` | S→C | — (lista de `{ Position, Until }`) | DeathService |
 
-**Checklist para todo Remote novo:** validar tipos (`typeof`), validar limites e IDs contra a config, validar distância quando houver objeto, passar pelo `RateLimiter` e nunca aceitar do cliente valores de recompensa, preço ou dano.
+**Checklist para todo Remote novo:** validar tipos (`typeof`), validar limites e IDs contra a config, validar distância quando houver objeto, passar pelo `RateLimiter` e nunca aceitar do cliente valores de recompensa, preço ou dano. Se o pedido mexe em itens, exigir o jogador vivo (`InventoryService:GetLivingRoot`); senão dá para burlar a sacola de morte.
 
 ---
 
@@ -138,20 +150,22 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 | `WaterSource` | — | — | InventoryService | 1 |
 | `DirtyWaterSource` | — | — | InventoryService | 4 |
 | `MissionInteract` | `InteractId` | `ActionText` | MissionService, MissionController | 1 (`M04_SupplyCrate`) |
+| `EnemySpawn` | `EnemyType` = `Wolf` (uma chave de `EnemyConfig.Types`) | — | EnemyService (só ao iniciar) | 10 (`Workspace/Enemies/Areas`) |
 
 **ContainerIds em uso (não reutilizar):** `R_Camp_Crate1`, `R_Camp_Crate2`, `R_Car_Glovebox`, `R_House1_Cabinet`, `R_House1_Table`, `R_House2_Cabinet`, `R_House2_Table`, `R_Shelter_Crate`; Floresta (T-025): `F_RiverCabin_Shelf`, `F_RiverCabin_Table`, `F_RadioCabin_Shelf`, `F_RadioCabin_Table`, `F_CampNE_Crate1`, `F_CampNE_Crate2`, `F_CampSW_Crate1`, `F_CampSW_Crate2`, `F_Park_Booth`, `F_Park_Crate`; Cidade (T-025): `C_Gas_Shelf`, `C_Market_Shelf1`, `C_Market_Shelf2`, `C_Market_Shelf3`, `C_Pharmacy_Counter`, `C_Pharmacy_Back`, `C_HouseN1_Cabinet`, `C_HouseN2_Table`, `C_HouseS1_Cabinet`, `C_HouseS2_Table`, `C_HouseS3_Cabinet`, `C_LeoHouse_Wardrobe`, `C_Clothes_Counter`, `C_Garage_Bench`, `C_Garage_Toolbox`, `C_AptN_Boxes`, `C_AptS_Locker`, `C_PoliceCar_Trunk`, `C_StreetCar_Glovebox`; Zona Industrial (T-025): `I_Factory_Bench1`, `I_Factory_Bench2`, `I_Factory_Office`, `I_Warehouse_Rack1`, `I_Warehouse_Rack2`, `I_Warehouse_Rack3`, `I_Workshop_Bench`, `I_Workshop_Cabinet`, `I_WaterPlant_Locker`; mapa ampliado (T-042): `N_WaterfallCave_Crate`, `N_Mine_Crate1`, `N_Mine_Crate2`, `N_WestCave_Backpack`, `N_RangerHouse_1`, `N_RangerHouse_2`, `N_Pier_Tackle`, `N_FishVillage1_1` a `N_FishVillage3_2`, `N_Lighthouse_1`, `N_Lighthouse_2`, `N_Ship_Crate`, `N_Ship_Bridge`, `N_Farm_Barn_Bench`, `N_Farm_Barn_Crate`, `N_Farm_House_1`, `N_Farm_House_2`, `N_PostoMilitar_1` a `_6`, `N_EstacaoPico_1` e `_2`, `N_TorreRadio_1`, `N_AbrigoMontanhista_1` e `_2`, `N_Pedreira_1` a `_3`, `N_TorreVigia_1`, `N_Vilarejo_1` a `_9`, `N_Igreja_1` e `_2`, `N_Palafitas_1` a `_5`. `ServerStorage/GeradorTerreno` tem o relevo; a margem do lago segura a água no nível 26.
 
 **Atributos que os serviços criam em tempo de execução** (não colocar à mão):
 - `ResourceNode`: `Charges`. As partes também recebem `BaseTransparency`.
 - Item solto no chão: `Qty`.
-- `Player`: `Credits`, `Level`, `XP`, `Hunger`, `Thirst`, `Energy`.
+- `Player`: `Credits`, `Level`, `XP`, `Hunger`, `Thirst`, `Energy`, `HeldSlot` (espaço do item na mão).
+- Criatura: `BiteAt` (muda a cada mordida).
 
 **Regras de prompts:**
 - O prompt de missão usa a tecla **F**, `AlwaysShow`, alcance 8 (o servidor aceita até 12 studs) e segura por 1 s. O cliente só o mostra quando ele é o objetivo atual.
 - Dois prompts com a mesma tecla muito próximos: um esconde o outro. Use `PromptKey` ou afaste os objetos.
 - Prompts dentro de `Workspace/PlayerBases` com atributo `Owner` diferente do jogador ficam **escondidos no cliente** (só o dono vê os da própria base). O servidor confere de novo. Na bandeira: **E** "Melhorar base" e **F** "Mudar base de lugar" (`UIOffset` 72), como na fonte de água, com alcance **6**. No baú: **E** "Abrir baú" (`OpenChestPrompt`), alcance 10. Na porta e no portão: **E** "Abrir"/"Fechar" (`DoorPrompt`). Na cama: **E** "Descansar" (`RestPrompt`). Os dois com alcance 10. A bandeira tem alcance menor porque, com a mesma tecla, o Roblox mostra o prompt mais no centro da tela, e a bandeira vencia o baú perto dela.
 
-**Regiões** não são peças: são caixas em `Configuration/Regions`. Hoje só existe `Refugio` (centro `0, 50, -40`, tamanho `560 × 200 × 560`).
+**Regiões** não são peças: são caixas em `Configuration/Regions`. Hoje só existe `Refugio` (centro `0, 50, -40`, tamanho `560 × 200 × 560`). `Regions.IsSafe(posição, margem)` diz se o ponto está numa região com `Danger = "Seguro"` ou perto dela, em qualquer altura (T-030).
 
 ---
 
@@ -177,6 +191,7 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
     Missions = { Completed = {}, Active = {} },  -- Completed[id] = os.time(); Active[id] = { Step, Progress }
     UnlockedRecipes = {},      -- [recipeId] = true
     LootCooldowns = {},        -- [ContainerId] = os.time() de liberação
+    DeathBags = {},            -- T-030: lista de { X, Y, Z, Until = os.time() em que some, Items = { ["7".."24"] = { Id, Qty } } }
     Vehicles = {}, Settings = {},
     Tutorial = { IntroDone = false, StarterKit = false },
     Stats = { FirstJoin, LastJoin, PlayTime },
@@ -210,8 +225,8 @@ Os sistemas acham objetos **por tag** (`CollectionService`) e leem **atributos**
 
 | Tipo | Qtd | IDs |
 |---|---|---|
-| Itens | 26 | BaseFlag (T-011), Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
-| Receitas | 11 | BaseFlag (T-011), Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
+| Itens | 30 | T-030: CookedMeat, Crowbar, Leather, RawMeat; BaseFlag (T-011), Bandage, Battery, CannedBeans, CerealBar, Cloth, DirtyWater, DuctTape, ElectronicParts, EmptyBottle, Hatchet, MedKit, MetalSheet, Painkillers, Pickaxe, Plank, Rope, Scrap, SodaCan, Spear, Stone, SupplyBox, Torch, WaterBottle, WildBerries, Wood |
+| Receitas | 12 | CookedMeat (T-030), BaseFlag (T-011), Bandage, BoiledWater, Hatchet, MedKit, MetalSheet, Pickaxe, Plank, Rope, Spear, Torch |
 | Missões | 11 | M01 … M11 |
 | Tabelas de loot | 10 | Cabin, Campsite, Car, Garage, House, Pharmacy, Shelter, Supermarket, Warehouse, Workshop |
 
@@ -229,28 +244,33 @@ Um objetivo pode ter `GiveItem`. Um tipo novo exige código no `MissionService` 
 ```text
 ReplicatedStorage/
 ├── Configuration/  GameConfig, Regions, SurvivalConfig, InventoryConfig,
-│                   ResourceConfig, LootConfig, Missions, BuildingConfig, WorldConfig (T-035)
+│                   ResourceConfig, LootConfig, Missions, BuildingConfig, WorldConfig (T-035),
+│                   CombatConfig, EnemyConfig (T-030)
 ├── CraftingRecipes/Recipes
 ├── ItemDefinitions/Items
-├── Remotes/        (13 RemoteEvents, seção 5)
+├── Remotes/        (16 RemoteEvents, seção 5)
 ├── UITemplates/ItemSlot
 ├── Shared/         (vazia)
+├── Models/DeathBag (sacola de morte, T-030)
 └── Modules/        BuildingRules
 
 ServerScriptService/Server/
 ├── ServerBootstrap
 ├── Modules/   RateLimiter, ServerEvents
-└── Services/  PlayerData, Survival, Inventory, Resource, Crafting, Loot, Mission, Building, Storage
+└── Services/  PlayerData, Survival, Inventory, Resource, Crafting, Loot, Mission, Building, Storage,
+               DayNight, Enemy, Combat, Death
 
-ServerStorage/   BuildingModels (12 modelos, T-010); ItemModels, EnemyModels, VehicleModels, LootTemplates  (vazias)
+ServerStorage/   BuildingModels (12 modelos, T-010); ItemModels (5 Tools) e EnemyModels (Wolf_TEMP), T-030;
+                 VehicleModels, LootTemplates  (vazias)
 
 StarterPlayer/
 ├── StarterCharacterScripts/Health   (vazio de propósito: desliga a regen padrão)
 └── StarterPlayerScripts/Client/
     ├── ClientController
-    └── Controllers/  HUD, Survival, Inventory, WindowManager, Crafting, Loot, Mission, Building, Storage
+    └── Controllers/  HUD, Survival, Inventory, WindowManager, Crafting, Loot, Mission, Building, Storage,
+                      Ambiente, DayNight, Combat, Enemy, Death, WorldMarker, TouchButtons
 
-StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI,
+StarterGui/   HUD, InventoryUI, CraftingUI, MissionUI, BuildingUI, TouchButtons (T-030),
               DialogueUI, ShopUI, MapUI   (só o visual, sem script ainda: T-035, seção 13)
 
 Workspace/
@@ -276,7 +296,8 @@ Workspace/
 ├── Map/ZonaIndustrial/  CercaIsolamento, Locais: PortaoArrombado, Fabrica (DOC_07, chaminés), Armazem, Oficina,
 │                  CentralDeAgua (tanques, tubo até o rio, sala de controle com DOC_08, máscaras), Patio   (I1, T-025, place v39)
 ├── Terrain        mapa inteiro x −2120..1880, z −2000..2000 (D-042), gerado por ServerStorage/GeradorTerreno; a área antiga (x −1240..1000, z −560..480) manteve rio, estrada e trilha; estradas novas (T-042, place v73): asfalto da Cidade até a fazenda; terra até a pedreira, a torre de vigia, o vilarejo, o litoral (vila, farol e navio), o posto militar, a Gruta do Oeste e as palafitas; trilhas até a estação no pico, o abrigo de montanhista e a torre de rádio
-└── Regions, ResourceNodes, LootLocations, NPCs, Enemies, PlayerBases  (todas vazias)
+├── Enemies/Areas  (10 partes AreaDeLobos1..10, tag EnemySpawn; as criaturas vivas ficam em Enemies, T-030)
+└── Regions, ResourceNodes, LootLocations, NPCs, PlayerBases  (todas vazias)
 ```
 
 `workspace.StreamingEnabled = true`.
@@ -289,7 +310,7 @@ Workspace/
 
 | # | Guia Mestre diz | Place tem | Ação |
 |---|---|---|---|
-| 1 | "A vida usa a barra padrão do Roblox" (2.3) | O HUD **tem** uma barra própria de Saúde (`HUD/Survival/Health`, atualizada pelo `SurvivalController`), e nenhum script desliga a barra padrão (`CoreGuiType.Health` continua ligado no Play). | **D-014** decidiu esconder a barra padrão. Falta 1 linha no cliente (`SetCoreGuiEnabled(Health, false)`), prevista na T-030. |
+| 1 | "A vida usa a barra padrão do Roblox" (2.3) | O HUD tem uma barra própria de Saúde (`HUD/Survival/Health`). | Resolvido (D-014, T-030): o `SurvivalController` esconde a barra padrão. Corrigir o guia (I1). |
 | 2 | "~27 itens" (2.2) | **25** itens (a própria lista do guia soma 25). | Corrigir o guia (I1). |
 | 3 | 4 pilhas de sucata | 4 modelos `PilhaDeSucata`, mas **5** nós com `NodeType = Scrap`. | Conferido: o 5º nó é o `CarroAbandonado`, que dá sucata (tecla E) e loot (tecla F, `PromptKey`). Está certo. |
 | 4 | Fases 1–3 concluídas | Era `"0.1.0 (Fase 1 - Fundação)"`. | Resolvido (T-007, place v18): `GameConfig.Version = "0.3.0 (Fase 3 - Gameplay)"`. |
@@ -309,7 +330,7 @@ Workspace/
   - **Escala das janelas:** use `WindowManager.ScreenScale(w, h, touchH)` em vez de calcular o `UIScale` na mão. No PC continua a conta antiga (0,5 a 1,2). No celular (toque sem mouse), usa a altura útil (sem a barra do topo, `GuiService:GetGuiInset()`) e margens pequenas; `touchH` é a altura que a janela ocupa no celular, se for diferente.
   - **Escala do HUD no celular:** `altura útil / 400`, entre 0,8 e 1,1 (no PC continua `lado menor / 720`).
   - **Tamanhos antes do `UIScale`:** botões e linhas de lista com **52** de altura. O X de fechar é uma área de toque de 52 × 52 no canto da janela (transparente, sem texto) e o visual fica no filho decorativo `Close.Box`.
-  - **HUD:** os 4 botões (Mochila, Fabricar, Missões, Construir) ficam numa grade 2 × 2 de 110 × 54 no canto direito, e o `MissionTracker` fica logo abaixo, em `{1,-12},{0,186}`.
+  - **HUD:** os 4 botões (Mochila, Fabricar, Missões, Construir) ficam numa grade 2 × 2 de 110 × 54 no canto direito, e o `MissionTracker` fica logo abaixo, em `{1,-12},{0,186}`. **No celular (T-030)** o `MissionTracker` vai para a esquerda, em `{0,12},{0,186}`, embaixo das barras, e mostra só o objetivo atual, para abrir espaço aos botões Atacar e Correr.
   - Conta de referência: celular 750 × 381 (o emulador do iPhone 17 Pro) com a barra do topo de 36 a 58 → todos os botões ficam entre ~42 e ~49 px.
   - Cópia de antes: `ServerStorage/Backup_UI_T038_2026-12-04` (HUD, InventoryUI, CraftingUI, MissionUI e BuildingUI).
 - **Nomes de elementos de interface:** não use nomes que já são métodos de `Instance` (`Remove`, `Destroy`, `Clone`, `Name`...). `Tabs.Remove` devolve a função `Instance:Remove`, não o botão. Por isso as abas da construção se chamam `BuildTab` e `RemoveTab`.
@@ -349,12 +370,12 @@ Workspace/
 Partes só decorativas, que nenhum script usa e podem mudar à vontade: `Window.HeaderLine`, `Window.TabsLine`, `Tabs.BuildTab.Underline`, `RowTemplate.Accent`, `Confirm.TopLine`, `ChestPanel.TitleLine` e `ChestPanel.TitleAccent`. A cor de `ChestPanel.Half` é trocada pelo `StorageController` (ligado/desligado).
 Cópia do visual anterior: `ServerStorage/Backup_UI_T014_2026-12-04`.
 
-**Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`. A base guardada é `{ Stored = true, Level }`. O documento salvo está na seção 7.
+**Formato da base na memória** (o mesmo enviado em `BuildState`): `{ Flag = CFrame, Level, Pieces = { [uid] = { Id, CFrame, PlacedAt, OnFloor } } }`. A base guardada é `{ Stored = true, Level, Pieces }`, com as peças no formato salvo. O documento salvo está na seção 7.
 
 **Salvar, voltar e guardar (T-013, D-007):**
 - Cada mudança (fincar, colocar, remover, melhorar) regrava o documento. O `PlayerDataService` salva o documento no autosave, ao sair e no `BindToClose`. Ao sair, a pasta da base some do mapa.
-- **Ao entrar:** se o lugar salvo passa no `Rules.CheckClaim` (outros lotes, POIs, região, chão), a base volta igual. Se não passa, fica **guardada** e o jogador recebe "Sua base está guardada. Escolha um novo local".
-- **Base guardada:** o menu mostra só "Fincar bandeira (base guardada)", sem gastar outra bandeira. A prévia usa o lote do nível da base. A base inteira volta onde a bandeira for fincada, **girada junto com a bandeira** (R).
+- **Ao entrar:** se o lugar salvo passa no `Rules.CheckClaim` (outros lotes, POIs, região, chão) e no `Rules.CheckPieces` (nenhuma peça em cima de árvore, rocha ou objeto do mapa; T-043), a base volta igual. Se não passa, fica **guardada** e o jogador recebe "Sua base está guardada. Escolha um novo local".
+- **Base guardada:** o menu mostra só "Fincar bandeira (base guardada)", sem gastar outra bandeira. A prévia usa o lote do nível da base e fica vermelha se alguma peça bater em algo (`Rules.CheckPieces`, T-043); o servidor confere de novo ao fincar. A base inteira volta onde a bandeira for fincada, **girada junto com a bandeira** (R).
 - **Cerca e fogueira no chão:** na volta, a altura é recalculada pelo terreno do lugar novo. As outras peças mantêm a altura relativa à bandeira.
 - **Mudar de lugar** (prompt F na bandeira): grátis, com espera de `BuildingConfig.MoveCooldown` (600 s) entre mudanças. A primeira mudança é livre. A base fica guardada, e o documento fica sem `Flag`; se o jogador sair assim, continua guardada.
 - **Melhorar** (prompt E na bandeira): primeiro confere o lote maior com `Rules.CheckClaim`; se falhar, mostra "Sem espaço para expandir aqui. Mude a base de lugar.". Depois confere os materiais e os créditos, cobra tudo sem pausa e atualiza `PlotSize`/`Level` na pasta. No nível máximo, o `UpgradePrompt` some.
@@ -384,12 +405,12 @@ Cópia do visual anterior: `ServerStorage/Backup_UI_T014_2026-12-04`.
 
 ## 13. Visual da Fase 5: noite, nevoeiro e telas novas (T-035)
 
-Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script**: a T-030 liga a noite, a T-032 liga o diálogo e a loja, e a T-034 liga o mapa e o nevoeiro. Place v68. **Quem programar mantém os nomes abaixo.**
+Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script**: a T-030 ligou a noite (seção 14), a T-032 liga o diálogo e a loja, e a T-034 liga o mapa e o nevoeiro. Place v68. **Quem programar mantém os nomes abaixo.**
 
 | Onde | O quê | Quem liga |
 |---|---|---|
-| `ReplicatedStorage/Configuration/WorldConfig` | Iluminação do dia, da noite e do nevoeiro. **O I1 ajusta aqui**, olhando no celular. | T-030 (dia e noite), T-034 (nevoeiro) |
-| `StarterGui/HUD/Survival` | Barra de vida maior, no estilo da T-014. | Já funciona (`SurvivalController`, sem mudança). A T-030 só esconde a barra padrão (seção 10, item 1). |
+| `ReplicatedStorage/Configuration/WorldConfig` | Iluminação do dia, da noite e do nevoeiro. **O I1 ajusta aqui**, olhando no celular. | `DayNightService` e `DayNightController` (T-030); T-034 (nevoeiro) |
+| `StarterGui/HUD/Survival` | Barra de vida maior, no estilo da T-014. | Já funciona (`SurvivalController`). A barra padrão do Roblox está escondida (T-030). |
 | `StarterGui/DialogueUI` | Caixa de diálogo dos NPCs. | T-032 |
 | `StarterGui/ShopUI` | Loja da Marta (comprar e vender). | T-032 |
 | `StarterGui/MapUI` | Mapa com regiões, marcadores e legenda. | T-034 |
@@ -405,7 +426,7 @@ Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script
 - `Speaker` (nome, em âmbar), `Role` (ex.: "Comerciante"), `Page` (ex.: "1/2"; vazio quando é uma página só), `Text` (a fala, com `RichText`) e `Close`.
 - `Responses` é uma fila de botões alinhada à direita:
   - `ResponseTemplate` (botão secundário, 190 × 52) é clonado para cada resposta. A resposta principal pode usar o estilo primário (fundo âmbar, texto escuro).
-  - `Next` ("Continuar ▸", `LayoutOrder` 100) passa a página. Esconda quando houver respostas.
+  - `Next` ("Continuar  »", `LayoutOrder` 100; a Oswald não tem o `▸`, que virava um quadradinho) passa a página. Esconda quando houver respostas.
 - A caixa fica por cima da barra rápida. Sugestão para a T-032: esconder a barra rápida durante o diálogo.
 
 **`ShopUI`:** `Window`, 660 × 380.
@@ -439,9 +460,45 @@ Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script
 - **Como aplicar:** para cada objeto, `obj[prop] = valor`. Para uma transição suave, `TweenService:Create(obj, info, props)`: todos os valores são números ou `Color3`.
   - Para tirar o nevoeiro, aplique de novo o preset do período (`Day` ou `Night`).
   - Se a troca de dia e noite acontecer com nevoeiro, aplique o preset novo e depois o `Fog` do mesmo período.
-- O `ClockTime` não está no `WorldConfig`: quem move o relógio é o ciclo da T-030.
+- O `ClockTime` não está nos presets: quem move o relógio é o `WorldConfig.Cycle` (seção 14).
 - **Testes:**
   - `Day` é exatamente a iluminação de hoje no place (D-041);
-  - `Night` foi testada com `ClockTime` 1,5: fica escura, mas o chão perto do jogador aparece (GDD 5.2);
+  - `Night` foi clareada na T-030, porque ficava quase preta embaixo das árvores: o chão perto do jogador aparece (GDD 5.2);
   - com o nevoeiro dá para ver ~60 studs (GDD 5.7).
-- **O place continua com a iluminação do dia:** os testes de noite e nevoeiro foram desfeitos. A cópia de antes está em `ServerStorage/Backup_UI_T035_2026-12-04` (HUD e `Lighting`).
+- No modo Edit, o place continua com a iluminação do dia. A cópia de antes está em `ServerStorage/Backup_UI_T035_2026-12-04` (HUD e `Lighting`).
+
+---
+
+## 14. Sobrevivência e combate (Bloco 5A, T-030)
+
+**Os números ficam em config (o I1 ajusta):** `WorldConfig.Cycle`, `Dawn` e `Dusk` (ciclo), `CombatConfig` (armas), `EnemyConfig` (criaturas) e `InventoryConfig.DeathBagLifetime` (sacola).
+
+**Dia e noite:**
+- O `DayNightService` move o `ClockTime` (15 min de dia e 8 de noite), igual para todos. Cada servidor começa às 8 h.
+- O `DayNightController` mistura os presets `Day` e `Night` conforme `WorldConfig.NightAmount(hora)`: 0 é dia, 1 é noite.
+- O relógio anda devagar das 8 às 9 h e das 16 às 17 h, para o sol ficar baixo por mais tempo (GDD 5.1b).
+
+**Item na mão:**
+- Item com `Hold = true` em `Items` precisa de uma `Tool` em `ServerStorage/ItemModels/<Id>`, com `CanBeDropped = false`.
+- Usar o item na barra rápida segura ou guarda. Tirar o item do espaço ou renascer esvazia a mão.
+
+**Golpe:**
+- Clique esquerdo, ButtonR2 ou o botão "Atacar" do celular. Não funciona com uma janela aberta (`WindowManager:IsAnyOpen()`).
+- O `CombatService` decide tudo e usa `EnemyService:FindTarget`. Item sem linha no `CombatConfig` bate como soco. Não há dano entre jogadores.
+
+**Criaturas:**
+- **Área:** uma parte com a tag `EnemySpawn` e o atributo `EnemyType`. Para criar outra, duplique a parte em `Workspace/Enemies/Areas`.
+- As criaturas só existem com um jogador a até 150 studs do centro da área, e são no máximo 40 no servidor.
+- **Estados:** `Patrol`, `Chase`, `Flee` e `Return`. Um único loop decide por todas a cada 0,25 s (com 20 lobos: média de 0,17 ms no PC de teste).
+- Não entram no Refúgio nem miram quem está nele ou a menos de 10 studs (`SafeMargin`). Também não entram na água.
+- **Modelo novo (T-026):** `Humanoid` com `HipHeight`, `HumanoidRootPart` e `Head`, com `ModelStreamingMode = Atomic`. Troque o nome em `EnemyConfig.Types.Wolf.Model`. O `EnemyController` só anima o modelo provisório e sai quando chegarem as animações.
+
+**Sacola de morte:**
+- Ao morrer, os espaços 7 a 24 vão para uma sacola no local, menos os itens `Quest`. A barra rápida fica com o jogador.
+- A sacola fica no perfil (`DeathBags`): continua lá se o dono sair ou trocar de servidor, e some 10 min depois, mesmo com ele fora. Só o cliente do dono a desenha.
+- Sem chão embaixo do corpo (caiu do mapa), ela vai para o abrigo.
+- **Jogador morto** não usa baú, loot, fabricação nem construção, e não larga itens. O que não couber na mochila de quem morreu cai no chão.
+
+**Módulos de apoio do cliente:**
+- `WorldMarker`: marcador com ícone e distância (missão e sacola).
+- `TouchButtons`: botões "Atacar" e "Correr", visíveis só com toque. O `ContextActionService` punha o botão em cima do pulo e ignorava `SetPosition`.

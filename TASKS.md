@@ -48,7 +48,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-015 | Começar a Cidade Abandonada pequena | I1 | Concluída (place v37, feita dentro da T-025) | — |
 | T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Concluída (aprovado pelo I1; `cloneModel` sem peças `_TEMP`; place v59; volta ao jogo e foto da bandeira ficam para a T-017) | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Concluída (**Fase 4 aprovada**, 05/12/2026; 10 de 12 critérios do GDD 4.10 testados no Studio; o teste com 2 jogadores fica para a T-031 e o celular de verdade para a T-037; o achado virou a T-043) | T-016 |
-| T-043 | Ao mudar a base de lugar, conferir as peças contra árvores, rochas e objetos do mapa (hoje uma árvore pode atravessar a base) | I3 | A fazer | — |
+| T-043 | Ao mudar a base de lugar, conferir as peças contra árvores, rochas e objetos do mapa (hoje uma árvore pode atravessar a base) | I3 | Em revisão (place v101; `Rules.CheckPieces` ao entrar e ao fincar, com prévia vermelha) | — |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
 
 ## Ciclo 3 — Fase 5 (Mundo), começa depois da T-017. Itens marcados "adiantável" podem começar antes.
@@ -71,10 +71,10 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-027 | Escrever as falas: intro, Elias (M01–M11), Marta, Raul | I1 | Concluída (revisada: versões neutras, telas curtas, M05/M06 de acordo com a D-037; o teste da caixa no celular fica para a T-033) | — |
 | T-028 | Escrever os 8 documentos do capítulo 1 + cânone secreto | I1 | Concluída (revisada: infectados aprovados, sem spoiler da IA, tom 13+ ok, `ELIAS_CH1` aprovada) | — |
 | T-029 | Itens novos (Bandeira, Couro, Carnes, Pé de cabra) + tabelas de loot novas + modelos de contrato do Raul | I1 | Concluída (`GDD.md`, D-032 e D-033; valores para ajustar no playtest) | — |
-| T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | A fazer (liberada: Fase 4 aprovada) | T-017 |
+| T-030 | **Bloco 5A:** dia e noite, barra de vida, combate, Lobo, morte com sacola, zona segura | I3 | Em revisão (place v101; ARCHITECTURE seção 14) | T-017 |
 | T-031 | Playtest e aprovação do Bloco 5A (incluir o teste de construção com 2 jogadores que ficou da T-017) | I1 | Bloqueada | T-030 |
 | T-032 | **Bloco 5B:** NPCs + diálogo, introdução, Elias entregando missões, loja da Marta, contratos do Raul | I3 | Bloqueada | T-031, T-027 |
 | T-033 | Playtest e aprovação do Bloco 5B | I1 | Bloqueada | T-032 |
 | T-034 | **Bloco 5C:** Infectado, Brutamontes, mapa e descoberta, nevoeiro, colecionáveis, integração das regiões | I3 | Bloqueada | T-033, T-025, T-028 |
-| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Em andamento (ajuste pedido pelo I1 em 05/12: a setinha do "Continuar" aparece como quadradinho; place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
+| T-035 | Visual: noite, nevoeiro, caixa de diálogo, loja, mapa, barra de vida | I3 | Em revisão (ajuste de 05/12 feito no place v101: "Continuar »" sem o quadradinho; place v68: `WorldConfig` com dia, noite e nevoeiro; `DialogueUI`, `ShopUI` e `MapUI` só com o visual; barra de vida nova no HUD; ARCHITECTURE seção 13) | — |
 | T-036 | Playtest final da Fase 5 com 3 jogadores e aprovação | I1 | Bloqueada | T-034 |
