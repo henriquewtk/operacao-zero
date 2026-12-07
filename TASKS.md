@@ -48,7 +48,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-015 | Começar a Cidade Abandonada pequena | I1 | Concluída (place v37, feita dentro da T-025) | — |
 | T-016 | Trocar as peças `_TEMP` pelos modelos da T-010 | I3 | Concluída (aprovado pelo I1; `cloneModel` sem peças `_TEMP`; place v59; volta ao jogo e foto da bandeira ficam para a T-017) | T-010, T-011 |
 | T-017 | Playtest da construção e aprovação da Fase 4 | I1 | Concluída (**Fase 4 aprovada**, 05/12/2026; 10 de 12 critérios do GDD 4.10 testados no Studio; o teste com 2 jogadores fica para a T-031 e o celular de verdade para a T-037; o achado virou a T-043) | T-016 |
-| T-043 | Ao mudar a base de lugar, conferir as peças contra árvores, rochas e objetos do mapa (hoje uma árvore pode atravessar a base) | I3 | Em revisão (place v101; `Rules.CheckPieces` ao entrar e ao fincar, com prévia vermelha) | — |
+| T-043 | Ao mudar a base de lugar, conferir as peças contra árvores, rochas e objetos do mapa (hoje uma árvore pode atravessar a base) | I3 | Concluída (place v101; `Rules.CheckPieces` ao entrar e ao fincar, com prévia vermelha; revisada pelo I1 em 07/12/2026: 57 de 58 árvores recusadas, a outra era um arbusto sem colisão, lugares livres aceitos, servidor e cliente iguais, 0,18 ms com 90 peças) | — |
 | T-022 | Escrever a spec da Fase 5 (Mundo) no `GDD.md` | I1 | Concluída (D-022 a D-029) | — |
 
 ## Ciclo 3 — Fase 5 (Mundo), começa depois da T-017. Itens marcados "adiantável" podem começar antes.
