@@ -462,7 +462,7 @@ Só o visual, adiantado pelo I3 (D-039). As telas novas ainda **não têm script
   - Se a troca de dia e noite acontecer com nevoeiro, aplique o preset novo e depois o `Fog` do mesmo período.
 - O `ClockTime` não está nos presets: quem move o relógio é o `WorldConfig.Cycle` (seção 14).
 - **Testes:**
-  - `Day` é exatamente a iluminação de hoje no place (D-041);
+  - `Day` é a iluminação do place (D-041), com o `Ambient` clareado para `8c8e96` na D-045 (place v105): a mata fechada não fica preta de dia;
   - `Night` foi clareada na T-030, porque ficava quase preta embaixo das árvores: o chão perto do jogador aparece (GDD 5.2);
   - com o nevoeiro dá para ver ~60 studs (GDD 5.7).
 - No modo Edit, o place continua com a iluminação do dia. A cópia de antes está em `ServerStorage/Backup_UI_T035_2026-12-04` (HUD e `Lighting`).

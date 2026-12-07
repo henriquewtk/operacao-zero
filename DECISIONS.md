@@ -333,6 +333,15 @@ Quem aprova: **Integrante 1 (Coordenação)**.
 - **Detalhes:** GDD, seção 5.1b (tabela por região e regras para o celular).
 - **Responsável:** I1 aplica em cada um dos 7 blocos (T-044 a T-050), começando pelo Lago do Vale (T-045). Cada bloco termina com uma conferência de performance no celular.
 
+### D-045 — Ajustes do Bloco 5A (mata de dia e escolhas da T-030)
+- **Data:** 07/12/2026 · **Decidido por:** I1
+- **Decisão:**
+  - **Mata fechada de dia:** o `Ambient` do preset `Day` (e do `Lighting`) passa de `3e4048` para `8c8e96`. A sombra embaixo das árvores e o interior das casas deixam de ficar pretos, e as áreas com sol não mudam. Place v105.
+  - **Escolhas da T-030 aprovadas como estão:** a tocha não se gasta e ocupa a mão; o que o lobo larga é de quem pegar, e o XP vai para quem dá o último golpe; o lobo só foge de soco e picareta; a sacola de morte só aparece para o dono, e os 10 min contam mesmo com ele fora do jogo; no celular, a missão fica à esquerda e mostra só o objetivo atual.
+  - **Versão do jogo:** passa para "0.5.0" só quando o Bloco 5A for aprovado no playtest (T-031).
+- **Detalhes:** relatório da T-030 (#25) e ARCHITECTURE, seções 13 e 14.
+- **Responsável:** I1 (iluminação, aplicada no place v105). I3 muda a versão ao fim da T-031.
+
 ### D-029 — Regiões abertas com perigo crescente
 - **Data:** 03/12/2026 · **Decidido por:** I1
 - **Decisão:** Floresta, Cidade e Zona Industrial acessíveis a pé desde o início. Perigo e recompensa aumentam com a distância do Refúgio, que é zona segura (nenhuma criatura entra).
