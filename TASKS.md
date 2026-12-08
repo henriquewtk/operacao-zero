@@ -21,7 +21,7 @@ T-002 #1 · T-003 #2 · T-005 #3 · T-006 #4 · T-007 #5 · T-008 #6 · T-009 #7
 | T-001 | Decidir as pendências urgentes (divisão de papéis, versão, documentos, NPCs) | I1 | Concluída (D-001 a D-004) | — |
 | T-002 | Adicionar I2 e I3 como colaboradores no Team Create do place | I1 | Concluída (Meliodas9930 e gdlevelzin com permissão Editar) | — |
 | T-003 | Repositório GitHub dos documentos (henriquewtk/operacao-zero) e convite para I2 e I3 | I1 | Concluída (I2 = Felipe, `Felipex-7`, e I3 = `henriquewtk` são colaboradores; tarefas do I2 atribuídas) | — |
-| T-020 | Perguntar a disponibilidade (horas/semana) de cada integrante e montar o cronograma | I1 | A fazer | — |
+| T-020 | Perguntar a disponibilidade (horas/semana) de cada integrante e montar o cronograma | I1 | Concluída (fechada pelo I1 em 08/12/2026) | — |
 | T-021 | Decidir as pendências restantes (retenção, monetização, vida, places, público) | I1 | Concluída (D-013 a D-021) | — |
 | T-004 | Escrever a spec da Fase 4 (Construção) no `GDD.md` | I1 | Concluída (D-005 a D-012) | — |
 | T-005 | Testar as missões M05–M10 jogando até o fim | I3 | Concluída (aprovado pelo I1; M01–M10 passam; dano de queda corrigido; achados viraram D-037 e T-039) | T-002 |
